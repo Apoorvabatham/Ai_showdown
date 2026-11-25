@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/characters/aged/T_xi_skin.png" id="1_b1ku0"]
 [ext_resource type="Texture2D" path="res://assets/characters/base/T_Eye_DarkBrown.png" id="2_b1ku0"]
-[ext_resource type="PackedScene" path="res://assets/characters/hair/Hair_PolitburoPart.tscn" id="3_b1ku0"]
+[ext_resource type="PackedScene" path="res://assets/characters/hair/Hair_XiSweep.tscn" id="3_l33eb"]
 [ext_resource type="PackedScene" path="res://assets/characters/base/Superhero_Male_FullBody.gltf" id="4_b1ku0"]
 [ext_resource type="Script" path="res://scripts/fighter/move_data.gd" id="5_gpl0b"]
 [ext_resource type="Resource" path="res://data/moves/xi/jab.tres" id="6_l33eb"]
@@ -42,15 +42,15 @@ kit = &"aelia"
 voice_fallback = &"brutus"
 portrait = ExtResource("27_b1ku0")
 model_scene = ExtResource("4_b1ku0")
-hair_scenes = Array[PackedScene]([ExtResource("3_b1ku0")])
+hair_scenes = Array[PackedScene]([ExtResource("3_l33eb")])
 body_albedo = ExtResource("1_b1ku0")
-model_scale = 1.03
-hair_color = Color(0.08, 0.08, 0.09, 1)
+model_scale = 1.01
+hair_color = Color(0.025, 0.025, 0.03, 1)
 alt_body_albedo = ExtResource("1_b1ku0")
 alt_hair_color = Color(0.38, 0.38, 0.4, 1)
 outfit_mesh = ExtResource("26_b1ku0")
 outfit_body_mesh = ExtResource("25_lj6x7")
-outfit_colors = PackedColorArray(0.07, 0.075, 0.09, 1, 0.04, 0.04, 0.04, 1, 0.42, 0.05, 0.07, 1, 0.82, 0.82, 0.8, 1, 0.035, 0.0375, 0.045, 1)
+outfit_colors = PackedColorArray(0.11, 0.115, 0.13, 1, 0.04, 0.04, 0.04, 1, 0.48, 0.05, 0.07, 1, 0.82, 0.82, 0.8, 1, 0.055, 0.0575, 0.065, 1)
 outfit_fabrics = Array[StringName]([&"cotton", &"leather", &"stretch", &"cotton", &"leather"])
 alt_outfit_colors = PackedColorArray(0.22, 0.23, 0.25, 1, 0.2, 0.12, 0.06, 1, 0.08, 0.13, 0.3, 1, 0.85, 0.85, 0.83, 1, 0.11, 0.115, 0.125, 1)
 detailed_textures = true
@@ -58,46 +58,47 @@ realistic_shading = true
 victory_animations = Array[StringName]([&"fight/victory_oath", &"fight/victory_fist_pump"])
 placeholder_color = Color(0.8, 0.12, 0.12, 1)
 body_shape = {
-&"Head": Vector3(1.1, 1.02, 1.06),
-&"calf": Vector3(1.1, 1, 1.1),
-&"lowerarm": Vector3(1.03, 1, 1.03),
-&"neck_01": Vector3(1.2, 0.95, 1.18),
-&"pelvis": [Vector3(1.24, 1, 1.28), Vector3(0, 0, 0.015)],
-&"spine_01": [Vector3(1.36, 1, 1.5), Vector3(0, 0, 0.045)],
-&"spine_02": [Vector3(1.26, 1, 1.34), Vector3(0, 0, 0.03)],
-&"spine_03": Vector3(1.1, 1, 1.14),
-&"thigh": Vector3(1.16, 1, 1.16),
-&"upperarm": Vector3(1.06, 1, 1.06)
+&"Head": Vector3(1.14, 1.01, 1.07),
+&"calf": Vector3(1.14, 1, 1.14),
+&"clavicle": Vector3(1.16, 1, 1.1),
+&"lowerarm": Vector3(1.08, 1, 1.08),
+&"neck_01": Vector3(1.24, 0.92, 1.22),
+&"pelvis": [Vector3(1.34, 1, 1.4), Vector3(0, 0, 0.02)],
+&"spine_01": [Vector3(1.5, 1, 1.7), Vector3(0, 0, 0.05)],
+&"spine_02": [Vector3(1.42, 1, 1.54), Vector3(0, 0, 0.035)],
+&"spine_03": Vector3(1.26, 1, 1.24),
+&"thigh": Vector3(1.22, 1, 1.22),
+&"upperarm": Vector3(1.14, 1, 1.14)
 }
 face_shape = {
 "age": 73,
-&"brow": 0.0,
-&"cheekbones": 0.0,
-&"chin": -0.001,
-&"chin_forward": 0.0,
-&"chin_round": 0.014,
-&"double_chin": 0.008,
-&"eye_fold": 0.35,
-&"eye_open": -0.0008,
+&"brow": 0.001,
+&"cheekbones": 0.0025,
+&"chin": -0.0025,
+&"chin_forward": -0.001,
+&"chin_round": 0.005,
+&"double_chin": 0.014,
+&"eye_fold": 0.25,
+&"eye_open": 0.0001,
 &"eye_tilt": 0.0002,
-&"face_length": 0.97,
-&"fullness": 0.018,
-&"jaw": 1.1,
-&"jowls": 0.007,
+&"face_length": 0.96,
+&"fullness": 0.012,
+&"jaw": 1.14,
+&"jowls": 0.006,
 &"lips": 0.001,
-&"mouth_width": 0.96,
-&"nose_bridge": 0.0005,
-&"nose_length": 0.002,
-&"nose_width": 1.06
+&"mouth_width": 0.98,
+&"nose_bridge": 0.0,
+&"nose_length": 0.001,
+&"nose_width": 1.08
 }
-brow_scale = Vector3(1.02, 0.72, 1)
-hair_scale = Vector3(1.1, 1.03, 1.06)
-hair_offset = Vector3(0.002, -0.002, -0.002)
+brow_scale = Vector3(0.96, 0.72, 1)
+hair_scale = Vector3(1.12, 1.05, 1.07)
+hair_offset = Vector3(0, 0.002, -0.003)
 eye_texture = ExtResource("2_b1ku0")
 face_rest = {
-&"brow_up": 0.15,
-&"smile": 0.3,
-&"squint": 0.06
+&"brow_up": 0.28,
+&"smile": 0.45,
+&"squint": 0.0
 }
 posture = {
 &"Head": Vector3(-1, 0, 0),

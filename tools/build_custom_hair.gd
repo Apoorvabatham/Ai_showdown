@@ -16,6 +16,7 @@ func _initialize() -> void:
 	_build_silver_sweep("Hair_SilverSweep")
 	_build_caesar("Hair_Caesar")
 	_build_politburo("Hair_PolitburoPart")
+	_build_xi_sweep("Hair_XiSweep")
 	_build_academic_wave("Hair_AcademicWave")
 	_build_elder_thinning("Hair_ElderThinning")
 	_build_undercut_pomp("Hair_UndercutPomp")
@@ -734,6 +735,58 @@ func _build_politburo(style: String) -> void:
 	_save_hair(st, mi, style, indices.size() / 3)
 	source.free()
 
+## 6b. Xi Winping: High broad forehead, combed straight back with neat side part, flat sides, glossy jet-black
+func _build_xi_sweep(style: String) -> void:
+	var source := (load(HAIR_DIR + "Hair_SimpleParted.gltf") as PackedScene).instantiate()
+	var mi := source.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+	var arrays := mi.mesh.surface_get_arrays(0)
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+	var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+	var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+	var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+
+	var st := SurfaceTool.new()
+	st.set_skin_weight_count(SurfaceTool.SKIN_4_WEIGHTS)
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+
+	for i in verts.size():
+		var p := verts[i]
+		# 1. Flat, sleek sides: pull the flared 0.090 temple wings close to the 0.074 skull.
+		var ax := absf(p.x)
+		if ax > 0.062 and p.y < 1.81:
+			var side_t := clampf((ax - 0.062) / 0.028, 0.0, 1.0)
+			var target_x := lerpf(ax, 0.079 + (ax - 0.062) * 0.25, side_t)
+			p.x = signf(p.x) * target_x
+		# 2. High, broad forehead with a high hairline: lift and sweep back the front edge & temples.
+		if p.z > 0.020:
+			var front := clampf((p.z - 0.020) / 0.055, 0.0, 1.0)
+			var temple := clampf((ax - 0.020) / 0.045, 0.0, 1.0)
+			var low_front := clampf((1.805 - p.y) / 0.075, 0.0, 1.0)
+			p.y += front * low_front * (0.012 + 0.008 * temple)
+			p.z -= front * low_front * (0.006 + 0.008 * temple)
+		# 3. Combed straight back with moderate, neat top volume (tame the asymmetric front tuft).
+		if p.y > 1.75:
+			var top_t := clampf((p.y - 1.75) / 0.09, 0.0, 1.0)
+			p.z -= top_t * 0.010
+			# Smooth down the tall right-side wave while keeping neat fullness on top.
+			if p.y > 1.815:
+				p.y = 1.815 + (p.y - 1.815) * 0.68
+		verts[i] = p
+
+	for t in indices.size() / 3:
+		for k in 3:
+			var c := indices[t * 3 + k]
+			st.set_normal(normals[c])
+			st.set_uv(uvs[c])
+			st.set_bones(bones.slice(c * 4, c * 4 + 4))
+			st.set_weights(weights.slice(c * 4, c * 4 + 4))
+			st.add_vertex(verts[c])
+
+	_save_hair(st, mi, style, indices.size() / 3, 0.55, 0.5)
+	source.free()
+
 ## 7. Yann LeCant: Wavy French academic side-part with cowlick
 func _build_academic_wave(style: String) -> void:
 	var source := (load(HAIR_DIR + "Hair_SimpleParted.gltf") as PackedScene).instantiate()
@@ -850,13 +903,14 @@ func _build_undercut_pomp(style: String) -> void:
 	_save_hair(st, mi, style, indices.size() / 3)
 	source.free()
 
-func _save_hair(st: SurfaceTool, source_mi: MeshInstance3D, style: String, tri_count: int) -> void:
+func _save_hair(st: SurfaceTool, source_mi: MeshInstance3D, style: String, tri_count: int,
+		roughness := 1.0, specular := 0.25) -> void:
 	st.index()
 	st.generate_tangents()
 	var mesh := st.commit()
 	var mat := source_mi.mesh.surface_get_material(0).duplicate() as StandardMaterial3D
-	mat.roughness = 1.0
-	mat.metallic_specular = 0.25
+	mat.roughness = roughness
+	mat.metallic_specular = specular
 	mesh.surface_set_material(0, mat)
 	var out_mesh := HAIR_DIR + style + "_mesh.res"
 	var out_scene := HAIR_DIR + style + ".tscn"
