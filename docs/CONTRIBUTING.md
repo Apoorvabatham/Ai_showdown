@@ -163,7 +163,7 @@ One line per look field. "Re-run" lists what must be run after changing it (see 
 | `scale` | Overall height factor (`model_scale`, about 0.9-1.1) | roster |
 | `shape` | Per-bone flesh scale or `[scale, offset]` (see below) | roster |
 | `posture` | `{bone: Vector3(x, y, z)}` rotation in **degrees** added on top of every animation, in bone space: X bends forward (+) or leans back (-), Y twists, Z tilts sideways. Bone names without `_l`/`_r` apply to both sides, mirrored for `_r` (Y and Z flip). Applied by `PostureModifier`; visual only, hitboxes and the simulation never see it. Typical: 3-15 degrees, e.g. `{spine_03 = Vector3(-6, 0, 0), Head = Vector3(-6, 0, 0)}` for a chest-out lean back | roster |
-| `accessories` | Array of `&"glasses"`, `&"curls"`, `&"tousled"`, `&"swoop"` | roster |
+| `accessories` | Array of `&"glasses"`, `&"rect_glasses"`, `&"thick_glasses"`, `&"curls"`, `&"tousled"`, `&"swoop"` | roster |
 | `prints` | `{slot index: name}`, e.g. `{0: "tee"}`. Slot index = the outfit colour slot (0 = main). Becomes `CharacterData.outfit_textures` from `assets/characters/prints/T_<id>_<name>.png`; replaces that slot's colour and weave (not used in mirror matches). Needs `PRINTS` in `tools/build_prints.py` | `build_prints.py`, `--import`, roster (`build_outfits.gd` only if the outfit spec changed) |
 
 **Aged skins (`age`).** A two-step pass paints age lines into a copy of the fighter's skin:

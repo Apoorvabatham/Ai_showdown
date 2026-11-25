@@ -346,6 +346,38 @@ func _add_accessories(data: CharacterData, hair_color: Color) -> void:
 				var bridge := BoxMesh.new()
 				bridge.size = Vector3(0.024, 0.004, 0.004)
 				_piece(root, bridge, frame, eyes + Vector3(0, 0.006, 0.03))
+			&"rect_glasses":
+				# Slim rectangular frames: thin dark rims, wider than tall, a straight brow line.
+				var frame := StandardMaterial3D.new()
+				frame.albedo_color = data.accessory_color
+				frame.roughness = 0.3
+				frame.metallic = 0.4
+				var lens := StandardMaterial3D.new()
+				lens.albedo_color = Color(0.9, 0.92, 0.95, 0.04)
+				lens.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+				lens.roughness = 0.05
+				var w := 0.045
+				var h := 0.027
+				var t := 0.0024
+				for side in [-1.0, 1.0]:
+					var center: Vector3 = eyes + Vector3(side * 0.035, 0.002, 0.029)
+					for y in [-1.0, 1.0]: # top (a little heavier) and bottom rims
+						var bar := BoxMesh.new()
+						bar.size = Vector3(w + t, t * (1.3 if y > 0.0 else 0.8), t)
+						_piece(root, bar, frame, center + Vector3(0, y * h * 0.5, 0))
+					for x in [-1.0, 1.0]: # side rims
+						var bar := BoxMesh.new()
+						bar.size = Vector3(t, h, t)
+						_piece(root, bar, frame, center + Vector3(x * w * 0.5, 0, 0))
+					var glass := BoxMesh.new()
+					glass.size = Vector3(w, h, 0.0015)
+					_piece(root, glass, lens, center)
+					var arm := BoxMesh.new()
+					arm.size = Vector3(0.0035, 0.0045, 0.085)
+					_piece(root, arm, frame, eyes + Vector3(side * 0.062, 0.010, -0.014), Vector3(0, side * 0.08, 0))
+				var bridge := BoxMesh.new()
+				bridge.size = Vector3(0.024, 0.0035, 0.0035)
+				_piece(root, bridge, frame, eyes + Vector3(0, 0.010, 0.031))
 			&"thick_glasses":
 				# Big, dark, rounded-square frames (thick rims and a flat brow bar).
 				var frame := StandardMaterial3D.new()
