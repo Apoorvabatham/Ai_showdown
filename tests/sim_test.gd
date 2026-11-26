@@ -2817,6 +2817,7 @@ func menu_back_tests() -> void:
 	check("Menus: the pause menu opens with focus", _focus_owner() != null)
 	await _cancel_pressed()
 	check("Menus: Esc / B closes the pause menu back to the fight", not fight.hud.pause_menu.visible and not paused)
+	paused = false # a failed check must not leave the rest of the suite paused
 
 	# Training menu: Esc / B closes it, back to training.
 	gs.mode = gs.Mode.TRAINING
@@ -2824,11 +2825,14 @@ func menu_back_tests() -> void:
 	var train_fight = current_scene
 	train_fight.set_physics_process(false)
 	var training = train_fight.get_node_or_null("TrainingMode")
-	training._toggle_menu()
-	await process_frame
-	check("Menus: the training menu opens with focus", training._menu.visible and _focus_owner() != null)
-	await _cancel_pressed()
-	check("Menus: Esc / B closes the training menu back to training", not training._menu.visible and not paused)
+	check("Menus: training mode adds its menu", training != null)
+	if training:
+		training._toggle_menu()
+		await process_frame
+		check("Menus: the training menu opens with focus", training._menu.visible and _focus_owner() != null)
+		await _cancel_pressed()
+		check("Menus: Esc / B closes the training menu back to training", not training._menu.visible and not paused)
+	paused = false
 	gs.mode = gs.Mode.VS_CPU
 	gs.player_character = gs.roster[0]
 	gs.p2_character = gs.roster[2]
