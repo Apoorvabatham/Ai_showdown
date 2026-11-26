@@ -143,6 +143,12 @@ func _watch(room_key: String) -> void:
 	_set_status("Joining as a spectator...", DIM)
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_back()
+
+
 func _back() -> void:
 	Audio.sfx(&"ui_back", -4.0)
 	match Net.room_role:

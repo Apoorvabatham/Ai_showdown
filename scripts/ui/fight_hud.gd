@@ -694,7 +694,7 @@ func hide_pause() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if pause_menu.visible and event.is_action_pressed("pause"):
+	if pause_menu.visible and (event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel")):
 		hide_pause()
 		get_viewport().set_input_as_handled()
 

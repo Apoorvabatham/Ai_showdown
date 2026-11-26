@@ -372,6 +372,7 @@ func _initialize() -> void:
 	await replay_tests()
 	await controls_tests()
 	await options_tests()
+	await menu_back_tests()
 	await outfit_tests()
 	await hair_tests()
 	await tail_tests()
@@ -2694,6 +2695,143 @@ func how_to_play_tests() -> void:
 		later.close()
 	await process_frame; await process_frame
 	settings.seen_how_to_play = was_seen
+
+
+## Sends the UI cancel action (Esc / pad B) through the real input pipeline.
+func _cancel_pressed() -> void:
+	var down := InputEventAction.new()
+	down.action = &"ui_cancel"
+	down.pressed = true
+	Input.parse_input_event(down)
+	Input.flush_buffered_events()
+	await process_frame
+	await process_frame
+	var up := InputEventAction.new()
+	up.action = &"ui_cancel"
+	up.pressed = false
+	Input.parse_input_event(up)
+	Input.flush_buffered_events()
+	await process_frame
+
+
+func _open_scene(path: String) -> void:
+	change_scene_to_file(path)
+	await process_frame
+	await process_frame
+
+
+func _focus_owner() -> Control:
+	return current_scene.get_viewport().gui_get_focus_owner()
+
+
+## Every menu screen: opens with keyboard/pad focus and Esc / pad B goes back one screen
+## (never quits from a sub-menu). The pause and training menus close back to the fight.
+func menu_back_tests() -> void:
+	var gs = root.get_node("GameState")
+	gs.mode = gs.Mode.VS_CPU
+	gs.ensure_selections()
+
+	await _open_scene("res://scenes/main_menu.tscn")
+	var main := current_scene
+	check("Menus: the main menu opens with keyboard/pad focus", _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc on the main menu doesn't quit or change screen", current_scene == main)
+
+	await _open_scene("res://scenes/options.tscn")
+	check("Menus: Options opens with focus", _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc on Options returns to the main menu", current_scene.scene_file_path == "res://scenes/main_menu.tscn")
+
+	await _open_scene("res://scenes/controls.tscn")
+	check("Menus: Controls opens with focus", _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc on Controls returns to Options", current_scene.scene_file_path == "res://scenes/options.tscn")
+
+	await _open_scene("res://scenes/character_select.tscn")
+	check("Menus: character select opens with focus", _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc on character select returns to the main menu", current_scene.scene_file_path == "res://scenes/main_menu.tscn")
+
+	gs.stage_path = gs.DEFAULT_STAGE
+	await _open_scene("res://scenes/stage_select.tscn")
+	check("Menus: stage select opens with focus", _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc on stage select returns to character select", current_scene.scene_file_path == "res://scenes/character_select.tscn")
+
+	gs.mode = gs.Mode.STORY
+	gs.ensure_selections()
+	await _open_scene("res://scenes/story_screen.tscn")
+	check("Menus: story screen opens with focus", _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc on the story screen returns to character select (it no longer skips)",
+		current_scene.scene_file_path == "res://scenes/character_select.tscn")
+
+	await _open_scene("res://scenes/credits.tscn")
+	check("Menus: credits open with focus", _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc on credits returns to the main menu", current_scene.scene_file_path == "res://scenes/main_menu.tscn")
+
+	await _open_scene("res://scenes/best_scores.tscn")
+	check("Menus: best scores open with focus", _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc on best scores returns to the main menu", current_scene.scene_file_path == "res://scenes/main_menu.tscn")
+
+	await _open_scene("res://scenes/replays.tscn")
+	check("Menus: replays open with focus even with no replays", _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc on replays returns to the main menu", current_scene.scene_file_path == "res://scenes/main_menu.tscn")
+
+	var real_arcade_path: String = ArcadeRun.save_path
+	ArcadeRun.save_path = "user://arcade_menu_test.cfg"
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(ArcadeRun.save_path))
+	gs.arcade = null
+	await _open_scene("res://scenes/arcade_end.tscn")
+	check("Menus: the arcade results screen opens with focus", _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc on the arcade results returns to the main menu",
+		current_scene.scene_file_path == "res://scenes/main_menu.tscn" and gs.arcade == null)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(ArcadeRun.save_path))
+	ArcadeRun.save_path = real_arcade_path
+
+	await _open_scene("res://scenes/online_menu.tscn")
+	check("Menus: the online menu opens with focus", _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc on the online menu returns to the main menu", current_scene.scene_file_path == "res://scenes/main_menu.tscn")
+
+	await _open_scene("res://scenes/server_lobby.tscn")
+	check("Menus: the internet lobby opens with focus", _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc on the internet lobby returns to the online menu", current_scene.scene_file_path == "res://scenes/online_menu.tscn")
+	await _cancel_pressed() # clean up back to the main menu
+
+	# Pause menu: Esc / B closes it, back to the fight.
+	gs.mode = gs.Mode.VS_CPU
+	gs.player_character = gs.roster[0]
+	gs.p2_character = gs.roster[2]
+	gs.stage_path = gs.DEFAULT_STAGE
+	await _open_scene("res://scenes/fight.tscn")
+	var fight = current_scene
+	fight.set_physics_process(false)
+	fight.hud.show_pause()
+	await process_frame
+	check("Menus: the pause menu opens with focus", _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc / B closes the pause menu back to the fight", not fight.hud.pause_menu.visible and not paused)
+
+	# Training menu: Esc / B closes it, back to training.
+	gs.mode = gs.Mode.TRAINING
+	await _open_scene("res://scenes/fight.tscn")
+	var train_fight = current_scene
+	train_fight.set_physics_process(false)
+	var training = train_fight.get_node_or_null("TrainingMode")
+	training._toggle_menu()
+	await process_frame
+	check("Menus: the training menu opens with focus", training._menu.visible and _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc / B closes the training menu back to training", not training._menu.visible and not paused)
+	gs.mode = gs.Mode.VS_CPU
+	gs.player_character = gs.roster[0]
+	gs.p2_character = gs.roster[2]
 
 
 func jin_tests() -> void:

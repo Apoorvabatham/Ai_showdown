@@ -151,6 +151,12 @@ func _join_address(address: String) -> void:
 	_set_status("Connecting to %s..." % address, DIM)
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_back()
+
+
 func _back() -> void:
 	Audio.sfx(&"ui_back", -4.0)
 	if _busy:
