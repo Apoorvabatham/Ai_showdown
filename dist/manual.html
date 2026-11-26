@@ -159,6 +159,7 @@ footer { border-top: 1px solid var(--line); margin-top: 60px; padding-top: 20px;
       </tbody>
     </table></div>
     <p class="note"><strong>Note:</strong> The <strong>Online</strong> menu is hidden in this build (<code>SHOW_ONLINE = false</code>) because <code>online/servers.json</code> still points at the original 3D Fighter lobby server.</p>
+    <p class="note"><strong>First launch:</strong> before your first fight a one-time <strong>How to play</strong> card shows the core controls (Power, Super, block, sidestep). Press any button to dismiss it; you can reopen it any time from the pause menu's <em>How to play</em> button.</p>
   </section>
 
   <section id="menu">
@@ -238,7 +239,7 @@ footer { border-top: 1px solid var(--line); margin-top: 60px; padding-top: 20px;
         <tr><td><strong>Round timer</strong></td><td>Centered at top (99 seconds per round, flashing in the final 10 seconds).</td></tr>
         <tr><td><strong>Fighter name &amp; round pips</strong></td><td>Each round won lights a round indicator under the bar; two wins takes a standard match.</td></tr>
         <tr><td><strong>Super meter</strong></td><td>Bottom corners. Builds as you attack, block, and take damage. Glows when full and carries over between rounds.</td></tr>
-        <tr><td><strong>Controls hint</strong></td><td>Shown automatically on your first fight of a session to remind you of attacks, Power and Super.</td></tr>
+        <tr><td><strong>Controls hint</strong></td><td>A one-time <strong>How to play</strong> card (Power, Super, block, sidestep) appears before your first fight on the first launch; reopen it any time from the pause menu's <em>How to play</em> button.</td></tr>
         <tr><td><strong>Callouts</strong></td><td>Short plain-word notes flash by the relevant fighter: <em>ESCAPED!</em> on a throw tech, <em>INTERRUPT!</em> on a counter, <em>TANKED IT!</em> when armour absorbs a hit, <em>COMEBACK!</em> on a reversal, and <em>WALL SPLAT</em> (or <em>ROPE BOUNCE</em>) on an edge impact.</td></tr>
       </tbody>
     </table></div>
@@ -389,9 +390,9 @@ footer { border-top: 1px solid var(--line); margin-top: 60px; padding-top: 20px;
     <h3>Story</h3>
     <p>Choose any fighter to play their personal campaign: an opening intro, six bouts with pre-fight and post-win dialogue, a rival confrontation, the final showdown with <strong>AGI</strong> in the <strong>Senate Hearing Room</strong>, and a unique ending.</p>
     <h3>Arcade</h3>
-    <p>Battle through a ladder of CPU opponents ending with <strong>AGI</strong> in the <strong>Senate Hearing Room</strong>. If you play as AGI yourself, you face your own shadow in the final match. High scores are saved per fighter under <strong>Best Scores</strong>.</p>
+    <p>Battle through a ladder of CPU opponents ending with <strong>AGI</strong> in the <strong>Senate Hearing Room</strong>. The ladder starts on <strong>Easy</strong> and ramps up to <strong>Hard</strong> for the final bouts; the boss is fought on Hard. If you play as AGI yourself, you face your own shadow in the final match. High scores are saved per fighter under <strong>Best Scores</strong>.</p>
     <h3>Vs CPU &amp; 1v1 Quick Match</h3>
-    <p><strong>Vs CPU</strong> lets you pick both fighters and the stage for a best-of-3 bout. <strong>1v1 Quick Match</strong> drops you straight into a single-round bout against a random CPU opponent on a random stage. CPU difficulty (Easy, Normal, Hard) is set in <a href="#options">Options</a>.</p>
+    <p><strong>Vs CPU</strong> lets you pick both fighters and the stage for a best-of-3 bout. <strong>1v1 Quick Match</strong> drops you straight into a single-round bout against a random CPU opponent on a random stage. CPU difficulty (Easy, Normal, Hard) is set in <a href="#options">Options</a> and defaults to <strong>Easy</strong>.</p>
     <h3>Versus (2 Players)</h3>
     <p>Local head-to-head on one computer using shared keyboard controls or two gamepads. Both players can swap characters, adjust handicaps, or rematch directly after each set.</p>
     <h3>Demo</h3>
@@ -443,7 +444,7 @@ footer { border-top: 1px solid var(--line); margin-top: 60px; padding-top: 20px;
       <tbody>
         <tr><td><strong>Audio sliders</strong></td><td>Music, Effects, Announcer/Voice, and Stage Ambience volumes.</td></tr>
         <tr><td><strong>Action Camera</strong></td><td>Full, Subtle, or Off.</td></tr>
-        <tr><td><strong>CPU Difficulty</strong></td><td>Easy, Normal, or Hard.</td></tr>
+        <tr><td><strong>CPU Difficulty</strong></td><td>Easy, Normal, or Hard. Defaults to <strong>Easy</strong> for Vs CPU, Quick Match and Story; Arcade starts on Easy and ramps up to Hard over the ladder.</td></tr>
         <tr><td><strong>Fight Intros</strong></td><td>Show or skip pre-match dialogue intros by default.</td></tr>
         <tr><td><strong>Display &amp; Resolution</strong></td><td>Fullscreen, Borderless, Windowed (preset window sizes), Render Scale, and Graphics quality preset (auto-tuned on first launch).</td></tr>
         <tr><td><strong>Swap Pads &amp; Controls</strong></td><td>Assign a single pad to Player 2, or open per-player keyboard/gamepad remapping.</td></tr>

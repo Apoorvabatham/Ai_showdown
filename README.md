@@ -19,6 +19,8 @@ A parody 2-player 3D fighting game in which caricatures of AI-industry public pe
   - **Arcade**, a ladder that ends with AGI as final boss in the Senate (pick AGI and you get its shadow instead);
   - **Demo** (two CPU fighters).
 - Best of 3 rounds (except **1v1 Quick Match**, which is a single round).
+- **First launch:** a one-time "How to play" card shows the controls (Power, Super, block, sidestep) before the first fight; it is also always available from the pause menu (`scripts/ui/how_to_play.gd`, button in `scenes/ui/hud.tscn`).
+- **CPU difficulty** defaults to **Easy** for Vs CPU, Quick Match and Story, and can be changed in **Options**. **Arcade** ramps from Easy up to Hard over the ladder, ending with the boss on Hard (`scripts/autoload/settings.gd` `ai_difficulty`, `scripts/arcade/arcade_run.gd`).
 - The Online menu is hidden (`SHOW_ONLINE = false` in `scripts/ui/main_menu.gd`) because `online/servers.json` still points at the original game's lobby server.
 - Fighting-game systems inherited from the original engine: one-button Power specials, a super meter with cinematic supers, counter hits, throws, blocking and sidesteps, plus a deterministic 60 Hz simulation with a headless regression suite. No motion inputs are needed to play.
 
@@ -156,7 +158,7 @@ tests/     headless simulation tests
 
 ## Credits and license
 
-Based on [3D Fighter](https://github.com/clintcan/3d-fighter) by Clint Christopher Canada (MIT / CC BY 4.0). The in-game Credits screen credits the original too.
+Based on [3D Fighter](https://github.com/clintcan/3d-fighter) by Clint Christopher Canada (MIT / CC BY 4.0). The main menu's **Credits** screen (`scripts/ui/credits_screen.gd`) shows the title, the 3D Fighter credit, the parody disclaimer and the third-party asset credits read from `assets/CREDITS.md`.
 
 - **Code:** [MIT License](LICENSE).
 - **Original assets:** [CC BY 4.0](LICENSE-ASSETS.md).
