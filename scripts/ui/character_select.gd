@@ -18,6 +18,9 @@ const MAIN_MENU_SCENE := "res://scenes/main_menu.tscn"
 const ONLINE_MENU_SCENE := "res://scenes/online_menu.tscn"
 const HEALTH_SCALE := 1200.0 # max_health shown as a full bar
 const PORTRAIT_INSET := 5 # px between a tile's edge and its portrait: the focused border is 5 px wide
+## The "?" tile at the end of the grid: confirms to a random roster fighter (UI randomness,
+## never the deterministic fight sim).
+const RANDOM_LABEL := "Random"
 
 @onready var roster_box: GridContainer = %Roster
 @onready var viewport: SubViewport = %Viewport
@@ -43,6 +46,8 @@ var _picking := 0 # 0 = P1 choosing, 1 = P2 choosing
 var _cursor := 0
 var _p1_pick := -1
 var _styles: Array = [] # per button: [normal, focused]
+## Grid index of the "?" Random tile (one past the last roster fighter), or -1 if absent.
+var _random_index := -1
 # Training: true once the player's fighter is chosen and the dummy is being picked
 var _picking_dummy := false
 
@@ -73,6 +78,8 @@ func _ready() -> void:
 		model.build(character)
 		model.visible = false
 		_models[character] = model
+	_random_index = roster_box.get_child_count()
+	roster_box.add_child(_make_random_button())
 	_versus = GameState.mode == GameState.Mode.VERSUS
 	if roster_box.get_child_count() == 0:
 		return
@@ -172,6 +179,9 @@ func _move_cursor(step: int, count: int) -> void:
 
 func _confirm_versus(index: int) -> void:
 	Audio.sfx(&"ui_accept", -4.0)
+	# The "?" tile resolves to a concrete roster fighter before it is locked in.
+	if index == _random_index:
+		index = GameState.roster.find(_random_roster_fighter())
 	if _picking == 0:
 		_p1_pick = index
 		_picking = 1
@@ -192,14 +202,20 @@ func _refresh_versus() -> void:
 			else ("W / S or stick" if player == 1 else "Up / Down arrows or stick")]
 	for i in roster_box.get_child_count():
 		var button := roster_box.get_child(i) as Button
-		var character: CharacterData = GameState.roster[i]
 		var style: StyleBoxFlat = (_styles[i][1] if i == _cursor else _styles[i][0]).duplicate()
 		if i == _cursor:
 			style.border_color = PLAYER_COLORS[_picking]
 		button.add_theme_stylebox_override("normal", style)
 		button.add_theme_stylebox_override("hover", style)
-		button.text = character.display_name + ("   P1" if i == _p1_pick else "")
-	_show_details(GameState.roster[_cursor])
+		if i == _random_index:
+			button.text = RANDOM_LABEL + ("   P1" if i == _p1_pick else "")
+		else:
+			var character: CharacterData = GameState.roster[i]
+			button.text = character.display_name + ("   P1" if i == _p1_pick else "")
+	if _cursor == _random_index:
+		_show_random_details()
+	else:
+		_show_details(GameState.roster[_cursor])
 
 
 func _build_preview_stage() -> void:
@@ -351,16 +367,123 @@ func _make_portrait_button(character: CharacterData) -> Button:
 	return button
 
 
-func _show_details(character: CharacterData) -> void:
+## The "?" tile at the end of the grid. Same tile style as a portrait, with a big "?" and
+## the label "Random"; confirming it picks a random roster fighter (UI RNG, not the sim).
+func _make_random_button() -> Button:
+	var button := Button.new()
+	var count := maxi(GameState.roster.size(), 1)
+	var cols := _columns()
+	var rows := ceili(float(count) / cols)
+	var gap := 12.0 if rows >= 6 else 18.0
+	var side := clampf((780.0 - gap * (rows - 1)) / rows, 110.0, 170.0 if cols >= 3 else 240.0)
+	button.custom_minimum_size = Vector2(side, side)
+	button.clip_contents = true
+	var mark := Label.new()
+	mark.text = "?"
+	mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	mark.add_theme_font_size_override("font_size", clampi(int(side * 0.5), 48, 110))
+	mark.add_theme_color_override("font_color", Color(1.0, 0.82, 0.3))
+	mark.add_theme_constant_override("outline_size", 10)
+	mark.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mark.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, PORTRAIT_INSET)
+	button.add_child(mark)
+	var label := Label.new()
+	label.text = RANDOM_LABEL
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var font_sz := clampi(int(side * 0.17), 16, 26)
+	label.add_theme_font_size_override("font_size", font_sz)
+	label.add_theme_constant_override("outline_size", 8)
+	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE, Control.PRESET_MODE_MINSIZE, PORTRAIT_INSET)
+	label.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	button.add_child(label)
+
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color(0.12, 0.12, 0.16)
+	normal.set_corner_radius_all(10)
+	normal.set_border_width_all(3)
+	normal.border_color = Color(0.3, 0.3, 0.38)
+	var focused := UiStyle.tile_focus(normal)
+	focused.bg_color = Color(0.16, 0.16, 0.22)
+	button.add_theme_stylebox_override("normal", normal)
+	button.add_theme_stylebox_override("hover", focused)
+	button.add_theme_stylebox_override("pressed", focused)
+	button.add_theme_stylebox_override("focus", focused)
+	_styles.append([normal, focused])
+
+	button.pivot_offset = Vector2(side * 0.5, side * 0.5)
+	button.focus_entered.connect(func() -> void:
+		_show_random_details()
+		if button.has_meta(&"scale_tween"):
+			var prev = button.get_meta(&"scale_tween")
+			if is_instance_valid(prev) and prev.is_running():
+				prev.kill()
+		var tw := button.create_tween()
+		button.set_meta(&"scale_tween", tw)
+		tw.tween_property(button, "scale", Vector2(1.04, 1.04), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT))
+	button.focus_exited.connect(func() -> void:
+		if button.has_meta(&"scale_tween"):
+			var prev = button.get_meta(&"scale_tween")
+			if is_instance_valid(prev) and prev.is_running():
+				prev.kill()
+		var tw := button.create_tween()
+		button.set_meta(&"scale_tween", tw)
+		tw.tween_property(button, "scale", Vector2.ONE, 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN))
+	button.mouse_entered.connect(func() -> void:
+		if not _versus:
+			button.grab_focus())
+	button.pressed.connect(func() -> void:
+		if _versus:
+			_confirm_versus(_random_index)
+		else:
+			_select_random())
+	return button
+
+
+## A random roster fighter for the "?" tile. Bosses (AGI, archetype "Boss") are left out
+## when any other fighter is available, so Random never lands on the locked final boss.
+func _random_roster_fighter() -> CharacterData:
+	var pool: Array = GameState.roster.filter(func(c: CharacterData) -> bool: return c.archetype != "Boss")
+	if pool.is_empty():
+		pool = GameState.roster
+	return (pool as Array).pick_random()
+
+
+func _select_random() -> void:
+	Audio.sfx(&"ui_accept", -4.0)
+	_select(_random_roster_fighter())
+
+
+## Info panel for the "?" tile: no fighter shown, just "???" and a hint.
+func _show_random_details() -> void:
+	_hide_focused_model()
+	_focused = null
+	_showcase = null
+	name_label.text = "???"
+	archetype_label.text = "RANDOM"
+	description_label.text = "A mystery fighter. Confirm to pick one of the roster at random."
+	power_bar.value = 0.0
+	speed_bar.value = 0.0
+	health_bar.value = 0.0
+	signature_label.text = ""
+
+
+func _hide_focused_model() -> void:
 	if _focused:
 		(_models[_focused] as FighterModel).visible = false
+
+
+func _show_details(character: CharacterData) -> void:
+	_hide_focused_model()
 	_focused = character
 	var model := _models[character] as FighterModel
 	model.visible = true
 	_showcase = FighterShowcase.new(model, character, _turntable, _effects)
 
 	name_label.text = character.display_name.to_upper()
-	archetype_label.text = character.archetype
 	var style: Dictionary = AIController.PERSONALITIES.get(character.kit_id(), AIController.DEFAULT_PERSONALITY)
 	description_label.text = "%s
 As CPU: %s, %s." % [character.description, style.name, style.blurb]
