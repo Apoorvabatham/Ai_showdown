@@ -67,7 +67,7 @@ func _ready() -> void:
 	_build_preview_stage()
 	var cols := _columns()
 	roster_box.columns = cols
-	var rows := ceili(float(GameState.roster.size()) / cols)
+	var rows := ceili(float(_tile_count()) / cols)
 	if rows >= 6:
 		roster_box.add_theme_constant_override("h_separation", 12)
 		roster_box.add_theme_constant_override("v_separation", 12)
@@ -165,10 +165,15 @@ func _versus_input(event: InputEvent) -> void:
 			_back_to_menu()
 
 
-## Portraits per row: one column up to five fighters, then two.
+## Tiles in the grid: the roster plus the Random tile.
+func _tile_count() -> int:
+	return maxi(GameState.roster.size(), 1) + 1
+
+
+## Portraits per row: one column up to five tiles, then two.
 func _columns() -> int:
-	# Three across past eight fighters: two columns made 11 tiles tiny (names unreadable).
-	return 1 if GameState.roster.size() <= 5 else 2 if GameState.roster.size() <= 8 else 3
+	# Three across past eight tiles: two columns made 11 tiles tiny (names unreadable).
+	return 1 if _tile_count() <= 5 else 2 if _tile_count() <= 8 else 3
 
 
 func _move_cursor(step: int, count: int) -> void:
@@ -273,7 +278,7 @@ func _make_portrait_button(character: CharacterData) -> Button:
 	var button := Button.new()
 	# Portraits shrink so the whole roster fits the column (240 px for three fighters);
 	# past five fighters they go two to a row.
-	var count := maxi(GameState.roster.size(), 1)
+	var count := _tile_count()
 	var cols := _columns()
 	var rows := ceili(float(count) / cols)
 	var gap := 12.0 if rows >= 6 else 18.0
@@ -371,7 +376,7 @@ func _make_portrait_button(character: CharacterData) -> Button:
 ## the label "Random"; confirming it picks a random roster fighter (UI RNG, not the sim).
 func _make_random_button() -> Button:
 	var button := Button.new()
-	var count := maxi(GameState.roster.size(), 1)
+	var count := _tile_count()
 	var cols := _columns()
 	var rows := ceili(float(count) / cols)
 	var gap := 12.0 if rows >= 6 else 18.0
@@ -484,6 +489,7 @@ func _show_details(character: CharacterData) -> void:
 	_showcase = FighterShowcase.new(model, character, _turntable, _effects)
 
 	name_label.text = character.display_name.to_upper()
+	archetype_label.text = character.archetype
 	var style: Dictionary = AIController.PERSONALITIES.get(character.kit_id(), AIController.DEFAULT_PERSONALITY)
 	description_label.text = "%s
 As CPU: %s, %s." % [character.description, style.name, style.blurb]
