@@ -764,8 +764,8 @@ func _build_xi_sweep(style: String) -> void:
 			var front := clampf((p.z - 0.020) / 0.055, 0.0, 1.0)
 			var temple := clampf((ax - 0.020) / 0.045, 0.0, 1.0)
 			var low_front := clampf((1.805 - p.y) / 0.075, 0.0, 1.0)
-			p.y += front * low_front * (0.012 + 0.008 * temple)
-			p.z -= front * low_front * (0.006 + 0.008 * temple)
+			p.y += front * low_front * (0.020 + 0.010 * temple)
+			p.z -= front * low_front * (0.010 + 0.010 * temple)
 		# 3. Combed straight back with moderate, neat top volume (tame the asymmetric front tuft).
 		if p.y > 1.75:
 			var top_t := clampf((p.y - 1.75) / 0.09, 0.0, 1.0)

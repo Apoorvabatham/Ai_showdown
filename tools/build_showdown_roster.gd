@@ -264,7 +264,7 @@ const ROSTER := [
 		},
 		face_rest = {smile = 0.45, squint = 0.0, brow_up = 0.28}, brows = Vector3(0.96, 0.72, 1.0), eyes = "DarkBrown",
 		scale = 1.01, accessories = [],
-		hair_volume = [Vector3(1.12, 1.05, 1.07), Vector3(0.0, 0.002, -0.003)],
+		hair_volume = [Vector3(1.06, 1.0, 1.06), Vector3(0.0, 0.0, -0.003)],
 		shape = {
 			pelvis = [Vector3(1.34, 1.0, 1.40), Vector3(0, 0, 0.02)],
 			spine_01 = [Vector3(1.50, 1.0, 1.70), Vector3(0, 0, 0.05)],

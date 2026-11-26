@@ -92,8 +92,8 @@ face_shape = {
 &"nose_width": 1.08
 }
 brow_scale = Vector3(0.96, 0.72, 1)
-hair_scale = Vector3(1.12, 1.05, 1.07)
-hair_offset = Vector3(0, 0.002, -0.003)
+hair_scale = Vector3(1.06, 1, 1.06)
+hair_offset = Vector3(0, 0, -0.003)
 eye_texture = ExtResource("2_b1ku0")
 face_rest = {
 &"brow_up": 0.28,
