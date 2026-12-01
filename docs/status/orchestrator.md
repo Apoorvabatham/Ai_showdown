@@ -1,8 +1,16 @@
-# Claude (orchestrator) status, 2026-11-25 late evening
+# Claude (orchestrator) status, 2026-12-01
 
 Main is pushed at the batch-2 merge + credits (`53714b9`). Orchestration runs through Relay
 (`C:\Users\batha\agent-orchestrator`, GitHub `Apoorvabatham/relay-agent-orchestrator`, branch master).
 Godot only via `C:\Users\batha\.local\bin\godot-q.cmd` (2 slots, mutex-based since the semaphore deadlock).
+
+## 2026-12-01: batches 6 and 7 merged and pushed
+- Batch 6 (docs consistency, crowd lines, loading tips, plain-word jargon fix, Geoff tile fit) and
+  batch 7 (crowd cheers, menu mode descriptions, victory quotes and polish, super polish round 2,
+  Jensen jacket prop, training panel backing) are merged into `main` and pushed to origin.
+- `godot-q` fix: Godot now runs in the caller's current directory. Before, `--path .` could test the
+  wrong checkout.
+- Changelog entries for both batches are in `dist/CHANGELOG.md` under "Unreleased".
 
 ## Gate for every branch (do not skip)
 1. Read the diff (`git diff main...<branch>`); scope as briefed; no hand-edited data/ (re-run generators,
