@@ -142,7 +142,7 @@ def bump_version(new: str) -> None:
         "dist/itch/page.md": [(r"`AIShowdown-v[\d.]+-(windows\.zip|macos\.zip|linux\.tar\.gz)`", f"`AIShowdown-v{new}-\\1`")],
     }
     for readme in ["dist/README.txt", "dist/README-macOS.txt", "dist/README-Linux.txt"]:
-        edits[readme] = [(r"^(3D FIGHTER  -  )v[\d.]+", f"\\1v{new}")]
+        edits[readme] = [(r"^((?:3D FIGHTER|AI Showdown)  -  )v[\d.]+", f"\\1v{new}")]
     for path, rules in edits.items():
         full = os.path.join(ROOT, path)
         if path.startswith("dist/itch/") and not os.path.exists(full):
@@ -186,6 +186,7 @@ def build_windows(version: str) -> str:
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         z.write(exe, "AIShowdown/AIShowdown.exe")
         z.write(os.path.join(DIST, "README.txt"), "AIShowdown/README.txt")
+        z.write(os.path.join(DIST, "manual.html"), "AIShowdown/manual.html")
     print(f"wrote {os.path.relpath(out, ROOT)} ({os.path.getsize(out) // (1024 * 1024)} MB)")
     return out
 
@@ -229,6 +230,7 @@ def build_linux(version: str) -> str:
         # A tarball keeps the executable bit; a zip made on Windows would lose it.
         tar.add(binary, arcname="AIShowdown/AIShowdown.x86_64", filter=owned_by_root(0o755))
         tar.add(os.path.join(DIST, "README-Linux.txt"), arcname="AIShowdown/README.txt", filter=owned_by_root(0o644))
+        tar.add(os.path.join(DIST, "manual.html"), arcname="AIShowdown/manual.html", filter=owned_by_root(0o644))
     print(f"wrote {os.path.relpath(out, ROOT)} ({os.path.getsize(out) // (1024 * 1024)} MB)")
     smoke_linux(out)
     return out

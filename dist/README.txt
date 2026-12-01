@@ -52,8 +52,8 @@ MODES
 - Demo              - Two CPU fighters until you press a button
 - Options / Best Scores / Replays / Credits
 
-Note: The Online menu is hidden in this build (online/servers.json still
-points at the original 3D Fighter lobby server).
+Note: The Online menu is hidden in this build (there is no
+AI Showdown lobby server yet).
 
 
 CONTROLS
