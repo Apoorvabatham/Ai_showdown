@@ -11,11 +11,20 @@ extends Node3D
 
 const LIFE_DIR := "res://data/stage_life/"
 const AUDIO_DIR := "res://assets/audio/stage/"
+const CROWD_DIR := AUDIO_DIR + "crowd/"
 const MAX_ACTORS := 20
 const MAX_BUBBLES := 2
 const BUBBLE_GAP := 0.7 # seconds an older bubble keeps its place before a newer one may replace it
 const KEY_COOLDOWN := 1.5 # per shout key
 const VOICE_DB := -6.0
+const CROWD_DB := -8.0
+## Fight key -> whole-crowd reaction takes (assets/audio/stage/crowd/<name>_N.wav). Only the
+## loud, shared moments get a sound; the per-actor voice lines are played separately.
+const KEY_CROWD_SOUNDS := {
+	"super": ["super_cheer", "super_ooh"],
+	"ko": ["ko_cheer"],
+	"wall_hit": ["wall_gasp"],
+}
 ## What each key makes the people do (first one the actor supports; others pick from their own list).
 const KEY_REACTIONS := {
 	"big_hit": [&"gasp", &"cheer", &"point"],
@@ -189,6 +198,7 @@ func trigger(key: String) -> void:
 		var index := _rng.randi() % lines.size()
 		shout_line(str(lines[index]), key, null, index)
 	_react(key)
+	_play_crowd_reaction(key)
 	for entry in events.get(key, []):
 		if entry is String:
 			event_runner.run(StringName(entry))
@@ -271,6 +281,38 @@ func _play_voice(key: String, index: int, actor: StageActor) -> void:
 	player.position = Vector3(0, actor.head_height, 0)
 	player.finished.connect(player.queue_free)
 	player.play()
+
+
+## Plays a whole-crowd reaction for `key` (a super cheer/ooh, a big KO cheer, a wall-splat
+## gasp) from assets/audio/stage/crowd/. Non-positional on the Ambience bus, so it blends
+## with the stage's background crowd and Options → Ambience Volume controls it. Cosmetic
+## only, and silent in headless (tests) or on a stage with no crowd.
+func _play_crowd_reaction(key: String) -> void:
+	if DisplayServer.get_name() == "headless" or actors.is_empty():
+		return
+	var names: Array = KEY_CROWD_SOUNDS.get(key, [])
+	if names.is_empty():
+		return
+	var stream := _crowd_stream(str(names[_rng.randi() % names.size()]))
+	if stream == null:
+		return
+	var player := AudioStreamPlayer.new()
+	player.stream = stream
+	player.bus = &"Ambience"
+	player.volume_db = CROWD_DB + _rng.randf_range(-1.5, 1.0)
+	player.pitch_scale = _rng.randf_range(0.97, 1.03)
+	add_child(player)
+	player.finished.connect(player.queue_free)
+	player.play()
+
+
+## The first take <name>_N.wav (N = 1..8) present in CROWD_DIR, or null.
+func _crowd_stream(name: String) -> AudioStream:
+	for n in range(1, 9):
+		var path := "%s%s_%d.wav" % [CROWD_DIR, name, n]
+		if ResourceLoader.exists(path):
+			return load(path) as AudioStream
+	return null
 
 
 func bubble_count() -> int:
