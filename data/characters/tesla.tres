@@ -101,7 +101,7 @@ posture = {
 intro_animation = &"fight/intro_shadowbox"
 intro_expression = &"smirk"
 intro_lines = PackedStringArray("This fight will be done in two weeks. Probably.", "I\'d put my odds at a solid sixty-nine percent.", "Let\'s make fighting multiplanetary.")
-win_quotes = PackedStringArray("Rapid unscheduled disassembly. Yours.", "Concerning.", "Exactly.")
+win_quotes = PackedStringArray("Rapid unscheduled disassembly. Yours.", "Concerning.", "Exactly.", "My humanoid bot will do that combo in two weeks, tops.", "Looking into it. Turns out you lost.", "First principles say your guard had too many parts.", "Next match is on Mars. Bring your own oxygen.")
 rival_lines = {
 "ram": ["You turned my nonprofit into a product!", "My lawyers will handle the rematch."],
 "zuckerbot": ["Cage match. Finally. I'm literally ready.", "Told you I'd show up."]

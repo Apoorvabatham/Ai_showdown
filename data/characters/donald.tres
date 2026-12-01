@@ -104,7 +104,7 @@ posture = {
 intro_animation = &"fight/intro_beckon"
 intro_expression = &"smirk"
 intro_lines = PackedStringArray("Many people are saying I\'m the best fighter. Tremendous.", "This fight is rigged. Very unfair. I\'ll win anyway.", "We\'re putting a big, beautiful tariff on your punches.")
-win_quotes = PackedStringArray("Nobody has ever seen a win like that. Nobody.", "Tariffed. One hundred and forty-five percent.", "You\'re fired.")
+win_quotes = PackedStringArray("Nobody has ever seen a win like that. Nobody.", "Tariffed. One hundred and forty-five percent.", "You\'re fired.", "A total landslide. Even the judges are crying, they\'re so impressed.", "Very low-energy guard. Sad!", "We slapped a massive, record-breaking tariff on your entire moveset.", "Frankly, they said nobody could combo like me. They were right.")
 rival_lines = {
 "xi": ["Your punches are coming in way too cheap.", "Great deal. Best deal ever."]
 }

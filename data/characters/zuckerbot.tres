@@ -92,7 +92,7 @@ posture = {
 intro_animation = &"fight/intro_beckon"
 intro_expression = &"smirk"
 intro_lines = PackedStringArray("Hello, fellow human. I, too, enjoy combat.", "Let\'s connect. With my fist.", "I\'ve been training. In real life, even.")
-win_quotes = PackedStringArray("Thank you for your data.", "Senator, I won a fight.", "Move fast and break things. Like you.")
+win_quotes = PackedStringArray("Thank you for your data.", "Senator, I won a fight.", "Move fast and break things. Like you.", "Engagement metrics on that takedown are off the charts.", "I trained my grappling weights on open-source jiu-jitsu.", "Look at the bright side: nobody needs legs in the Metaverse.", "Wait here while I celebrate with some smoked meats.")
 rival_lines = {
 "tesla": ["You actually showed up for the cage match.", "Next time, bring legs. Real ones."]
 }
