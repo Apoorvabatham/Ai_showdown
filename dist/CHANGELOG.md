@@ -9,9 +9,9 @@ Player-facing notes for each release. Newest first.
 - **One-button Power and Super.** Press Power for your fighter's signature special
   (hold a direction with Power for their other specials) and press Super once the
   SUPER meter is full. No motion inputs, no cancels to memorise.
-- **How to play card** on the main menu: controls for keyboard and gamepad, the
-  modes, and a few tips. It stays out of the way during the attract-mode demo
-  fights.
+- **How to play card** before your first fight: Power, Super, block and sidestep
+  with your own keys or gamepad buttons. Open it again any time from the pause
+  menu. It stays out of the way during the attract-mode demo fights.
 - **Credits screen** with the full credits roll, including the fighter voices and
   every asset pack used in the game.
 - **Easy is the default CPU level**, so a first match is a fair fight instead of a
