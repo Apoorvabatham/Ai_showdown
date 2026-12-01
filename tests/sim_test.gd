@@ -5249,6 +5249,34 @@ func showdown_tests() -> void:
 				problems.append("%s: rival line for unknown %s" % [c.id, rival])
 	check("Showdown: every fighter has a kit, its own moveset with one super, CPU style, portrait, outfit and cut-in",
 		problems.is_empty(), "; ".join(problems))
+	# C23: character select has a "?" Random tile that yields a valid roster fighter.
+	var cs_scene: PackedScene = load("res://scenes/character_select.tscn")
+	var cs = cs_scene.instantiate()
+	root.add_child(cs)
+	await process_frame
+	var roster_box := cs.get_node("%Roster") as GridContainer
+	var random_tile := roster_box.get_child(roster_box.get_child_count() - 1) as Button
+	var random_label := ""
+	for child in random_tile.get_children():
+		if child is Label and (child as Label).text == "Random":
+			random_label = "Random"
+	check("Showdown C23: character select ends with a Random tile", roster_box.get_child_count() == gs.roster.size() + 1
+		and random_tile != null and cs._random_index == gs.roster.size() and random_label == "Random")
+	var random_ok := true
+	var random_ids := {}
+	for i in 30:
+		var picked: CharacterData = cs._random_roster_fighter()
+		if picked == null or not gs.roster.has(picked):
+			random_ok = false
+			break
+		if picked.archetype == "Boss": # AGI is left out of the random pool
+			random_ok = false
+			break
+		random_ids[picked.id] = true
+	check("Showdown C23: choosing Random yields a valid roster fighter (never the boss)", random_ok and random_ids.size() > 1,
+		str(random_ids.keys()))
+	cs.queue_free()
+	await process_frame
 	# Every move's animation must name a real clip in the fighter animation libraries
 	# (FighterModel.show_clip warns and shows the T-pose otherwise).
 	var missing := []
