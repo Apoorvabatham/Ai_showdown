@@ -73,7 +73,10 @@ func run() -> void:
 	var flame := rocket.find_child("Flame", true, false) as Node3D
 	if flame:
 		flame.visible = true
-	big_text("LIFTOFF!", rocket.global_position + Vector3(0, 7.5, 2.5), Color(1.0, 0.58, 0.18), 0.75, 0.8)
+	var exhaust := SuperStandins.fire_particles(1.2)
+	exhaust.global_position = rocket.global_position + Vector3(0, 0.35, 0)
+	rocket.add_child(exhaust)
+	big_text("LIFTOFF!", rocket.global_position + Vector3(0, 8.5, 2.5), Color(1.0, 0.58, 0.18), 0.9, 0.8)
 	sound("rocket_launch_roar")
 	shot("launch_pad", "Cam_Launch")
 	track = rocket

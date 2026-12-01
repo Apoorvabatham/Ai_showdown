@@ -125,7 +125,7 @@ func run() -> void:
 	victim.visible = false
 	victim.scale = VICTIM_IN_PAGE_SCALE
 	pixels.visible = true
-	big_text("404: SKILL NOT FOUND!", window.global_position + Vector3(0, 4.1, 0.8), Color(1.0, 0.3, 0.3), 0.56, 1.0)
+	big_text("404: SKILL NOT FOUND!", window.global_position + Vector3(0, 4.1, 0.8), Color(1.0, 0.3, 0.3), 0.7, 1.0)
 	scatter_pixels()
 	await wait(SCATTER_TIME)
 	await wait(EMPTY_TIME)

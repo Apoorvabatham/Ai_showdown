@@ -123,9 +123,9 @@ func _shirt_word(helper: ScenePuppet, word: String, color: Color) -> void:
 	label.font = preload("res://assets/fonts/InterDisplay-BlackItalic.otf")
 	label.text = word
 	label.font_size = 96
-	label.pixel_size = 0.004
+	label.pixel_size = 0.0055
 	label.modulate = color.lightened(0.5)
-	label.outline_size = 14
+	label.outline_size = 18
 	label.outline_modulate = Color(0.05, 0.05, 0.05)
 	label.position = Vector3(0, 1.3, -0.26)
 	label.rotation.y = PI

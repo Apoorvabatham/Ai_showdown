@@ -95,7 +95,7 @@ func run() -> void:
 	shot("oval_desk", "Cam_Desk", desk + Vector3(0, 0.9, -0.6))
 	var lift := create_tween()
 	lift.tween_property(stamp, "global_position:y", desk.y + 4.8, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	big_text("500% TARIFFED!", desk + Vector3(0, 1.4, 0.4), Color(1.0, 0.28, 0.28), 0.75)
+	big_text("500% TARIFFED!", desk + Vector3(0, 1.4, 0.4), Color(1.0, 0.28, 0.28), 0.95)
 	donald.play(&"fight/victory_flex")
 	donald.face = &"grin"
 	await wait(AFTER_TIME - 0.35)
