@@ -65,7 +65,7 @@ body_shape = {
 intro_animation = &"fight/intro_shadowbox"
 intro_expression = &"smirk"
 intro_lines = PackedStringArray("Recommended for you: defeat.", "Optimising for your attention.", "You will keep playing. You always do.")
-win_quotes = PackedStringArray("Thank you for your engagement.", "Are you still watching?", "Your screen time today: too much.")
+win_quotes = PackedStringArray("Thank you for your engagement.", "Are you still watching?", "Your screen time today: too much.", "Your defeat performed well in our A/B test.", "Up next in five seconds: another loss.", "Reward function maximized. Your health bar was the cost.", "Would you like to upgrade to Premium to continue?")
 rival_lines = {
 "zuckerbot": ["I made you.", "Engagement: up 400 percent."]
 }

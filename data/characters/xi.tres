@@ -109,7 +109,7 @@ posture = {
 }
 intro_animation = &"fight/intro_oath"
 intro_lines = PackedStringArray("This fight has been approved in advance.", "Search results for your victory: none found.", "Harmony will be restored.")
-win_quotes = PackedStringArray("This match did not happen.", "Your defeat is trending. Officially.", "Stability maintained.")
+win_quotes = PackedStringArray("This match did not happen.", "Your defeat is trending. Officially.", "Stability maintained.", "Your entire combo has been redacted for public harmony.", "We achieved the same knockout on one-tenth the compute budget.", "Please hold while we add your defeat to the Five-Year Plan.", "Nothing to see here. Move along, citizen.")
 rival_lines = {
 "donald": ["Your tariffs do not frighten me.", "Trade war: concluded."]
 }

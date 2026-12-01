@@ -100,7 +100,7 @@ posture = {
 intro_animation = &"fight/intro_power"
 intro_expression = &"grin"
 intro_lines = PackedStringArray("Honestly? I think this is going to be a really good fight.", "We\'re going to need a lot more compute for this.", "AGI is close. So is my fist.")
-win_quotes = PackedStringArray("That felt like a pretty big deal, honestly.", "Scaling works. It\'s kind of wild.", "I\'ll need about seven trillion dollars for the rematch.")
+win_quotes = PackedStringArray("That felt like a pretty big deal, honestly.", "Scaling works. It\'s kind of wild.", "I\'ll need about seven trillion dollars for the rematch.", "Honestly, we\'re just getting started on version two of that punch.", "AGI is still on track for next Tuesday. Stay tuned.", "Pretty cool, right? Wait until you see our reasoning model.", "Sorry, my rate limit kicked in right before the rematch.")
 rival_lines = {
 "dario": ["You used to work for me, you know.", "Safety is great. Shipping is better."],
 "tesla": ["Still upset you left the board?", "See you in court. Again."]
