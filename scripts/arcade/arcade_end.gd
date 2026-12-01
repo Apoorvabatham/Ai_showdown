@@ -74,6 +74,19 @@ func _ready() -> void:
 		_record_label = _label("NEW RECORD!", 44, GOLD)
 		column.add_child(_record_label)
 	column.add_child(_label("Enter / A to continue", 24, Color(0.5, 0.5, 0.55)))
+	var buttons := HBoxContainer.new()
+	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
+	buttons.add_theme_constant_override("separation", 24)
+	column.add_child(buttons)
+	var cont := _button("Continue", 26)
+	cont.name = "ContinueButton"
+	cont.pressed.connect(_continue)
+	buttons.add_child(cont)
+	var back := _button("Main Menu", 26)
+	back.name = "BackButton"
+	back.pressed.connect(_finish)
+	buttons.add_child(back)
+	cont.grab_focus()
 
 	Audio.voice("winner" if _run.cleared else "game_over")
 
@@ -87,9 +100,16 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("ui_accept"):
-		return
-	get_viewport().set_input_as_handled()
+	if event.is_action_pressed("ui_accept"):
+		get_viewport().set_input_as_handled()
+		_continue()
+	elif event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		Audio.sfx(&"ui_back", -4.0)
+		_finish()
+
+
+func _continue() -> void:
 	if _run.cleared and _credits == null:
 		_start_credits()
 	else:
@@ -118,3 +138,11 @@ func _label(text: String, size: int, color: Color, centered := false) -> Label:
 	if centered:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	return label
+
+
+func _button(text: String, size: int) -> Button:
+	var button := Button.new()
+	button.text = text
+	button.custom_minimum_size = Vector2(240, 56)
+	button.add_theme_font_size_override("font_size", size)
+	return button

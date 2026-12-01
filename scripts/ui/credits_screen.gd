@@ -64,8 +64,28 @@ func _build() -> void:
 	hint.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	hint.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	hint.offset_right = -40
-	hint.offset_bottom = -30
+	hint.offset_bottom = -88
 	add_child(hint)
+
+	# Keep focus_mode = FOCUS_NONE (and never grab_focus): a focused Button eats ui_up/ui_down.
+	var back := Button.new()
+	back.name = "BackButton"
+	back.text = "Back"
+	back.custom_minimum_size = Vector2(180, 48)
+	back.add_theme_font_size_override("font_size", 24)
+	back.focus_mode = Control.FOCUS_NONE
+	back.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	back.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	back.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	back.offset_right = -40
+	back.offset_bottom = -30
+	back.pressed.connect(_back)
+	add_child(back)
+
+
+func _back() -> void:
+	Audio.sfx(&"ui_back", -4.0)
+	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
 
 
 ## Reads assets/CREDITS.md and turns each Markdown table row into one plain line:
@@ -102,8 +122,7 @@ static func asset_credit_lines(text := "") -> PackedStringArray:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
-		Audio.sfx(&"ui_back", -4.0)
-		get_tree().change_scene_to_file(MAIN_MENU_SCENE)
+		_back()
 	elif event.is_action_pressed("ui_down"):
 		_scroll.scroll_vertical += int(SCROLL_STEP)
 	elif event.is_action_pressed("ui_up"):
