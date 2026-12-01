@@ -25,6 +25,7 @@ func _initialize() -> void:
 	settings.display_mode = settings.DisplayMode.WINDOWED # 16:9 whatever the player's display setting
 	settings.window_size = settings.WINDOW_SIZES.find(Vector2i(1920, 1080))
 	settings.fight_intros = false # straight to the neutral fight view (not saved)
+	settings.seen_how_to_play = true # the first-launch card would cover the fight shots
 	settings.apply_display()
 	for i in 10:
 		await process_frame
