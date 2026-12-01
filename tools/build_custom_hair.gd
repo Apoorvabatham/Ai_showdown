@@ -763,16 +763,18 @@ func _build_xi_sweep(style: String) -> void:
 		if p.z > 0.020:
 			var front := clampf((p.z - 0.020) / 0.055, 0.0, 1.0)
 			var temple := clampf((ax - 0.020) / 0.045, 0.0, 1.0)
-			var low_front := clampf((1.805 - p.y) / 0.075, 0.0, 1.0)
-			p.y += front * low_front * (0.020 + 0.010 * temple)
-			p.z -= front * low_front * (0.010 + 0.010 * temple)
-		# 3. Combed straight back with moderate, neat top volume (tame the asymmetric front tuft).
+			var low_front := clampf((1.800 - p.y) / 0.070, 0.0, 1.0)
+			p.y += front * low_front * (0.015 + 0.009 * temple)
+			p.z -= front * low_front * (0.008 + 0.008 * temple)
+		# 3. Combed straight back with neat, rounded top volume (tame the tall front wave
+		# without flattening the crown into the 1.810 skull).
 		if p.y > 1.75:
 			var top_t := clampf((p.y - 1.75) / 0.09, 0.0, 1.0)
-			p.z -= top_t * 0.010
-			# Smooth down the tall right-side wave while keeping neat fullness on top.
-			if p.y > 1.815:
-				p.y = 1.815 + (p.y - 1.815) * 0.68
+			p.z -= top_t * 0.009
+			if p.y > 1.820:
+				p.y = 1.820 + (p.y - 1.820) * 0.60
+			if ax < 0.055 and p.z > -0.055 and p.z < 0.055 and p.y > 1.795:
+				p.y = maxf(p.y, 1.820)
 		verts[i] = p
 
 	for t in indices.size() / 3:
@@ -784,7 +786,7 @@ func _build_xi_sweep(style: String) -> void:
 			st.set_weights(weights.slice(c * 4, c * 4 + 4))
 			st.add_vertex(verts[c])
 
-	_save_hair(st, mi, style, indices.size() / 3, 0.55, 0.5)
+	_save_hair(st, mi, style, indices.size() / 3, 0.45, 0.6)
 	source.free()
 
 ## 7. Yann LeCant: Wavy French academic side-part with cowlick

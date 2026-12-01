@@ -58,46 +58,46 @@ realistic_shading = true
 victory_animations = Array[StringName]([&"fight/victory_oath", &"fight/victory_fist_pump"])
 placeholder_color = Color(0.8, 0.12, 0.12, 1)
 body_shape = {
-&"Head": Vector3(1.14, 1.01, 1.07),
-&"calf": Vector3(1.14, 1, 1.14),
-&"clavicle": Vector3(1.16, 1, 1.1),
-&"lowerarm": Vector3(1.08, 1, 1.08),
-&"neck_01": Vector3(1.24, 0.92, 1.22),
-&"pelvis": [Vector3(1.34, 1, 1.4), Vector3(0, 0, 0.02)],
-&"spine_01": [Vector3(1.5, 1, 1.7), Vector3(0, 0, 0.05)],
-&"spine_02": [Vector3(1.42, 1, 1.54), Vector3(0, 0, 0.035)],
-&"spine_03": Vector3(1.26, 1, 1.24),
-&"thigh": Vector3(1.22, 1, 1.22),
-&"upperarm": Vector3(1.14, 1, 1.14)
+&"Head": Vector3(1.14, 0.99, 1.06),
+&"calf": Vector3(1.1, 1, 1.1),
+&"clavicle": Vector3(1.15, 1, 1.08),
+&"lowerarm": Vector3(1.06, 1, 1.06),
+&"neck_01": Vector3(1.2, 0.91, 1.18),
+&"pelvis": [Vector3(1.28, 1, 1.28), Vector3(0, 0, 0.025)],
+&"spine_01": [Vector3(1.4, 1, 1.36), Vector3(0, 0, 0.035)],
+&"spine_02": [Vector3(1.36, 1, 1.32), Vector3(0, 0, 0.03)],
+&"spine_03": [Vector3(1.26, 1, 1.2), Vector3(0, 0, 0.02)],
+&"thigh": Vector3(1.18, 1, 1.18),
+&"upperarm": Vector3(1.1, 1, 1.1)
 }
 face_shape = {
 "age": 73,
-&"brow": 0.001,
-&"cheekbones": 0.0025,
-&"chin": -0.0025,
-&"chin_forward": -0.001,
-&"chin_round": 0.005,
+&"brow": 0.0,
+&"cheekbones": 0.005,
+&"chin": -0.0015,
+&"chin_forward": 0.0005,
+&"chin_round": 0.006,
 &"double_chin": 0.014,
 &"eye_fold": 0.25,
-&"eye_open": 0.0001,
+&"eye_open": 0.0002,
 &"eye_tilt": 0.0002,
 &"face_length": 0.96,
-&"fullness": 0.012,
-&"jaw": 1.14,
-&"jowls": 0.006,
-&"lips": 0.001,
-&"mouth_width": 0.98,
+&"fullness": 0.011,
+&"jaw": 1.04,
+&"jowls": 0.004,
+&"lips": 0.0005,
+&"mouth_width": 1.03,
 &"nose_bridge": 0.0,
 &"nose_length": 0.001,
-&"nose_width": 1.08
+&"nose_width": 1.06
 }
-brow_scale = Vector3(0.96, 0.72, 1)
-hair_scale = Vector3(1.06, 1, 1.06)
-hair_offset = Vector3(0, 0, -0.003)
+brow_scale = Vector3(0.95, 0.7, 1.06)
+hair_scale = Vector3(1.06, 1.03, 1.06)
+hair_offset = Vector3(0, 0.002, -0.003)
 eye_texture = ExtResource("2_b1ku0")
 face_rest = {
 &"brow_up": 0.28,
-&"smile": 0.45,
+&"smile": 0.85,
 &"squint": 0.0
 }
 posture = {
