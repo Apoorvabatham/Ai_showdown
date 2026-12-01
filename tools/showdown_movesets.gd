@@ -147,7 +147,7 @@ const MOVESETS := {
 	},
 	# Sundar Pickai: zoner / trapper (was a copy of Jensen's kit).
 	&"sundar": {
-		stats = {max_health = 1030, archetype = "Zoner"},
+		stats = {max_health = 1030, archetype = "Long-range"},
 		remove = ["dragon_barrage", "dragon_finish"],
 		tweak = {
 			jab = {animation = &"style/sundar_jab", animation_impact = 0.10, startup = 5, active = 2, recovery = 8},

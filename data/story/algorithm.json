@@ -76,7 +76,7 @@
         },
         {
           "who": "algorithm",
-          "line": "Autocomplete prediction: you will lose in exactly twelve frames."
+          "line": "Autocomplete prediction: you will lose in exactly 0.2 seconds."
         }
       ],
       "after_win": [

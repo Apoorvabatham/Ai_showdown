@@ -29,7 +29,7 @@ const STAGES := [
 	{path = SENATE_STAGE, name = "Senate Hearing Room", thumb = "res://assets/ui/stages/senate.png",
 		blurb = "A televised hearing on AI oversight. Everyone is under oath."},
 	{path = FOUNDRY_STAGE, name = "GPU Foundry", thumb = "res://assets/ui/stages/foundry.png",
-		blurb = "Where 3nm wafers meet 3-frame jabs. Don't touch the EUV scanner."},
+		blurb = "Where 3nm wafers meet lightning-fast jabs. Don't touch the EUV scanner."},
 ]
 ## The original 3D Fighter stages (still in the project: the AI Showdown stages build on
 ## them), used by the engine regression tests.

@@ -35,7 +35,7 @@
 script = ExtResource("23_bdy5b")
 id = &"sundar"
 display_name = "Sundar Pickai"
-archetype = "Zoner"
+archetype = "Long-range"
 description = "Unflappable and endlessly polite. Ranks your weaknesses and serves you ten blue links' worth of fireballs. Takes a hit better than he throws one."
 select_order = 7
 kit = &"kenji"
