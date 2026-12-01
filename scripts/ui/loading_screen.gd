@@ -25,6 +25,11 @@ const TIPS := [
 	"Supers that connect cut to a scene: if they miss or get blocked, they're just a big hit.",
 	"Sundar's super is called 404 Not Found. It still hits.",
 	"Donald's Build the Wall is a barrier. It is exactly as subtle as it sounds.",
+	"Every fighter's Power (O / LB) is a different signature move — same button, entirely different bad news.",
+	"Super (P / RT) only fires on a full bar, so at 99% it's just a very confident button press.",
+	"The SUPER meter carries over between rounds, so a full bar at the bell is a head start, not a souvenir.",
+	"Dario's Rulebook Shield and Xi's Censorship both bounce fireballs straight back at the sender.",
+	"Knock someone out in the Mensa and the students start a food fight.",
 ]
 
 var _paths: Array[String] = []
