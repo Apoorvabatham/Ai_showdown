@@ -28,13 +28,8 @@ const TIPS := [
 	"Every fighter's Power (O / LB) is a different signature move — same button, entirely different bad news.",
 	"Super (P / RT) only fires on a full bar, so at 99% it's just a very confident button press.",
 	"The SUPER meter carries over between rounds, so a full bar at the bell is a head start, not a souvenir.",
-	"Blocking is not free: the heavier specials still chip health through your guard.",
-	"Catch an opponent during their own attack and it's a counter: 25% more damage and a longer stun.",
-	"Super armour absorbs one hit during startup, but a super punches straight through it.",
-	"Dario's Rulebook Shield and Xi's Censorship both bounce fireballs back, and two ordinary shots simply cancel each other.",
-	"Mira's Huling Hagupit lands eight hits; Ram's Scaling Law is the same move with a better pitch deck.",
-	"The ring's ropes bounce you back, while every other stage splats you into a wall for extra damage.",
-	"The Senate crowd bangs the gavel for supers and KOs; in Mensa, a KO starts the food fight.",
+	"Dario's Rulebook Shield and Xi's Censorship both bounce fireballs straight back at the sender.",
+	"Knock someone out in the Mensa and the students start a food fight.",
 ]
 
 var _paths: Array[String] = []
