@@ -506,6 +506,12 @@ and any requests for other agents.
   - Full balance sim (`godot --headless --path . -s res://tools/balance_sim.gd -- 2 2 all`): 242 matches across 121 pairings, all 10 regular fighters are within 41%–57% win rate.
   - Full regression test suite (`godot --headless --path . -s res://tests/sim_test.gd`) passes with **`0 failure(s)`**.
 
+## [G7c] Crowd reactions (Dec 1, 2026)
+- Stage-life crowds on the four AI-industry stages (Server Farm, Mensa, Senate, Foundry) now react with sound: a cheer/ooh when a super lands, a big cheer on a K.O., a gasp on a wall splat.
+- New takes synthesized by `tools/make_crowd_sounds.py` in `assets/audio/stage/crowd/` (layered noise + formant "voices", short, normalised to RMS -16 dBFS, peaks <= -1.2 dBFS); credited in `assets/CREDITS.md`.
+- Hooked in `scripts/stage_life/stage_crowd.gd` (`_play_crowd_reaction`, called from `trigger()`): non-positional on the Ambience bus, silent in headless, and never touches the simulation.
+- Verified: full suite `0 failure(s)`.
+
 
 
 
