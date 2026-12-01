@@ -149,3 +149,25 @@ not change gameplay or determinism.
 Put one file per fighter at `assets/audio/voice/fighters/<id>_super_1.ogg` (or .wav / .mp3),
 then `--import`. Optional: `python tools/build_voice_envelopes.py` (needs ffmpeg) for the
 talking mouth.
+
+## 10. Release gate (before a merge or a release)
+
+One command runs the whole check in the current checkout, one Godot job at a time through
+godot-q:
+
+    pwsh -File tools/release_gate.ps1                # everything, incl. windowed screenshots
+    pwsh -File tools/release_gate.ps1 -SkipCaptures  # headless only (no GPU needed)
+
+Steps: `--import` (twice), `tools/build_movesets.gd` then `tools/build_showdown_roster.gd`
+(after them `git status --porcelain -- data` must be empty, i.e. the committed data matches
+its generators), `tests/sim_test.gd` (`0 failure(s)`), `tools/playthrough_all_modes.gd`
+(every mode and menu screen end to end, exit 0) and `tools/capture_screens.gd` (windowed).
+Any step fails on a nonzero exit or a script error in its log; the rest still run. It prints
+a table (step, OK/FAIL, seconds) and the full log of each step (in a temp folder, or
+`-LogDir <dir>`), and exits 1 on any failure. The headless `Parameter "material" is null`
+noise is left out of what it prints.
+
+The screenshots overwrite the tracked JPGs in `docs/review/qa/`: the gate copies them into
+the log folder and restores the tracked ones (if that folder was clean before), unless you
+pass `-KeepCaptures` to commit the new shots. If `data_clean` fails, look at
+`git diff -- data`: either commit the regenerated data or fix the generator.
