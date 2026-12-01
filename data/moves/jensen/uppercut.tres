@@ -6,11 +6,11 @@
 script = ExtResource("1_xoja7")
 name = "Uppercut"
 input = "2HP"
-animation = &"fight/uppercut"
+animation = &"style/jensen_uppercut"
 animation_impact = 0.22
-startup = 8
+startup = 12
 active = 4
-recovery = 24
+recovery = 20
 damage = 98
 hitstun = 0
 blockstun = 16

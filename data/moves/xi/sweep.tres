@@ -6,10 +6,11 @@
 script = ExtResource("1_y7nxu")
 name = "Sweep"
 input = "2HK"
-animation = &"fight/spin_sweep"
-startup = 10
+animation = &"style/xi_sweep"
+animation_impact = 0.28
+startup = 12
 active = 4
-recovery = 26
+recovery = 22
 damage = 84
 hit_level = 2
 hitstun = 0

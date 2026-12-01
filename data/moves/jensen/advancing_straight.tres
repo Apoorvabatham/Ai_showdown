@@ -6,10 +6,9 @@
 script = ExtResource("1_gnepj")
 name = "The More You Buy"
 input = "6HP"
-animation = &"ual1/Punch_Cross"
+animation = &"style/jensen_backfist"
 animation_impact = 0.28
-animation_end = 0.85
-startup = 12
+startup = 16
 recovery = 18
 damage = 93
 hit_level = 0
