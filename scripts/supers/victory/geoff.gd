@@ -105,15 +105,15 @@ func build() -> void:
 			Color(0.06, 0.07, 0.12), _gold_mat)
 	_plaque.name = "CeremonyPlaque"
 	add_child(_plaque)
-	_plaque.global_position = _centre + Vector3(0.0, 3.65, -1.3)
+	_plaque.global_position = _centre + Vector3(0.0, 3.35, -0.9)
 	_plaque.scale = Vector3(0.001, 1.0, 1.0)
 	_plaque.visible = false
 
 
 func run() -> void:
-	camera.fov = 46.0
-	camera.global_position = _centre + Vector3(0.0, 2.25, 5.8)
-	camera.look_at(_centre + Vector3(-0.15, 2.05, -1.0))
+	camera.fov = 48.0
+	camera.global_position = _centre + Vector3(0.0, 2.1, 5.2)
+	camera.look_at(_centre + Vector3(-0.15, 1.95, -1.0))
 	sound("victory")
 
 	# Podium rises with Geoff from below the arena floor.
@@ -145,7 +145,7 @@ func _process(delta: float) -> void:
 		geoff_puppet.face = &"pain"
 	if camera and _time > 0.1 and attacker:
 		camera.global_position.x = _centre.x + sin(_time * 0.2) * 0.55
-		camera.look_at(_centre + Vector3(-0.15, 2.05, -1.0))
+		camera.look_at(_centre + Vector3(-0.15, 1.95, -1.0))
 
 
 func _make_step_label(num: String, color: Color) -> Label3D:

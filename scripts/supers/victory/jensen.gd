@@ -86,8 +86,8 @@ func run() -> void:
 	_signing = false
 	# Done: the jacket flexes, callout floats cleanly above Jensen without hiding the jacket or screen.
 	pen.visible = false
-	var perf := big_text("1000x PERFORMANCE!", winner.global_position + Vector3(0.15, 2.5, 0.2), Color(0.35, 0.95, 1.0), 0.50)
-	perf.outline_size = 18
+	var perf := big_text("1000x PERFORMANCE!", winner.global_position + Vector3(0.45, 3.05, 0.1), Color(0.35, 0.95, 1.0), 0.58)
+	perf.outline_size = 20
 	sound("gpu_sparks", -2.0)
 	winner.look_at(Vector3(camera.global_position.x, winner.global_position.y, camera.global_position.z))
 	winner.play(&"fight/victory_fist_pump")

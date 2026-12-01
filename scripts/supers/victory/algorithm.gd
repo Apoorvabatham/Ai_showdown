@@ -25,10 +25,10 @@ func build() -> void:
 	_screen_frame = SuperStandins.metal(Color(0.04, 0.04, 0.06), 0.9, 0.25)
 
 	_grid_mat = StandardMaterial3D.new()
-	_grid_mat.albedo_color = Color(0.02, 0.08, 0.05, 0.85)
+	_grid_mat.albedo_color = Color(0.015, 0.05, 0.035, 0.9)
 	_grid_mat.emission_enabled = true
 	_grid_mat.emission = Color(0.1, 0.85, 0.3)
-	_grid_mat.emission_energy_multiplier = 0.8
+	_grid_mat.emission_energy_multiplier = 0.35
 	_grid_mat.roughness = 0.2
 
 	# Floor Digital Grid Plane (18m x 12m).
@@ -38,19 +38,19 @@ func build() -> void:
 	# Digital matrix grid lines.
 	for x in 9:
 		var x_pos := -8.0 + float(x) * 2.0
-		digital_grid.add_child(SuperStandins.box(Vector3(0.04, 0.06, 12.0), Vector3(x_pos, 0.01, 0.0), SuperStandins.glow(Color(0.15, 0.95, 0.4), 1.5)))
+		digital_grid.add_child(SuperStandins.box(Vector3(0.04, 0.06, 12.0), Vector3(x_pos, 0.01, 0.0), SuperStandins.glow(Color(0.15, 0.95, 0.4), 1.0)))
 	for z in 7:
 		var z_pos := -5.0 + float(z) * 1.66
-		digital_grid.add_child(SuperStandins.box(Vector3(18.0, 0.06, 0.04), Vector3(0.0, 0.01, z_pos), SuperStandins.glow(Color(0.15, 0.95, 0.4), 1.5)))
+		digital_grid.add_child(SuperStandins.box(Vector3(18.0, 0.06, 0.04), Vector3(0.0, 0.01, z_pos), SuperStandins.glow(Color(0.15, 0.95, 0.4), 1.0)))
 	digital_grid.scale = Vector3(1.0, 0.001, 1.0)
 
-	# 6 Floating Eye Screens in a semi-circular array.
+	# 6 Floating Eye Screens in a semi-circular array, brought close and high enough to read.
 	for i in 6:
 		var angle := lerpf(-PI * 0.42, PI * 0.42, float(i) / 5.0)
-		var dist := 5.4
+		var dist := 4.0
 		var s := _make_screen("Screen%d" % i)
 		add_child(s)
-		var spot := _centre + Vector3(sin(angle) * dist, randf_range(2.2, 3.2), -cos(angle) * dist * 0.5 - 1.5)
+		var spot := _centre + Vector3(sin(angle) * dist, randf_range(2.8, 3.7), -cos(angle) * dist * 0.5 - 0.3)
 		s.global_position = spot
 		s.look_at(_centre + Vector3(0.0, 1.5, 0.0), Vector3.UP)
 		s.rotate_y(PI)
@@ -73,13 +73,13 @@ func run() -> void:
 	for i in screens.size():
 		var s := screens[i]
 		var pop := create_tween()
-		pop.tween_property(s, "scale", Vector3.ONE, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		pop.tween_property(s, "scale", Vector3.ONE * 1.25, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		_glitch_sparkles(s.global_position)
 		await wait(0.14)
 
 	await wait(0.6)
-	var agi_tag := big_text("ALL YOUR BASE\nARE BELONG TO AGI!", _centre + Vector3(0.0, 3.45, -1.5), Color(0.35, 1.0, 0.65), 0.56)
-	agi_tag.outline_size = 20
+	var agi_tag := big_text("ALL YOUR BASE\nARE BELONG TO AGI!", _centre + Vector3(0.0, 3.0, -0.2), Color(0.55, 1.0, 0.35), 0.72)
+	agi_tag.outline_size = 24
 
 
 func _process(delta: float) -> void:

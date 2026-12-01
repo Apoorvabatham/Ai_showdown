@@ -51,8 +51,8 @@ func run() -> void:
 	sound("victory")
 	glitch.cover(false)
 	glitch.burst(0.5)
-	var welcome := big_text("WELCOME TO\nTHE METAVERSE!", spot + Vector3(0.0, 2.7, -1.0), Color(1.0, 0.94, 0.72), 0.52, 1.6)
-	welcome.outline_size = 18
+	var welcome := big_text("WELCOME TO\nTHE METAVERSE!", spot + Vector3(0.0, 2.95, -0.8), Color(1.0, 0.97, 0.45), 0.78, 1.6)
+	welcome.outline_size = 22
 	await wait(0.4)
 
 	# He logs in, big head and all, and dances.
@@ -66,6 +66,6 @@ func run() -> void:
 	# Hero shot: a low close-up of the flex; the legless loser floats behind.
 	shot("metaverse", "Cam_Hero", spot + Vector3(0.15, 1.15, 0))
 	winner.play(&"fight/victory_flex")
-	var legs_tag := big_text("LEGS SOLD SEPARATELY!", loser.global_position + Vector3(0.0, 2.1, 0.2), Color(1.0, 0.94, 0.72), 0.44)
-	legs_tag.outline_size = 18
+	var legs_tag := big_text("LEGS SOLD SEPARATELY!", loser.global_position + Vector3(0.0, 2.35, 0.2), Color(1.0, 0.96, 0.4), 0.62)
+	legs_tag.outline_size = 22
 	Fx.pixels(self, spot + Vector3(0, 1.3, 0), 12, 1.8)

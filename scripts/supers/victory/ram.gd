@@ -61,10 +61,10 @@ func build() -> void:
 	var sub_label := Label3D.new()
 	sub_label.font = preload("res://assets/fonts/InterDisplay-BlackItalic.otf")
 	sub_label.text = "★ PLEASE DEPOSIT ANOTHER $7 TRILLION IN COMPUTE ★"
-	sub_label.font_size = 44
-	sub_label.pixel_size = 0.0048
+	sub_label.font_size = 38
+	sub_label.pixel_size = 0.0040
 	sub_label.modulate = Color(0.35, 0.95, 1.0)
-	sub_label.outline_size = 12
+	sub_label.outline_size = 10
 	sub_label.outline_modulate = Color(0.02, 0.05, 0.1)
 	sub_label.shaded = false
 	sub_label.position = Vector3(0.0, -0.58, 0.06)
@@ -82,7 +82,7 @@ func run() -> void:
 	drop.tween_property(banner_root, "global_position:y", _centre.y + 3.25, 0.85).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 	await wait(0.85)
 
-	var sing := big_text("SINGULARITY ACHIEVED:\nSEND $7T!", _centre + Vector3(0.0, 4.95, -2.2), Color(1.0, 0.94, 0.72), 0.54)
+	var sing := big_text("★ SAFETY TEAM: ON VACATION ★", _centre + Vector3(0.0, 4.95, -2.0), Color(1.0, 0.94, 0.72), 0.5)
 	sing.outline_size = 18
 
 	# Fireworks barrage around the triumphant banner.

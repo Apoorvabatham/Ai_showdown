@@ -52,7 +52,7 @@ func build() -> void:
 			Color(0.04, 0.10, 0.12), trim, Color(0.35, 1.0, 0.65))
 	_plaque.name = "WorldModelPlaque"
 	add_child(_plaque)
-	_plaque.global_position = _centre + Vector3(0.0, 3.15, -1.6)
+	_plaque.global_position = _centre + Vector3(0.0, 2.9, -0.9)
 	_plaque.scale = Vector3(0.001, 1.0, 1.0)
 	_plaque.visible = false
 

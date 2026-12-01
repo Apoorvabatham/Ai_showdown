@@ -76,8 +76,15 @@ func run() -> void:
 	_confetti()
 	_goldify_all() # late model pieces (hair, accessories) get the gold too
 	await wait(rise_end)
-	var msg := big_text("SO MUCH WINNING!", _centre + Vector3(0.0, 3.35, -1.8), Color(1.0, 0.94, 0.72), 0.68)
-	msg.outline_size = 18
+	# A solid crimson/gold plaque keeps the punchline readable over the busy skyline.
+	var banner := make_plaque("SO MUCH WINNING!", "★ TREMENDOUS ★", 6.4, Color(0.35, 0.05, 0.08), _gold,
+			Color(1.0, 0.94, 0.6), Color(1.0, 0.86, 0.3))
+	banner.name = "WinningPlaque"
+	add_child(banner)
+	banner.global_position = _centre + Vector3(0.0, 3.15, -1.2)
+	banner.scale = Vector3(0.001, 1.0, 1.0)
+	var pop := create_tween()
+	pop.tween_property(banner, "scale:x", 1.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_confetti()
 	await wait(1.6)
 	_confetti()

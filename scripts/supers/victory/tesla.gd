@@ -83,5 +83,6 @@ func run() -> void:
 	winner.look_at(to_camera)
 	winner.play(&"fight/victory_fist_pump")
 	winner.face = &"grin"
-	var tag := big_text("OCCUPY MARS!\n★ 420x SECURED ★", spot + Vector3(-0.85, 2.75, -0.6), Color(1.0, 0.94, 0.72), 0.46)
-	tag.outline_size = 18
+	# The flag already says OCCUPY MARS, so the callout carries the funny punchline instead.
+	var tag := big_text("★ 420x SECURED ★", spot + Vector3(0.0, 3.15, -0.4), Color(1.0, 0.94, 0.72), 0.55)
+	tag.outline_size = 20

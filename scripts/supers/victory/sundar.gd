@@ -39,17 +39,17 @@ func run() -> void:
 	var toward_camera := right * side
 	camera.fov = 56.0
 	camera.global_position = winner + toward_camera * 6.0 + Vector3(0, 1.2, 0)
-	_cam_look = winner - toward_camera * 6.5 + Vector3(0, 3.6, 0)
+	_cam_look = winner - toward_camera * 6.5 + Vector3(0, 3.5, 0)
 	camera.look_at(_cam_look)
 	track = null
-	board.global_position = winner - toward_camera * 6.5 + Vector3(0, 5.45, 0)
+	board.global_position = winner - toward_camera * 6.5 + Vector3(0, 5.1, 0)
 	board.look_at(board.global_position - toward_camera, Vector3.UP)
 	sound("victory")
 
 	# The sky turns into a results page.
 	board.visible = true
 	var open := create_tween()
-	open.tween_property(board, "scale", Vector3.ONE * 0.70, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	open.tween_property(board, "scale", Vector3.ONE * 0.66, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	var dolly := create_tween()
 	dolly.tween_property(camera, "global_position", winner + toward_camera * 5.3 + Vector3(0, 1.2, 0), 5.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	await wait(0.6)
@@ -102,23 +102,23 @@ static func results_page() -> Node3D:
 	# Result 1: the winner, highlighted.
 	var first := Node3D.new()
 	first.name = "Result1"
-	first.add_child(SuperStandins.box(Vector3(12.6, 2.1, 0.03), Vector3(0, 0.0, -0.01), unlit(Color(0.88, 0.94, 1.0))))
-	first.add_child(text("www.pickai-search.com  >  undefeated", 0.32, Color(0.15, 0.55, 0.2), Vector3(0, 0.68, 0.0)))
-	first.add_child(text("Sundar Pickai - Flawless Victory!", 0.56, Color(0.1, 0.25, 0.8), Vector3(0, 0.05, 0.0)))
-	first.add_child(text("Did you mean: *Opponent knocked out cold*? (0.0001s)", 0.32, Color(0.25, 0.28, 0.35), Vector3(0, -0.65, 0.0)))
+	first.add_child(SuperStandins.box(Vector3(13.4, 2.1, 0.03), Vector3(0, 0.0, -0.01), unlit(Color(0.88, 0.94, 1.0))))
+	first.add_child(text("www.pickai-search.com  >  undefeated", 0.30, Color(0.15, 0.55, 0.2), Vector3(0, 0.68, 0.0)))
+	first.add_child(text("Sundar Pickai - Flawless Victory!", 0.46, Color(0.1, 0.25, 0.8), Vector3(0, 0.05, 0.0)))
+	first.add_child(text("Did you mean: *Opponent knocked out cold*? (0.0001s)", 0.28, Color(0.25, 0.28, 0.35), Vector3(0, -0.65, 0.0)))
 	first.position = Vector3(0, 0.45, 0.04)
 	root.add_child(first)
 	var second := Node3D.new()
 	second.name = "Result2"
-	second.add_child(text("Sponsored: Emergency ice pack for your face", 0.38, Color(0.1, 0.25, 0.75), Vector3(0, 0.0, 0.0)))
-	second.add_child(text("Ad  -  www.ice-for-bruises.biz", 0.28, Color(0.2, 0.5, 0.25), Vector3(0, 0.42, 0.0)))
-	second.position = Vector3(0, -1.5, 0.04)
+	second.add_child(text("Sponsored: Emergency ice pack for your face", 0.32, Color(0.1, 0.25, 0.75), Vector3(0, 0.0, 0.0)))
+	second.add_child(text("Ad  -  www.ice-for-bruises.biz", 0.26, Color(0.2, 0.5, 0.25), Vector3(0, 0.42, 0.0)))
+	second.position = Vector3(0, -1.45, 0.04)
 	root.add_child(second)
 	var third := Node3D.new()
 	third.name = "Result3"
-	third.add_child(text("Tutorial: How to accept defeat gracefully", 0.38, Color(0.1, 0.25, 0.75), Vector3(0, 0.0, 0.0)))
-	third.add_child(text("www.better-luck-next-round.org", 0.28, Color(0.4, 0.42, 0.46), Vector3(0, 0.42, 0.0)))
-	third.position = Vector3(0, -2.8, 0.04)
+	third.add_child(text("Tutorial: How to accept defeat gracefully", 0.32, Color(0.1, 0.25, 0.75), Vector3(0, 0.0, 0.0)))
+	third.add_child(text("www.better-luck-next-round.org", 0.26, Color(0.4, 0.42, 0.46), Vector3(0, 0.42, 0.0)))
+	third.position = Vector3(0, -2.55, 0.04)
 	root.add_child(third)
 	return root
 
