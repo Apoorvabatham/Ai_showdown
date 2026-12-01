@@ -22,7 +22,6 @@ func _ready() -> void:
 	background.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
 	UiStyle.add_backdrop(self, background)
-<<<<<<< HEAD
 	_build()
 
 

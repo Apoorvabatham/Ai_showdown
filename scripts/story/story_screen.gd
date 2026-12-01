@@ -3,7 +3,6 @@ extends Control
 ## and ending sequence reading data/story/<fighter_id>.json.
 
 const MAIN_MENU_SCENE := "res://scenes/main_menu.tscn"
-const CHARACTER_SELECT_SCENE := "res://scenes/character_select.tscn"
 
 const GOLD := Color(1.0, 0.85, 0.25)
 const P1_COLOR := Color(0.55, 0.75, 1.0)
@@ -56,7 +55,7 @@ func _ready() -> void:
 			box.add_child(_continue_button)
 			_continue_button.grab_focus()
 	if skip_label:
-		skip_label.text = "Esc / B: Back"
+		skip_label.text = "Esc / B: Skip"
 	
 	_update_display()
 
@@ -268,19 +267,10 @@ func _finish_story() -> void:
 	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
 
 
-## Back leaves the story and returns to the fighter picker it started from.
-func _back() -> void:
-	if _is_transitioning:
-		return
-	_is_transitioning = true
-	Audio.sfx(&"ui_back", -4.0)
-	get_tree().change_scene_to_file(CHARACTER_SELECT_SCENE)
-
-
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
 		advance_line()
 	elif event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
-		_back()
+		skip()

@@ -393,6 +393,9 @@ func _initialize() -> void:
 	check("the player's settings file is left as it was", not had_settings or FileAccess.get_file_as_bytes(settings_file) == settings_bytes)
 	check("no script errors during the run", errors.count == 0, "%d, first: %s" % [errors.count, errors.first])
 	print("\n%d failure(s)" % fails)
+	paused = false
+	if current_scene:
+		current_scene.free()
 	quit(1 if fails else 0)
 
 func ai_tests() -> void:
@@ -2697,21 +2700,26 @@ func how_to_play_tests() -> void:
 	settings.seen_how_to_play = was_seen
 
 
-## Sends the UI cancel action (Esc / pad B) through the real input pipeline.
-func _cancel_pressed() -> void:
+## Sends one UI action press+release through the real input pipeline.
+func _press_action(action: StringName) -> void:
 	var down := InputEventAction.new()
-	down.action = &"ui_cancel"
+	down.action = action
 	down.pressed = true
 	Input.parse_input_event(down)
 	Input.flush_buffered_events()
 	await process_frame
 	await process_frame
 	var up := InputEventAction.new()
-	up.action = &"ui_cancel"
+	up.action = action
 	up.pressed = false
 	Input.parse_input_event(up)
 	Input.flush_buffered_events()
 	await process_frame
+
+
+## Sends the UI cancel action (Esc / pad B) through the real input pipeline.
+func _cancel_pressed() -> void:
+	await _press_action(&"ui_cancel")
 
 
 func _open_scene(path: String) -> void:
@@ -2760,14 +2768,20 @@ func menu_back_tests() -> void:
 
 	gs.mode = gs.Mode.STORY
 	gs.ensure_selections()
+	gs.story = null
 	await _open_scene("res://scenes/story_screen.tscn")
 	check("Menus: story screen opens with focus", _focus_owner() != null)
+	check("Menus: story screen shows the Skip hint", current_scene.skip_label.text == "Esc / B: Skip")
 	await _cancel_pressed()
-	check("Menus: Esc on the story screen returns to character select (it no longer skips)",
-		current_scene.scene_file_path == "res://scenes/character_select.tscn")
+	check("Menus: Esc on the story screen skips (stays in story, advances to pre-fight)",
+		current_scene.scene_file_path == "res://scenes/story_screen.tscn"
+		and gs.story != null and gs.story.state == StoryRun.State.PRE_FIGHT)
+	gs.story = null
 
 	await _open_scene("res://scenes/credits.tscn")
-	check("Menus: credits open with focus", _focus_owner() != null)
+	check("Menus: credits open with no focused button so Up/Down can scroll", _focus_owner() == null)
+	await _press_action(&"ui_down")
+	check("Menus: Down on credits scrolls the list", current_scene._scroll.scroll_vertical > 0)
 	await _cancel_pressed()
 	check("Menus: Esc on credits returns to the main menu", current_scene.scene_file_path == "res://scenes/main_menu.tscn")
 
@@ -2804,7 +2818,7 @@ func menu_back_tests() -> void:
 	check("Menus: Esc on the internet lobby returns to the online menu", current_scene.scene_file_path == "res://scenes/online_menu.tscn")
 	await _cancel_pressed() # clean up back to the main menu
 
-	# Pause menu: Esc / B closes it, back to the fight.
+	# Pause menu: Esc / B closes Controls panel first, then closes the pause menu back to the fight.
 	gs.mode = gs.Mode.VS_CPU
 	gs.player_character = gs.roster[0]
 	gs.p2_character = gs.roster[2]
@@ -2815,6 +2829,11 @@ func menu_back_tests() -> void:
 	fight.hud.show_pause()
 	await process_frame
 	check("Menus: the pause menu opens with focus", _focus_owner() != null)
+	fight.hud.get_node("%MoveListButton").button_pressed = true
+	await process_frame
+	await _cancel_pressed()
+	check("Menus: Esc closes only the pause menu's Controls panel first",
+		fight.hud.pause_menu.visible and not fight.hud.move_list_panel.visible)
 	await _cancel_pressed()
 	check("Menus: Esc / B closes the pause menu back to the fight", not fight.hud.pause_menu.visible and not paused)
 	paused = false # a failed check must not leave the rest of the suite paused
