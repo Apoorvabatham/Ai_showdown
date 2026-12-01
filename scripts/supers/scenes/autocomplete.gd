@@ -46,6 +46,7 @@ func build() -> void:
 	letters_root = prop("yann/heavy_letters", _letters_standin, terminal_set)
 	letters_root.name = "HeavyLetters"
 	letters_root.visible = false
+	_collect_letters(letters_root)
 
 
 func run() -> void:
@@ -55,7 +56,7 @@ func run() -> void:
 	# 1. Wide shot: Opponent trapped in giant text box, Yann at podium
 	shot("prompt_terminal", "Cam_Wide", box_spot + Vector3(0.0, 0.6, 0.0))
 	sound("opening_sting")
-	big_text("PROMPT: PREDICT NEXT TOKEN", box_spot + Vector3(0, 1.5, 0), Color(0.3, 0.85, 1.0), 0.65, WIDE_TIME - 0.12)
+	big_text("PROMPT: PREDICT NEXT TOKEN", box_spot + Vector3(0, 1.5, 0), Color(0.3, 0.85, 1.0), 0.85, WIDE_TIME - 0.12)
 	await wait(WIDE_TIME)
 
 	# 2. Camera cuts to opponent in text box, typing starts
@@ -119,7 +120,7 @@ func run() -> void:
 	shot("prompt_terminal", "Cam_Yann", yann.global_position + Vector3(0, 1.1, 0))
 	yann.play(&"fight/victory_bow")
 	yann.face = &"smirk"
-	big_text("IT'S JUST AUTOCOMPLETE!", yann.global_position + Vector3(0.7, 1.6, 0), Color(1.0, 0.35, 0.35), 0.65, AFTER_TIME)
+	big_text("IT'S JUST AUTOCOMPLETE!", yann.global_position + Vector3(0.7, 1.6, 0), Color(1.0, 0.35, 0.35), 0.9, AFTER_TIME)
 	await wait(AFTER_TIME)
 
 
@@ -129,6 +130,16 @@ func _process(delta: float) -> void:
 		_shake = move_toward(_shake, 0.0, delta * 0.7)
 		camera.h_offset = randf_range(-1.0, 1.0) * _shake
 		camera.v_offset = randf_range(-1.0, 1.0) * _shake
+
+
+## Collect the real heavy letter blocks (Letter_Y_0, Letter_O_1, ...) from the loaded
+## prop so they can be animated in run(). Falls back to the standin blocks if the prop
+## is missing (in which case _letters_standin already filled letter_nodes).
+func _collect_letters(root: Node3D) -> void:
+	letter_nodes.clear()
+	for child in root.get_children():
+		if child is Node3D and child.name.begins_with("Letter"):
+			letter_nodes.append(child)
 
 
 func _letters_standin() -> Node3D:

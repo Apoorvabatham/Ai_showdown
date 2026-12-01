@@ -86,6 +86,9 @@ func run() -> void:
 	_knockdown = true
 	victim.play(&"ual2/Hit_Knockback")
 	victim.face = &"pain"
+	var dust := SuperStandins.smoke_particles(1.6, 1.2)
+	dust.global_position = opp
+	add_child(dust)
 
 	big_text("7 TRILLION DOLLARS PLEASE.", opp + Vector3(0.4, 2.05, 0.6), Color(1.0, 0.92, 0.6), 0.76, 2.0)
 	await wait(CRASH_TIME - 0.26)
