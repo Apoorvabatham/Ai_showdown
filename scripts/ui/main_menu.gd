@@ -25,6 +25,23 @@ const LOGO_SIZE := Vector2(900, 121)
 ## turned back on).
 const SHOW_ONLINE := false
 const DISCLAIMER := "Parody. Not affiliated with or endorsed by any real person or company."
+const MODE_DESCRIPTIONS := {
+	"StartButton": "Start a VS match against the AI before it automates your workday.",
+	"QuickButton": "One round, random stage, random rival—ship to production immediately.",
+	"ArcadeButton": "Climb the industry ladder until you face the boss nobody can unplug.",
+	"StoryButton": "A fighter-specific campaign with rival drama and a surprisingly dramatic ending.",
+	"VersusButton": "Settle an argument locally on one screen—no pitch deck required.",
+	"TrainingButton": "Practice your big moves on a patient stand-in who never bills by the hour.",
+	"DemoButton": "Let two CPUs settle it on screen while you grab an artisanal coffee.",
+	"OnlineButton": "Challenge distant rivals over a network that definitely won't hallucinate.",
+	"OptionsButton": "Tweak the sound, the visuals, and how merciful the AI feels today.",
+	"BestScoresButton": "High scores you can brag about—until the next model beats them.",
+	"ReplaysButton": "Rewatch your finest victories, or quietly bury the footage.",
+	"CreditsButton": "The real humans and free assets behind this shameless parody.",
+	"QuitButton": "Step away from the screen and go touch some non-virtual grass.",
+}
+
+var _mode_description: Label
 
 
 ## Swaps the text title for the logo, like the title screen's (the label stays as a
@@ -93,8 +110,10 @@ func _ready() -> void:
 	replays_button.pressed.connect(func() -> void: get_tree().change_scene_to_file(REPLAYS_SCENE))
 	credits_button.pressed.connect(func() -> void: get_tree().change_scene_to_file(CREDITS_SCENE))
 	_fit_buttons()
+	_add_mode_description()
 	_add_key_hint()
 	start_button.grab_focus()
+	_set_mode_description(start_button.name)
 	Audio.music(&"menu")
 	# `AIShowdown.exe -- --smoke-test` jumps straight into a fight (packaging checks).
 	if "--smoke-test" in OS.get_cmdline_user_args():
@@ -187,7 +206,7 @@ func _fit_buttons() -> void:
 	center.anchor_left = 0.0
 	center.anchor_right = 0.0
 	center.offset_left = 110.0
-	center.offset_right = 110.0 + 560.0
+	center.offset_right = 110.0 + 700.0
 	var box := $Center/VBox as VBoxContainer
 	box.add_theme_constant_override("separation", 6)
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -221,6 +240,34 @@ func _fit_buttons() -> void:
 			else:
 				button.custom_minimum_size = Vector2(460, 48)
 				button.add_theme_font_size_override("font_size", 22)
+
+
+## One-line mode description below the menu buttons, updated on focus or hover.
+func _add_mode_description() -> void:
+	var box := $Center/VBox as VBoxContainer
+	var gap := Control.new()
+	gap.custom_minimum_size = Vector2(0, 10)
+	box.add_child(gap)
+	_mode_description = Label.new()
+	_mode_description.name = "ModeDescription"
+	_mode_description.custom_minimum_size = Vector2(680, 30)
+	_mode_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_mode_description.add_theme_font_size_override("font_size", 20)
+	_mode_description.add_theme_color_override("font_color", Color(0.75, 0.87, 0.96, 0.95))
+	_mode_description.add_theme_constant_override("outline_size", 6)
+	_mode_description.add_theme_color_override("font_outline_color", Color.BLACK)
+	_mode_description.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(_mode_description)
+	for child in box.get_children():
+		if child is Button and MODE_DESCRIPTIONS.has(child.name):
+			var button := child as Button
+			button.focus_entered.connect(_set_mode_description.bind(button.name))
+			button.mouse_entered.connect(_set_mode_description.bind(button.name))
+
+
+func _set_mode_description(button_name: String) -> void:
+	if _mode_description and MODE_DESCRIPTIONS.has(button_name):
+		_mode_description.text = MODE_DESCRIPTIONS[button_name]
 
 
 ## Key hints, bottom left under the menu.

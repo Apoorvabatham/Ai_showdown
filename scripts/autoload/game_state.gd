@@ -23,13 +23,13 @@ const FOUNDRY_STAGE := "res://scenes/stages/foundry.tscn"
 ## tools/render_stage_thumbs.gd) and a one-line description.
 const STAGES := [
 	{path = SERVER_FARM_STAGE, name = "Server Farm", thumb = "res://assets/ui/stages/server_farm.png",
-		blurb = "A rooftop full of humming GPU racks. Mind the liquid cooling."},
+		blurb = "A rooftop data center where GPUs scream 24/7 and the cooling bill will make you cry. Also good for skydiving—if you enjoy falling toward a server rack."},
 	{path = MENSA_STAGE, name = "Mensa", thumb = "res://assets/ui/stages/mensa.png",
-		blurb = "The university cafeteria at lunch rush. Today's special: alignment soup."},
+		blurb = "Grad students debating AI doom over lukewarm soup. Please don't feed the thesis papers to the AI—it gives them dangerous ideas."},
 	{path = SENATE_STAGE, name = "Senate Hearing Room", thumb = "res://assets/ui/stages/senate.png",
-		blurb = "A televised hearing on AI oversight. Everyone is under oath."},
+		blurb = "Lawmakers earnestly asking if the cloud even works on rainy days. Everyone's under oath, mostly for the C-SPAN footage."},
 	{path = FOUNDRY_STAGE, name = "GPU Foundry", thumb = "res://assets/ui/stages/foundry.png",
-		blurb = "Where 3nm wafers meet 3-frame jabs. Don't touch the EUV scanner."},
+		blurb = "Three-nanometre silicon, ultra-clean rivalry, and a billion-dollar laser you really, really shouldn't lean on."},
 ]
 ## The original 3D Fighter stages (still in the project: the AI Showdown stages build on
 ## them), used by the engine regression tests.
