@@ -14,20 +14,27 @@ extends SceneTree
 ##
 ## Run headless (on the owner's laptop through godot-q):
 ##   godot-q.cmd --headless --path . -s res://tools/playthrough_all_modes.gd [-- story=<id>] [verbose]
-## Player files are left alone: settings are restored byte for byte, and Arcade best scores,
-## Story progress and replays go to scratch files that are deleted afterwards.
+## Player files are left alone: settings, Arcade best scores, Story progress and replays go
+## to scratch files that are deleted afterwards (and the settings file is restored byte for
+## byte as well).
+##
+## Results covered: Vs CPU is lost (P1 stands still), Quick Match is a time-out draw (both
+## stand still for 5 rounds), Versus is won; Arcade goes through a Continue, Story through
+## a Retry. Options, Best Scores, Replays (one saved by the fights above is played back)
+## and Credits run after the modes.
 
 ## Menus, timers and tweens run this much faster than real time.
 const SPEED := 20.0
 ## Simulation ticks per rendered frame while a fight is being played out.
 const TICKS_PER_FRAME := 240
-## A match can last at most 5 rounds of 99 s plus intros and round ends; past this the
-## fight is stuck.
-const MAX_FIGHT_TICKS := 5 * (99 * 60 + 110 + 210) + 600
+## A match lasts at most 5 rounds of 99 s plus intros and round ends (a time-out draw
+## goes the full distance); well past this the fight is stuck.
+const MAX_FIGHT_TICKS := 6 * (99 * 60 + 110 + 210)
 ## Real-time limit per mode, in seconds.
 const TIMEOUTS := {
 	"Boot": 180, "Vs CPU": 300, "1v1 Quick Match": 240, "Arcade": 900, "Story": 1200,
-	"Versus 2P": 300, "Training": 240, "Demo": 240,
+	"Versus 2P": 300, "Training": 240, "Demo": 240, "Options": 120, "Best Scores": 120,
+	"Replays": 240, "Credits": 120,
 }
 ## Arcade: regular fights played before the run skips ahead to the boss (then the ending).
 const ARCADE_FIGHTS_BEFORE_BOSS := 2
@@ -45,6 +52,13 @@ const SCENES := [TITLE, MAIN_MENU, CHARACTER_SELECT, STAGE_SELECT, VS_SCREEN, FI
 const SCRATCH_ARCADE := "user://playthrough_arcade.cfg"
 const SCRATCH_STORY := "user://playthrough_story.cfg"
 const SCRATCH_REPLAYS := "user://playthrough_replays/"
+const SCRATCH_SETTINGS := "user://playthrough_settings.cfg"
+const OPTIONS := "res://scenes/options.tscn"
+const BEST_SCORES := "res://scenes/best_scores.tscn"
+const REPLAYS := "res://scenes/replays.tscn"
+const CREDITS := "res://scenes/credits.tscn"
+## The credit the game must keep (AGENTS.md).
+const BASED_ON := "Based on 3D Fighter by Clint Christopher Canada"
 
 
 ## Collects errors logged while a mode runs (thread safe: loads log from worker threads).
@@ -95,6 +109,8 @@ func _initialize() -> void:
 	var settings_path: String = settings.PATH
 	var had_settings := FileAccess.file_exists(settings_path)
 	var settings_bytes := FileAccess.get_file_as_bytes(settings_path) if had_settings else PackedByteArray()
+	settings.PATH = SCRATCH_SETTINGS # Options saves go to a scratch copy
+	settings.save_settings()
 	var arcade_path := ArcadeRun.save_path
 	var story_path := StoryRun.save_path
 	var replay_dir := Replay.directory
@@ -113,6 +129,10 @@ func _initialize() -> void:
 		["Versus 2P", _versus],
 		["Training", _training],
 		["Demo", _demo],
+		["Options", _options],
+		["Best Scores", _best_scores],
+		["Replays", _replays],
+		["Credits", _credits],
 	]
 	var passed := 0
 	for entry: Array in modes:
@@ -127,7 +147,8 @@ func _initialize() -> void:
 	StoryRun.save_path = story_path
 	Replay.directory = replay_dir
 	_clear_scratch()
-	if had_settings:
+	settings.PATH = settings_path
+	if had_settings: # (belt and braces: nothing should have written the real file)
 		var file := FileAccess.open(settings_path, FileAccess.WRITE)
 		file.store_buffer(settings_bytes)
 		file.close()
@@ -196,7 +217,7 @@ func _vs_cpu() -> bool:
 		return false
 	if not await _pick_stage():
 		return false
-	return await _single_match(gs.Mode.VS_CPU)
+	return await _single_match(gs.Mode.VS_CPU, false, "keep", 1) # P1 stands still and loses
 
 
 func _quick_match() -> bool:
@@ -212,7 +233,7 @@ func _quick_match() -> bool:
 		return false
 	if gs.rounds_to_win() != 1:
 		return _fail("Quick Match should be one round to win, is %d" % gs.rounds_to_win())
-	return await _single_match(gs.Mode.QUICK, "keep", fight)
+	return await _single_match(gs.Mode.QUICK, false, "idle", 2, fight) # both stand still: time-out draw
 
 
 func _arcade() -> bool:
@@ -259,8 +280,9 @@ func _arcade() -> bool:
 	var end = await _wait_scene(ARCADE_END, "Arcade results screen")
 	if end == null:
 		return false
-	if not run.cleared or run.continues != 1:
-		return _fail("Arcade results: cleared %s, %d continue(s) (expected 1)" % [run.cleared, run.continues])
+	# At least the thrown fight's continue (the P1 CPU can lose a real fight too).
+	if not run.cleared or run.continues < 1:
+		return _fail("Arcade results: cleared %s, %d continue(s) (expected at least 1)" % [run.cleared, run.continues])
 	await _frames(5)
 	if not await _press(end, "ContinueButton"): # rolls the credits
 		return false
@@ -348,7 +370,7 @@ func _versus() -> bool:
 		return false
 	if gs.mode != gs.Mode.VERSUS:
 		return _fail("mode changed from Versus")
-	return await _single_match(gs.Mode.VERSUS, "ai")
+	return await _single_match(gs.Mode.VERSUS, true, "ai")
 
 
 func _training() -> bool:
@@ -451,7 +473,149 @@ func _demo() -> bool:
 	return true
 
 
+func _options() -> bool:
+	var menu = await _menu()
+	if menu == null:
+		return false
+	menu.options_button.pressed.emit()
+	var options = await _wait_scene(OPTIONS, "Options")
+	if options == null:
+		return false
+	await _frames(3)
+	var option: OptionButton = options.difficulty_option
+	var before: int = settings.ai_difficulty
+	if option.selected != before:
+		return _fail("Options shows difficulty %d, the setting is %d" % [option.selected, before])
+	var changed := (before + 1) % option.item_count
+	_choose_option(option, changed) # as the player picking it
+	if settings.ai_difficulty != changed:
+		return _fail("picking difficulty %d in Options left the setting at %d" % [changed, settings.ai_difficulty])
+	var saved := ConfigFile.new()
+	if saved.load(settings.PATH) != OK or int(saved.get_value("game", "ai_difficulty", -1)) != changed:
+		return _fail("difficulty %d was not saved to the settings file" % changed)
+	if not await _press(options, "%BackButton"):
+		return false
+	# Reopen: the screen shows the saved value. Then put it back.
+	menu = await _menu()
+	if menu == null:
+		return false
+	menu.options_button.pressed.emit()
+	options = await _wait_scene(OPTIONS, "Options again")
+	if options == null:
+		return false
+	await _frames(3)
+	option = options.difficulty_option
+	if option.selected != changed:
+		return _fail("reopened Options shows difficulty %d, expected %d" % [option.selected, changed])
+	_choose_option(option, before)
+	saved.load(settings.PATH)
+	if settings.ai_difficulty != before or int(saved.get_value("game", "ai_difficulty", -1)) != before:
+		return _fail("restoring the difficulty did not persist")
+	print("    options: AI difficulty %d -> %d -> %d, saved and shown again" % [before, changed, before])
+	return await _press(options, "%BackButton")
+
+
+func _best_scores() -> bool:
+	var menu = await _menu()
+	if menu == null:
+		return false
+	menu.best_scores_button.pressed.emit()
+	var screen = await _wait_scene(BEST_SCORES, "Best Scores")
+	if screen == null:
+		return false
+	await _frames(3)
+	var rows: Array = screen.get("_rows")
+	if rows.size() != gs.roster.size():
+		return _fail("Best Scores lists %d rows for %d fighters" % [rows.size(), gs.roster.size()])
+	# The Arcade run above set a best score: it must be listed.
+	var scored := 0
+	for character: CharacterData in gs.roster:
+		var best := ArcadeRun.best_score(character)
+		if best > 0:
+			scored += 1
+			if not _has_text(screen, "%07d" % best):
+				return _fail("%s's best score %d is not listed" % [character.id, best])
+	if scored == 0:
+		return _fail("no best score recorded (the Arcade run should have set one)")
+	print("    best scores: %d rows, %d with a score" % [rows.size(), scored])
+	return await _press(screen, "BackButton")
+
+
+func _replays() -> bool:
+	var menu = await _menu()
+	if menu == null:
+		return false
+	if not await _press(menu, "ReplaysButton"):
+		return false
+	var screen = await _wait_scene(REPLAYS, "Replays")
+	if screen == null:
+		return false
+	await _frames(3)
+	var replays: Array = screen.replays
+	if replays.is_empty():
+		return _fail("no replays listed (the matches above should have saved some)")
+	var rows: Array = screen.rows
+	if rows.size() != replays.size():
+		return _fail("Replays: %d rows for %d replays" % [rows.size(), replays.size()])
+	var replay: Replay = replays[0]
+	(rows[0] as Button).pressed.emit() # watch the first one
+	var fight = await _fight_scene()
+	if fight == null:
+		return false
+	if gs.mode != gs.Mode.REPLAY:
+		return _fail("watching a replay: mode is %s" % gs.Mode.keys()[gs.mode])
+	var player := fight.get_node_or_null("ReplayMatch") as ReplayMatch
+	if player == null:
+		return _fail("no ReplayMatch in the replay fight")
+	# Plays at its own pace (physics ticks, sped up by SPEED): a few seconds of it.
+	var target := mini(300, player.end_tick())
+	while player.frame < target and not player.diverged:
+		if _expired():
+			return _fail("replay stuck at tick %d of %d" % [player.frame, target])
+		await _frame()
+	if player.diverged:
+		return _fail("replay went out of sync at tick %d" % player.frame)
+	print("    replays: %d listed, watched a %s replay (%d ticks): %d played, %d checksum(s) matched" % [replays.size(),
+		replay.meta.get("mode", "?"), player.end_tick(), player.frame, player.checks_passed])
+	if not await _press(fight.hud, "%PauseSelectButton"): # "Replays"
+		return false
+	screen = await _wait_scene(REPLAYS, "Replays after watching")
+	if screen == null:
+		return false
+	await _frames(3)
+	return await _press(screen, "BackButton")
+
+
+func _credits() -> bool:
+	var menu = await _menu()
+	if menu == null:
+		return false
+	menu.credits_button.pressed.emit()
+	var screen = await _wait_scene(CREDITS, "Credits")
+	if screen == null:
+		return false
+	await _frames(3)
+	if not _has_text(screen, BASED_ON):
+		return _fail("Credits screen lacks '%s'" % BASED_ON)
+	print("    credits: '%s' shown" % BASED_ON)
+	return await _press(screen, "BackButton")
+
+
 # --- Shared steps ------------------------------------------------------------------
+
+## Selects item `index` the way a click does (OptionButton.select() alone emits nothing).
+func _choose_option(option: OptionButton, index: int) -> void:
+	option.select(index)
+	option.item_selected.emit(index)
+
+
+## True if a Label under `node` contains `text`.
+func _has_text(node: Node, text: String) -> bool:
+	for label in node.find_children("*", "Label", true, false):
+		if (label as Label).text.contains(text):
+			return true
+	return false
+
 
 ## The main menu, once it is up.
 func _menu() -> Node:
@@ -484,18 +648,27 @@ func _pick_stage() -> bool:
 
 
 ## One match through VS screen, loading screen and fight to the result menu, then "Main
-## Menu" from it.
-func _single_match(mode: int, p2 := "keep", fight: Node = null) -> bool:
+## Menu" from it. `expect`: the winner's index, 2 for a draw, -1 for either.
+func _single_match(mode: int, p1_ai: bool, p2: String, expect := -1, fight: Node = null) -> bool:
 	if fight == null:
 		fight = await _fight_scene()
 	if fight == null:
 		return false
 	if gs.mode != mode:
 		return _fail("mode is %s in the fight" % gs.Mode.keys()[gs.mode])
-	var winner := await _play_fight(fight, true, p2)
+	var winner := await _play_fight(fight, p1_ai, p2)
 	if winner < 0:
 		return false
-	print("    %s: %s" % [gs.Mode.keys()[mode], "draw" if winner == 2 else "P%d won (%d-%d)" % [winner + 1, fight.round_wins[0], fight.round_wins[1]]])
+	var outcome: String = ("draw (%d rounds)" % fight.round_number) if winner == 2 else ("P%d won (%d-%d)" % [winner + 1, fight.round_wins[0], fight.round_wins[1]])
+	print("    %s: %s" % [gs.Mode.keys()[mode], outcome])
+	if expect >= 0 and winner != expect:
+		return _fail("expected %s, got %s" % ["a draw" if expect == 2 else "P%d to win" % (expect + 1), outcome])
+	if winner == 2 and fight.hud.center_label.text != "DRAW GAME":
+		return _fail("draw result without DRAW GAME (shows '%s')" % fight.hud.center_label.text)
+	for button in ["%RematchButton", "%ResultSelectButton", "%ResultMenuButton"]:
+		var node := fight.hud.get_node_or_null(button) as Button
+		if node == null or not node.is_visible_in_tree():
+			return _fail("result menu: %s missing or hidden after a %s" % [button, outcome])
 	return _press_result(fight, "%ResultMenuButton")
 
 
@@ -677,7 +850,7 @@ func _check_resources() -> bool:
 
 
 func _clear_scratch() -> void:
-	for path in [SCRATCH_ARCADE, SCRATCH_STORY]:
+	for path in [SCRATCH_ARCADE, SCRATCH_STORY, SCRATCH_SETTINGS]:
 		if FileAccess.file_exists(path):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	var dir := DirAccess.open(SCRATCH_REPLAYS)
