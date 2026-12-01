@@ -21,33 +21,41 @@
       "Hearing is now in session!",
       "Order in the hearing!",
       "Swear them in!",
-      "The committee will come to order!"
+      "The committee will come to order!",
+      "The subcommittee is live!",
+      "Cameras are rolling!"
     ],
     "big_hit": [
       "Strike that from the record!",
       "Objection, your Honor!",
       "That's contempt of Congress!",
-      "Did the stenographer catch that?"
+      "Did the stenographer catch that?",
+      "That's a line-item veto!",
+      "The whip is counting votes!"
     ],
     "super": [
       "I demand a subpoena!",
       "Order! Order in the chamber!",
       "Yield your remaining time!",
-      "This is unprecedented testimony!"
+      "This is unprecedented testimony!",
+      "FILIBUSTER INCOMING!"
     ],
     "ko": [
       "Hearing adjourned!",
       "Motion to adjourn passes!",
       "The witness has collapsed!",
-      "No further questions!"
+      "No further questions!",
+      "The bill has died in committee!"
     ],
     "throw": [
       "Unparliamentary conduct!",
-      "Security, escort them out!"
+      "Security, escort them out!",
+      "Point of order, the furniture!"
     ],
     "wall_hit": [
       "Watch the mahogany railing!",
-      "Direct hit on the dais!"
+      "Direct hit on the dais!",
+      "That's coming from the discretionary fund!"
     ]
   },
   "events": {

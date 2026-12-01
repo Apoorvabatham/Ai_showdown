@@ -14,33 +14,41 @@
       "Purge chamber sealed!",
       "EUV laser warming up!",
       "Vibration limits active!",
-      "Silicon clash initiated!"
+      "Silicon clash initiated!",
+      "Wafer batch is aligned!",
+      "Cleanroom is go!"
     ],
     "big_hit": [
       "Defect density spike!",
       "There goes the 2nm yield!",
       "Keep dust off the wafer!",
-      "That was a high-k dielectric shock!"
+      "That was a high-k dielectric shock!",
+      "That's a process corner case!",
+      "EUV mirror misaligned!"
     ],
     "super": [
       "CRITICAL EXPOSURE!",
       "13.5nm OVERDRIVE!",
       "Laser pulse maximum!",
-      "Evacuate the cleanroom!"
+      "Evacuate the cleanroom!",
+      "LITHOGRAPHY OVERDRIVE!"
     ],
     "ko": [
       "Wafer scrapped!",
       "Thermal shutdown!",
       "Batch failed inspection!",
-      "RMA granted!"
+      "RMA granted!",
+      "Yield just hit zero!"
     ],
     "throw": [
       "Particle contamination!",
-      "Watch the load port!"
+      "Watch the load port!",
+      "Mind the photoresist!"
     ],
     "wall_hit": [
       "Calibrate the steppers!",
-      "Robotic arm jarred!"
+      "Robotic arm jarred!",
+      "Stepper calibration lost!"
     ]
   },
   "events": {
