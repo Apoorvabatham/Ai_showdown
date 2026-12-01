@@ -2,6 +2,29 @@
 
 Player-facing notes for each release. Newest first.
 
+## Unreleased
+
+### New
+
+- **Crowd cheers** at supers and KOs, and gasps when a fighter hits the wall.
+- **New victory quotes** for every fighter.
+- **Funny one-line descriptions** for every menu mode, shown when you highlight it.
+
+### Improved
+
+- **Jensen's leather jacket prop** is redone: glossier, with a collar, zip and sleeves.
+- **Super scenes** have bigger punchline text, and the Yann letter blocks animate.
+- **Victory scenes** are polished for Algorithm, Donald, Geoff, Jensen, Ram, Sundar,
+  Tesla, Yann and Zuckerbot.
+- **Training panels** have a darker backing, so stage signs no longer show through.
+- **More loading tips** and more crowd lines for every stage.
+- **Plain words** in some fight and training text, instead of fighting-game jargon.
+
+### Fixed
+
+- **Long fighter names fit** on the character select tiles; "Geoff Hintoff" is no
+  longer cut off.
+
 ## v0.11.0 (unreleased)
 
 ### New
