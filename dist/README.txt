@@ -48,12 +48,17 @@ MODES
 - 1v1 Quick Match   - One round against a random CPU on a random stage
 - Versus            - Two players on one computer (keyboard or gamepads)
 - Arcade            - Ladder ending with AGI as the final boss in the Senate
-- Training          - Practice room with frame data and dummy controls
+- Training          - Practice room with frame data and dummy controls;
+                      no combo trials
 - Demo              - Two CPU fighters until you press a button
 - Options / Best Scores / Replays / Credits
 
 Note: The Online menu is hidden in this build (there is no
 AI Showdown lobby server yet).
+
+Note: CPU difficulty defaults to Easy for Vs CPU, Quick Match and Story;
+change it in Options. A one-time "How to play" card shows the controls
+before your first fight and is always available from the pause menu.
 
 
 CONTROLS
