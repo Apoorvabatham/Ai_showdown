@@ -46,7 +46,3 @@ Eleven AI-industry caricatures step into a 3D fighting ring to settle the AI que
 ## Credits
 
 Based on **3D Fighter** by Clint Christopher Canada (MIT / CC BY 4.0). Built with Godot Engine.
-
-## Credits
-
-Based on 3D Fighter by Clint Christopher Canada (MIT / CC BY 4.0).
