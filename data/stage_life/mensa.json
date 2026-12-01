@@ -19,33 +19,41 @@
       "Lunch break is on!",
       "Clear the cafeteria!",
       "Two entering, one gets dessert!",
-      "Fight for the last schnitzel!"
+      "Fight for the last schnitzel!",
+      "The algorithm says eat first!",
+      "Pop quiz at the counter!"
     ],
     "big_hit": [
       "My soup!",
       "Clean up on table four!",
       "That's coming out of your stipend!",
-      "Did you see that tray fly?!"
+      "Did you see that tray fly?!",
+      "That's a failed peer review!",
+      "My gradient is exploding!"
     ],
     "super": [
       "FOOD FIGHT!",
       "Quantum leap in action!",
       "Check their learning rate!",
-      "Call campus security!"
+      "Call campus security!",
+      "GRADIENT DESCENT INTO THE SOUP!"
     ],
     "ko": [
       "Down goes the postdoc!",
       "Check please!",
       "Tab is settled!",
-      "Paper rejected with prejudice!"
+      "Paper rejected with prejudice!",
+      "Model has left the cafeteria!"
     ],
     "throw": [
       "Watch the salad bar!",
-      "Direct hit on the tray stack!"
+      "Direct hit on the tray stack!",
+      "Mind the tensor of trays!"
     ],
     "wall_hit": [
       "Rattled the vending machine!",
-      "Watch the menu board!"
+      "Watch the menu board!",
+      "The lunch lady's patience is at zero!"
     ]
   },
   "events": {

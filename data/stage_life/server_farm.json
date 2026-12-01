@@ -14,33 +14,41 @@
       "Cluster is online!",
       "High traffic incoming!",
       "Nodes deployed!",
-      "Latency under 1 millisecond!"
+      "Latency under 1 millisecond!",
+      "GPU cluster is warm!",
+      "Batch job incoming!"
     ],
     "big_hit": [
       "Packet drop detected!",
       "Cooling line ruptured!",
       "Kernel panic!",
-      "Reroute that traffic!"
+      "Reroute that traffic!",
+      "Someone unplugged the wrong rack!",
+      "That's a thermal event!"
     ],
     "super": [
       "THROTTLING OVERLOAD!",
       "500 INTERNAL SERVER ERROR!",
       "Power surge on Row A!",
-      "Spill into backup zone!"
+      "Spill into backup zone!",
+      "SINGULARITY INCOMING!"
     ],
     "ko": [
       "Service down!",
       "Total blackout!",
       "Rebooting nodes...",
-      "Failover triggered!"
+      "Failover triggered!",
+      "That's a Sev-1 outage!"
     ],
     "throw": [
       "Cables severed!",
-      "Watch the fiber bundle!"
+      "Watch the fiber bundle!",
+      "Mind the coolant pipes!"
     ],
     "wall_hit": [
       "Rack mounting compromised!",
-      "Thermal alarm triggered!"
+      "Thermal alarm triggered!",
+      "That's a bent bezel!"
     ]
   },
   "events": {
