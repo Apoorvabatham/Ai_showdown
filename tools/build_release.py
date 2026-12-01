@@ -1,4 +1,4 @@
-"""Builds 3D Fighter release packages for itch.io (run from the project root on Windows).
+"""Builds AI Showdown release packages for itch.io (run from the project root on Windows).
 
 Usage:
     python tools/build_release.py all                  # Windows + macOS + Linux
@@ -295,7 +295,7 @@ def main() -> None:
 
     start = time.time()
     version = read_version()
-    print(f"3D Fighter v{version}: {', '.join(targets) or 'tests only'}")
+    print(f"AI Showdown v{version}: {', '.join(targets) or 'tests only'}")
     if args.test:
         run_tests()
     outputs = []
