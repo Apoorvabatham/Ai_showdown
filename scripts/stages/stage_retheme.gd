@@ -1011,35 +1011,59 @@ func _senate_build_dais(dark_wood: Material, panel_wood: Material, trim_wood: Ma
 	var names := ["SEN. GRAY", "SEN. OKAFOR", "SEN. LINDQVIST", "CHAIR", "SEN. MORALES", "SEN. PATEL", "SEN. BROOKS"]
 	var mic_mat := _mat(Color(0.08, 0.08, 0.09), 0.3, 0.8)
 	var mic_head := _mat(Color(0.65, 0.67, 0.70), 0.25, 0.9)
+	var mic_foam := _mat(Color(0.05, 0.05, 0.06), 0.92)
 	var plate_wood := _mat(Color(0.10, 0.05, 0.03), 0.4)
+	var paper_mat := _mat(Color(0.84, 0.80, 0.72), 0.86)
+	var pad_mat := _mat(Color(0.86, 0.78, 0.42), 0.84)
+	var cover_mats := [
+		_mat(Color(0.09, 0.14, 0.28), 0.58),
+		_mat(Color(0.28, 0.08, 0.09), 0.56),
+		_mat(Color(0.10, 0.22, 0.14), 0.58),
+		_mat(Color(0.14, 0.14, 0.17), 0.55),
+	]
+	var glass_mat := _mat(Color(0.86, 0.94, 1.0, 0.36), 0.05, 0.12)
+	glass_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glass_mat.rim_enabled = true
+	glass_mat.rim = 0.45
+	glass_mat.rim_tint = 0.6
+	var water_mat := _mat(Color(0.54, 0.80, 0.94, 0.52), 0.08)
+	water_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	var soil_mat := _mat(Color(0.10, 0.07, 0.05), 0.95)
+	var leaf_mat := _mat(Color(0.10, 0.24, 0.10), 0.72)
+
 	for i in names.size():
 		var x := -5.4 + i * 1.8
 		# Walnut & brass nameplate
 		_box(Vector3(0.84, 0.20, 0.06), Vector3(x, 0.98, -6.60), brass)
 		_box(Vector3(0.78, 0.15, 0.08), Vector3(x, 0.98, -6.59), plate_wood)
 		_label(names[i], Vector3(x, 0.98, -6.54), 0.085, Color(0.96, 0.88, 0.68), true)
-		# Gooseneck microphone
-		_box(Vector3(0.08, 0.025, 0.08), Vector3(x + 0.32, 0.89, -6.82), mic_mat)
-		_cylinder(0.011, 0.34, Vector3(x + 0.32, 1.06, -6.82), mic_mat)
-		_cylinder(0.018, 0.05, Vector3(x + 0.32, 1.24, -6.80), mic_head)
+		# Gooseneck microphone on weighted desk stand
+		_senate_microphone(Vector3(x + 0.26, 0.88, -6.80), 0.0, mic_mat, mic_head, mic_foam)
 		# Oxblood leather & mahogany committee chair behind seat (clear of StageCrowd senators)
 		_senate_chair(Vector3(x, 0.0, -8.02), 0.0, trim_wood, oxblood)
-		_prop("res://assets/stage_props/senate/books.glb", Vector3(x - 0.35, 0.88, -6.88), Vector3(0, 90, 0), Vector3(0.85, 0.85, 0.85))
+		# Closed hearing binders, legal pad & water glass/carafe
+		var binder_pos := Vector3(x - 0.22, 0.88, -6.88) if i == 3 else Vector3(x - 0.52, 0.88, -6.78)
+		_senate_binder_stack(
+			binder_pos, -12.0 + (i % 3) * 11.0,
+			cover_mats[i % cover_mats.size()], cover_mats[(i + 1) % cover_mats.size()],
+			paper_mat, pad_mat, mic_mat, brass)
+		var water_pos := Vector3(x - 0.56, 0.88, -6.76) if i == 3 else Vector3(x + 0.52, 0.88, -6.76)
+		_senate_water_service(water_pos, i in [1, 3, 5], glass_mat, water_mat, brass)
 
-	# Warm green-glass & brass banker's lamps along the dais
-	for lx in [-4.5, -1.5, 1.5, 4.5]:
+	# Warm green-glass & brass banker's lamps positioned cleanly in gaps between seats
+	for lx in [-4.5, -0.9, 0.9, 4.5]:
 		_senate_banker_lamp(Vector3(lx, 0.88, -6.92), brass, Color(0.04, 0.24, 0.10))
 	_light(Vector3(-2.6, 1.4, -6.6), Color(1.0, 0.78, 0.42), 1.8, 5.5)
 	_light(Vector3(2.6, 1.4, -6.6), Color(1.0, 0.78, 0.42), 1.8, 5.5)
 
-	# Chairman's brass gavel and walnut sound block
-	_box(Vector3(0.24, 0.04, 0.24), Vector3(0.42, 0.90, -6.8), trim_wood)
-	_cylinder(0.02, 0.26, Vector3(0.42, 0.95, -6.8), dark_wood)
-	_cylinder(0.035, 0.12, Vector3(0.42, 0.97, -6.7), brass)
+	# Chairman's brass gavel and walnut sound block (visible to right of Chair nameplate)
+	_box(Vector3(0.22, 0.035, 0.22), Vector3(0.58, 0.897, -6.78), trim_wood)
+	_cylinder(0.018, 0.24, Vector3(0.58, 0.94, -6.78), dark_wood)
+	_cylinder(0.034, 0.11, Vector3(0.58, 0.96, -6.68), brass)
 
-	# Stately planters flanking the dais
-	_prop("res://assets/stage_props/senate/plantSmall1.glb", Vector3(-6.4, 0.85, -6.85), Vector3.ZERO, Vector3(1.4, 1.4, 1.4))
-	_prop("res://assets/stage_props/senate/plantSmall1.glb", Vector3(6.4, 0.85, -6.85), Vector3.ZERO, Vector3(1.4, 1.4, 1.4))
+	# Stately chamber planters flanking the dais
+	_senate_planter(Vector3(-6.45, 0.88, -6.85), trim_wood, brass, soil_mat, leaf_mat)
+	_senate_planter(Vector3(6.45, 0.88, -6.85), trim_wood, brass, soil_mat, leaf_mat)
 
 	# Witness table just behind the center railing
 	_box(Vector3(2.5, 0.85, 0.92), Vector3(0, 0.425, -4.95), dark_wood)
@@ -1049,23 +1073,122 @@ func _senate_build_dais(dark_wood: Material, panel_wood: Material, trim_wood: Ma
 	_box(Vector3(0.64, 0.12, 0.07), Vector3(0, 0.94, -4.54), plate_wood)
 	_label("WITNESS", Vector3(0, 0.94, -4.50), 0.075, Color(0.96, 0.88, 0.68), true)
 	for mx in [-0.22, 0.22]:
-		_cylinder(0.008, 0.30, Vector3(mx, 1.00, -4.78), mic_mat)
-		_cylinder(0.015, 0.04, Vector3(mx, 1.16, -4.76), mic_head)
-	# Water pitcher & glass, banker's lamp, briefing binder, witness chair
-	var crystal := _mat(Color(0.82, 0.90, 0.98, 0.32), 0.06)
-	crystal.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	_cylinder(0.065, 0.20, Vector3(0.55, 0.98, -4.85), crystal)
-	_cylinder(0.032, 0.10, Vector3(0.42, 0.93, -4.82), crystal)
+		_senate_microphone(Vector3(mx, 0.88, -4.76), 0.0, mic_mat, mic_head, mic_foam)
+	# Water carafe & glass, banker's lamp, briefing binders, leather portfolio, witness chair
+	_senate_water_service(Vector3(0.50, 0.88, -4.84), true, glass_mat, water_mat, brass)
 	_senate_banker_lamp(Vector3(-0.92, 0.88, -4.85), brass, Color(0.04, 0.24, 0.10))
 	_senate_chair(Vector3(0, 0.0, -5.72), 180.0, trim_wood, oxblood)
-	_prop("res://assets/stage_props/senate/books.glb", Vector3(-0.48, 0.88, -4.88), Vector3(0, 45, 0), Vector3(0.85, 0.85, 0.85))
-	_box(Vector3(0.32, 0.08, 0.26), Vector3(0.82, 0.92, -4.85), _mat(Color(0.10, 0.16, 0.36), 0.6))
+	_senate_binder_stack(Vector3(-0.56, 0.88, -4.86), 16.0, cover_mats[0], cover_mats[1], paper_mat, pad_mat, mic_mat, brass)
+	_box(Vector3(0.30, 0.016, 0.23), Vector3(0.84, 0.888, -4.84), cover_mats[3])
+	_box(Vector3(0.25, 0.008, 0.19), Vector3(0.84, 0.900, -4.84), paper_mat)
 
 	# Compact dark-walnut stenographer station matching data/stage_life/senate.json [-1.8, 0.0, -5.2]
 	_box(Vector3(0.72, 0.68, 0.50), Vector3(-1.8, 0.34, -5.35), dark_wood)
 	_box(Vector3(0.78, 0.05, 0.56), Vector3(-1.8, 0.70, -5.35), trim_wood)
 	_box(Vector3(0.28, 0.06, 0.22), Vector3(-1.8, 0.75, -5.30), mic_mat)
+	_box(Vector3(0.12, 0.010, 0.18), Vector3(-1.58, 0.73, -5.32), paper_mat)
 	_senate_chair(Vector3(-1.55, 0.0, -5.75), 45.0, trim_wood, oxblood)
+
+
+func _senate_cyl(top_r: float, bottom_r: float, height: float, pos: Vector3, material: Material, parent: Node3D, segs := 16) -> MeshInstance3D:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = top_r
+	mesh.bottom_radius = bottom_r
+	mesh.height = height
+	mesh.radial_segments = segs
+	return _instance(mesh, pos, material, parent)
+
+
+func _senate_microphone(pos: Vector3, yaw_deg: float, stand_mat: Material, ring_mat: Material, foam_mat: Material) -> void:
+	var mic := Node3D.new()
+	mic.position = pos
+	mic.rotation_degrees = Vector3(0, yaw_deg, 0)
+	add_child(mic)
+	_senate_cyl(0.052, 0.062, 0.018, Vector3(0, 0.009, 0), stand_mat, mic, 16)
+	_senate_cyl(0.020, 0.024, 0.020, Vector3(0, 0.026, 0), ring_mat, mic, 14)
+	var lower := _senate_cyl(0.0085, 0.0095, 0.18, Vector3(0, 0.115, -0.020), stand_mat, mic, 10)
+	lower.rotation_degrees = Vector3(-14, 0, 0)
+	var upper := _senate_cyl(0.0075, 0.0085, 0.15, Vector3(0, 0.245, -0.082), stand_mat, mic, 10)
+	upper.rotation_degrees = Vector3(-38, 0, 0)
+	var collar := _senate_cyl(0.016, 0.014, 0.018, Vector3(0, 0.298, -0.132), ring_mat, mic, 12)
+	collar.rotation_degrees = Vector3(-48, 0, 0)
+	var cap := CapsuleMesh.new()
+	cap.radius = 0.020
+	cap.height = 0.064
+	cap.radial_segments = 12
+	var head := _instance(cap, Vector3(0, 0.318, -0.155), foam_mat, mic)
+	head.rotation_degrees = Vector3(-48, 0, 0)
+
+
+func _senate_binder_stack(pos: Vector3, yaw_deg: float, cover_a: Material, cover_b: Material, paper_mat: Material, pad_mat: Material, pen_mat: Material, brass: Material) -> void:
+	var stack := Node3D.new()
+	stack.position = pos
+	stack.rotation_degrees = Vector3(0, yaw_deg, 0)
+	add_child(stack)
+	# Bottom closed hardcover binder with visible cream page edge & brass spine band
+	_box(Vector3(0.27, 0.032, 0.21), Vector3(0, 0.016, 0), cover_a, stack)
+	_box(Vector3(0.256, 0.022, 0.200), Vector3(0.008, 0.016, 0.006), paper_mat, stack)
+	_box(Vector3(0.018, 0.034, 0.212), Vector3(-0.128, 0.017, 0), brass, stack)
+	# Second slim closed briefing binder angled on top
+	var upper := Node3D.new()
+	upper.position = Vector3(0.01, 0.032, -0.005)
+	upper.rotation_degrees = Vector3(0, 12, 0)
+	stack.add_child(upper)
+	_box(Vector3(0.24, 0.022, 0.19), Vector3(0, 0.011, 0), cover_b, upper)
+	_box(Vector3(0.228, 0.014, 0.180), Vector3(0.007, 0.011, 0.005), paper_mat, upper)
+	# Yellow legal pad with dark binding header and pen
+	var pad := Node3D.new()
+	pad.position = Vector3(-0.01, 0.054, 0.01)
+	pad.rotation_degrees = Vector3(0, -14, 0)
+	stack.add_child(pad)
+	_box(Vector3(0.17, 0.008, 0.22), Vector3(0, 0.004, 0), pad_mat, pad)
+	_box(Vector3(0.172, 0.011, 0.024), Vector3(0, 0.0055, -0.098), pen_mat, pad)
+	var pen := _senate_cyl(0.005, 0.005, 0.13, Vector3(0.02, 0.013, 0.01), pen_mat, pad, 8)
+	pen.rotation_degrees = Vector3(90, 26, 0)
+
+
+func _senate_water_service(pos: Vector3, with_carafe: bool, glass_mat: Material, water_mat: Material, tray_mat: Material) -> void:
+	var svc := Node3D.new()
+	svc.position = pos
+	add_child(svc)
+	var tray_r := 0.115 if with_carafe else 0.055
+	_senate_cyl(tray_r, tray_r + 0.004, 0.007, Vector3(0, 0.0035, 0), tray_mat, svc, 20)
+	var gx := 0.048 if with_carafe else 0.0
+	var gz := 0.025 if with_carafe else 0.0
+	_senate_cyl(0.032, 0.025, 0.095, Vector3(gx, 0.0545, gz), glass_mat, svc, 18)
+	_senate_cyl(0.028, 0.022, 0.062, Vector3(gx, 0.038, gz), water_mat, svc, 16)
+	if with_carafe:
+		var cx := -0.042
+		var cz := -0.018
+		_senate_cyl(0.036, 0.055, 0.125, Vector3(cx, 0.070, cz), glass_mat, svc, 20)
+		_senate_cyl(0.032, 0.049, 0.090, Vector3(cx, 0.053, cz), water_mat, svc, 18)
+		_senate_cyl(0.026, 0.022, 0.058, Vector3(cx, 0.160, cz), glass_mat, svc, 18)
+		_senate_cyl(0.027, 0.027, 0.012, Vector3(cx, 0.138, cz), tray_mat, svc, 16)
+
+
+func _senate_planter(pos: Vector3, wood_mat: Material, brass: Material, soil_mat: Material, leaf_mat: Material) -> void:
+	var planter := Node3D.new()
+	planter.position = pos
+	add_child(planter)
+	_box(Vector3(0.26, 0.22, 0.26), Vector3(0, 0.11, 0), wood_mat, planter)
+	_box(Vector3(0.285, 0.028, 0.285), Vector3(0, 0.215, 0), brass, planter)
+	_box(Vector3(0.22, 0.02, 0.22), Vector3(0, 0.215, 0), soil_mat, planter)
+	for fi in 8:
+		var angle := fi * TAU / 8.0
+		var pitch := 32.0 + (fi % 2) * 14.0
+		var frond := Node3D.new()
+		frond.position = Vector3(0, 0.22, 0)
+		frond.rotation = Vector3(0, angle, 0)
+		planter.add_child(frond)
+		var blade := _box(Vector3(0.06, 0.010, 0.24), Vector3(0, 0.08, 0.09), leaf_mat, frond)
+		blade.rotation_degrees = Vector3(-pitch, 0, 0)
+	for si in 4:
+		var inner := Node3D.new()
+		inner.position = Vector3(0, 0.22, 0)
+		inner.rotation = Vector3(0, si * TAU / 4.0 + 0.4, 0)
+		planter.add_child(inner)
+		var shoot := _box(Vector3(0.05, 0.010, 0.18), Vector3(0, 0.11, 0.03), leaf_mat, inner)
+		shoot.rotation_degrees = Vector3(-68, 0, 0)
 
 
 func _senate_banker_lamp(pos: Vector3, brass: Material, shade_color: Color) -> void:
