@@ -868,7 +868,7 @@ func _bodysuit_spec(suit: Color, glow: Color, alt_glow: Color, variants: Array =
 
 ## Cleanroom coverall (bunny suit) with the hood bunched at the back: jacket and trousers
 ## in one colour, a standing collar, a front zip with a pull, ankle cuffs and pale
-## booties. Slots: suit, trim, zipper (metal), booties, pull.
+## cleanroom boots. Slots: suit, trim, zipper (metal), boots, pull.
 func _coverall_spec(suit: Color, trim: Color, alt_suit: Color, alt_trim: Color) -> Dictionary:
 	return {
 		detailed = true,
@@ -905,10 +905,8 @@ func _coverall_spec(suit: Color, trim: Color, alt_suit: Color, alt_trim: Color) 
 				# Ankle cuffs.
 				{slot = Slot.TRIM, offset = 0.018, hide = false, stitches = false,
 					region = func(p, n): return _legs(p, L.ankle + 0.07, L.ankle + 0.13)},
-				# Booties.
-				{slot = Slot.EXTRA, offset = 0.02, flat_soles = true,
-					region = func(p, n): return _legs(p, -1.0, L.ankle + 0.1)},
 			],
+		shoes = {style = &"boot", upper = Slot.EXTRA, sole = Slot.EXTRA, sock = Slot.EXTRA},
 		hood_roll = {slot = Slot.TRIM},
 		colors = [suit, trim, Color(0.55, 0.58, 0.62), Color(0.9, 0.9, 0.88), Color(0.3, 0.32, 0.35)],
 		alt_colors = [alt_suit, alt_trim, Color(0.4, 0.42, 0.45), Color(0.85, 0.85, 0.85),
