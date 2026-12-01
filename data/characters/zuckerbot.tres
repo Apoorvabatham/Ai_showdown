@@ -32,7 +32,7 @@
 script = ExtResource("24_n7hc1")
 id = &"zuckerbot"
 display_name = "Mark Zuckerbot"
-archetype = "Grappler"
+archetype = "Throw-heavy"
 description = "Trained in jiu-jitsu, raised on growth metrics. The Metaverse Trap pulls you into a virtual world where nobody has legs."
 select_order = 3
 kit = &"valka"

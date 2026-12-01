@@ -868,7 +868,7 @@ STORY_DATA = {
                 "stage": "mensa",
                 "before": [
                     {"who": "yann", "line": "You do not have a true world model! You are merely auto-completing violence!"},
-                    {"who": "algorithm", "line": "Autocomplete prediction: you will lose in exactly twelve frames."}
+                    {"who": "algorithm", "line": "Autocomplete prediction: you will lose in exactly 0.2 seconds."}
                 ],
                 "after_win": [
                     {"who": "algorithm", "line": "Prediction confirmed. Error loss equal to zero."}

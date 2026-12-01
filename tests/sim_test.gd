@@ -1893,7 +1893,7 @@ func personality_tests() -> void:
 	var kenji: Dictionary = await _cpu_spacing(gs, 0)
 	var rhea: Dictionary = await _cpu_spacing(gs, 1)
 	var brutus: Dictionary = await _cpu_spacing(gs, 2)
-	check("CPU personalities: Zoner / Rushdown / Punisher", kenji.name == "Zoner" and rhea.name == "Rushdown" and brutus.name == "Punisher")
+	check("CPU personalities: Long-range / Aggressive / Punisher", kenji.name == "Long-range" and rhea.name == "Aggressive" and brutus.name == "Punisher")
 	check("CPU spacing: Kenji zones far, Brutus mid, Rhea up close", kenji.dist > brutus.dist + 0.4 and brutus.dist > rhea.dist + 0.15,
 		"%.2f / %.2f / %.2f" % [kenji.dist, brutus.dist, rhea.dist])
 	check("CPU: Kenji zones with fireballs", kenji.fireballs >= 8, "%d fireballs" % kenji.fireballs)
@@ -2136,7 +2136,7 @@ func valka_tests() -> void:
 	p1.controller = ctl
 	var cpu := AIController.new()
 	cpu.attach(p1)
-	check("Valka: Grappler CPU personality", cpu.personality_name() == "Grappler")
+	check("Valka: Throw-heavy CPU personality", cpu.personality_name() == "Throw-heavy")
 
 	# Command grab: unblockable.
 	reset(DummyController.Mode.STAND_BLOCK); p1.position.x = -0.4; p2.position.x = 0.4
@@ -2872,7 +2872,7 @@ func jin_tests() -> void:
 	p1.controller = ctl
 	var cpu := AIController.new()
 	cpu.attach(p1)
-	check("Jin: Footsies CPU personality", cpu.personality_name() == "Footsies")
+	check("Jin: Spacing CPU personality", cpu.personality_name() == "Spacing")
 
 	# Long legs: his normals out-reach the same move on Kenji.
 	var kenji: CharacterData = gs.roster[0]

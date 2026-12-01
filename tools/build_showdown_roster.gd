@@ -64,7 +64,7 @@ const ROSTER := [
 			"dario": ["You used to work for me, you know.", "Safety is great. Shipping is better."]},
 	},
 	{
-		id = &"tesla", name = "tesla man", kit = &"rhea", archetype = "Rushdown",
+		id = &"tesla", name = "tesla man", kit = &"rhea", archetype = "Aggressive",
 		age = 55,
 		description = "Moves fast and breaks things, mostly his own schedule. Swears the Rocket Launch will be ready next quarter.",
 		skin = &"light", hair = ["Hair_UndercutPomp"], hair_color = Color(0.27, 0.18, 0.11), alt_hair_color = Color(0.36, 0.27, 0.16),
@@ -112,7 +112,7 @@ const ROSTER := [
 		rivals = {"ram": ["We left for a reason.", "Safety first. Then the knockout."]},
 	},
 	{
-		id = &"zuckerbot", name = "Mark Zuckerbot", kit = &"valka", archetype = "Grappler",
+		id = &"zuckerbot", name = "Mark Zuckerbot", kit = &"valka", archetype = "Throw-heavy",
 		age = 42,
 		description = "Trained in jiu-jitsu, raised on growth metrics. The Metaverse Trap pulls you into a virtual world where nobody has legs.",
 		skin = &"pale", hair = ["Hair_ShortCurls"], hair_color = Color(0.25, 0.17, 0.11), alt_hair_color = Color(0.12, 0.09, 0.06),
@@ -131,7 +131,7 @@ const ROSTER := [
 		rivals = {"tesla": ["You actually showed up for the cage match.", "Next time, bring legs. Real ones."]},
 	},
 	{
-		id = &"jensen", name = "Jensen Wong", kit = &"kenji", archetype = "Zoner",
+		id = &"jensen", name = "Jensen Wong", kit = &"kenji", archetype = "Long-range",
 		age = 63,
 		description = "Never seen out of his leather jacket. Fires Tensor Blasts across the screen and buries rivals in GPU Rain. Weak spot: a rival chipmaker CEO who also happens to be family.",
 		skin = &"warm", hair = ["Hair_SilverSweep"], hair_color = Color(0.72, 0.72, 0.74), alt_hair_color = Color(0.18, 0.18, 0.2),
@@ -154,7 +154,7 @@ const ROSTER := [
 	{
 		id = &"yann", name = "Yann LeCant", kit = &"brutus", archetype = "Power",
 		age = 65,
-		description = "A heavyweight sceptic who insists none of this is real intelligence, then flattens you to prove the point. Posts the rebuttal mid-combo.",
+		description = "A heavyweight sceptic who insists none of this is real intelligence, then flattens you to prove the point. Posts the rebuttal mid-fight.",
 		skin = &"light", hair = ["Hair_AcademicWave"], hair_color = Color(0.24, 0.23, 0.23), alt_hair_color = Color(0.48, 0.47, 0.46),
 		hair_volume = [Vector3(1.08, 1.12, 1.08), Vector3(0.002, 0.006, -0.003)],
 		damage = 1.0, stats = {},
@@ -199,7 +199,7 @@ const ROSTER := [
 		rivals = {"yann": ["Yann, you really should be more worried.", "Told you so. Politely."]},
 	},
 	{
-		id = &"sundar", name = "Sundar Pickai", kit = &"kenji", archetype = "Calm Zoner",
+		id = &"sundar", name = "Sundar Pickai", kit = &"kenji", archetype = "Calm Long-range",
 		age = 54,
 		description = "Unflappable and endlessly polite. Ranks your weaknesses and serves you ten blue links' worth of fireballs. Takes a hit better than he throws one.",
 		skin = &"warm", hair = ["Hair_Buzzed"], hair_color = Color(0.11, 0.10, 0.10), alt_hair_color = Color(0.35, 0.35, 0.38),
@@ -220,7 +220,7 @@ const ROSTER := [
 		rivals = {"ram": ["We invented the transformer, you know.", "Code red: resolved."]},
 	},
 	{
-		id = &"donald", name = "Donald Tarrif", kit = &"valka", archetype = "Heavy Grappler",
+		id = &"donald", name = "Donald Tarrif", kit = &"valka", archetype = "Heavy Throw-heavy",
 		age = 80,
 		description = "A heavyweight dealmaker. Slaps a tariff on every hit and calls every round the greatest round in history.",
 		skin = &"tan", hair = ["Hair_TrumpPomp"], hair_color = Color(0.75, 0.65, 0.45), alt_hair_color = Color(0.85, 0.85, 0.82),

@@ -34,7 +34,7 @@
 script = ExtResource("24_2wpfc")
 id = &"jensen"
 display_name = "Jensen Wong"
-archetype = "Zoner"
+archetype = "Long-range"
 description = "Never seen out of his leather jacket. Fires Tensor Blasts across the screen and buries rivals in GPU Rain. Weak spot: a rival chipmaker CEO who also happens to be family."
 select_order = 4
 kit = &"kenji"

@@ -55,28 +55,28 @@ const SPACING_SLACK := 0.5
 ## Bonuses add to the difficulty profile's chances / aggression.
 const PERSONALITIES := {
 	&"kenji": {
-		name = "Zoner", blurb = "keeps you at range with fireballs and anti-airs", preferred_range = 2.6,
+		name = "Long-range", blurb = "keeps you at range with fireballs and swats jumpers", preferred_range = 2.6,
 		aggression = -0.05, block = 0.05, punish = 0.0, anti_air = 0.25,
 		rising_anti_air = 0.9, pressure = 0.2, far_punish = 0.0,
 		weights = {fireball = 2.5, rush = 0.6, dash = 0.5, jump = 0.5, throw = 0.8,
 			poke = 1.3, retreat = 1.8, approach = 0.6},
 	},
 	&"rhea": {
-		name = "Rushdown", blurb = "dashes in and never lets up the pressure", preferred_range = 0.9,
+		name = "Aggressive", blurb = "dashes in and never lets up the pressure", preferred_range = 0.9,
 		aggression = 0.25, block = -0.1, punish = 0.0, anti_air = -0.1,
 		rising_anti_air = 0.5, pressure = 0.75, far_punish = 0.3,
 		weights = {rush = 2.0, dash = 2.4, jump = 1.6, throw = 1.8, string = 1.5,
 			sidestep = 0.6, wait = 0.3, retreat = 0.2, approach = 1.8},
 	},
 	&"valka": {
-		name = "Grappler", blurb = "walks you down and grabs you if you just block", preferred_range = 0.8,
+		name = "Throw-heavy", blurb = "walks you down and grabs you if you just block", preferred_range = 0.8,
 		aggression = 0.05, block = 0.1, punish = 0.05, anti_air = 0.15,
 		rising_anti_air = 0.8, pressure = 0.55, far_punish = 0.0,
 		weights = {grab = 2.5, approach = 2.0, dash = 0.6, jump = 0.5, throw = 1.5, poke = 0.9,
 			wait = 0.6, retreat = 0.3, sidestep = 0.6},
 	},
 	&"jin": {
-		name = "Footsies", blurb = "keeps you at kick range and punishes every step in", preferred_range = 1.9,
+		name = "Spacing", blurb = "keeps you at kick range and punishes every step in", preferred_range = 1.9,
 		aggression = 0.0, block = 0.1, punish = 0.15, anti_air = 0.2,
 		rising_anti_air = 0.85, pressure = 0.3, far_punish = 0.6,
 		weights = {poke = 2.4, rush = 1.4, retreat = 1.3, approach = 1.0, dash = 0.6, jump = 0.4,
@@ -97,7 +97,7 @@ const PERSONALITIES := {
 			retreat = 0.6, jump = 0.4, dash = 0.6, throw = 1.0},
 	},
 	&"aelia": {
-		name = "Knight", blurb = "walks through your attacks on super armour", preferred_range = 1.4,
+		name = "Knight", blurb = "walks through your attacks and shrugs off hits", preferred_range = 1.4,
 		aggression = 0.05, block = 0.0, punish = 0.1, anti_air = 0.15,
 		rising_anti_air = 0.75, pressure = 0.4, far_punish = 0.5, armor = 0.25,
 		weights = {rush = 1.1, approach = 1.6, ground_special = 1.4, poke = 1.0, string = 1.1, wait = 0.8,
@@ -135,7 +135,7 @@ const SHOWDOWN_PERSONALITIES := {
 			throw = 1.2, poke = 0.8, wait = 0.5, retreat = 0.2, sidestep = 0.3},
 	},
 	&"algorithm": {
-		name = "Optimiser", blurb = "trained on everyone: projectiles, command grabs, counters, armour and teleports", preferred_range = 1.8,
+		name = "Optimiser", blurb = "trained on everyone: projectiles, special grabs, counters, armour and teleports", preferred_range = 1.8,
 		aggression = 0.1, block = 0.1, punish = 0.15, anti_air = 0.2,
 		rising_anti_air = 0.7, pressure = 0.4, far_punish = 0.4,
 		weights = {fireball = 1.4, rush = 1.3, grab = 1.3, ground_special = 1.2, poke = 1.1, wait = 0.8,

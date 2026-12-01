@@ -22,7 +22,7 @@ const TIPS := [
 	"Jensen's GPU Rain falls from above: keep moving, don't just block.",
 	"Sundar's Search Result bars come from every side; a sidestep beats most of them.",
 	"AGI changes at 60% and 25% health: in its last phase it copies your favourite special.",
-	"Supers that connect cut to a scene: blocked or whiffed, they're just a big move.",
+	"Supers that connect cut to a scene: if they miss or get blocked, they're just a big hit.",
 	"Sundar's super is called 404 Not Found. It still hits.",
 	"Donald's Build the Wall is a barrier. It is exactly as subtle as it sounds.",
 ]

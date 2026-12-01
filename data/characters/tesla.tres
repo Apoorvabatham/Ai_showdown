@@ -34,7 +34,7 @@
 script = ExtResource("24_qwdk6")
 id = &"tesla"
 display_name = "tesla man"
-archetype = "Rushdown"
+archetype = "Aggressive"
 description = "Moves fast and breaks things, mostly his own schedule. Swears the Rocket Launch will be ready next quarter."
 select_order = 1
 kit = &"rhea"
