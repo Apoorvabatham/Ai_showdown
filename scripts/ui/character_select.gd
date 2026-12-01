@@ -297,7 +297,9 @@ func _make_portrait_button(character: CharacterData) -> Button:
 	# ("Mark Zuckerbot") has to shrink to fit.
 	var font_sz := clampi(int(side * 0.17), 16, 26)
 	var font := label.get_theme_default_font()
-	var max_width := side - PORTRAIT_INSET * 2 - 6
+	# Measure against the space left after the 8 px outline on both sides: without it the
+	# longest name ("Geoff Hintoff") fitted on paper but got cut to "Geoff Hinto...".
+	var max_width := side - PORTRAIT_INSET * 2 - 6 - 2 * 8
 	for character_data: CharacterData in GameState.roster:
 		while font_sz > 12 and font.get_string_size(character_data.display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, font_sz).x > max_width:
 			font_sz -= 1
