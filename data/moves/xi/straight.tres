@@ -6,11 +6,9 @@
 script = ExtResource("1_n5eo4")
 name = "Straight"
 input = "HP"
-animation = &"ual1/Punch_Cross"
-animation_impact = 0.28
-animation_end = 0.85
-startup = 10
-recovery = 18
+animation = &"style/xi_palm_push"
+startup = 11
+recovery = 16
 damage = 84
 hit_level = 0
 hitstun = 20

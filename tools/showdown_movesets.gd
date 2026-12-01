@@ -31,7 +31,9 @@ const MOVESETS := {
 				animation_end = 0.85, impact_fx = &"shockwave", hitbox_offset = Vector3(0, 0.2, -1.1), hitbox_radius = 0.6,
 				knockdown = true, damage = 90, recovery = 28},
 			rising_gauntlet = {armor_hits = 0, invuln_frames = 3, damage = 80},
-			gauntlet_drive = {armor_hits = 0},
+			gauntlet_drive = {armor_hits = 0, animation = &"style/xi_fan_strike", animation_impact = 0.24, animation_end = 0.0, startup = 14, active = 3, recovery = 20},
+			straight = {animation = &"style/xi_palm_push", animation_impact = 0.20, animation_end = 0.0, startup = 11, active = 3, recovery = 16},
+			sweep = {animation = &"style/xi_sweep", animation_impact = 0.28, animation_end = 0.0, startup = 12, active = 4, recovery = 22},
 			# Super finisher: the squad scene (scripts/supers/scenes/open_source_squad.gd, 5 s).
 			oath_finish = {cinematic = &"open_source_squad", cinematic_ticks = 310, super_fx = &"open_source_squad"},
 		},
@@ -102,7 +104,11 @@ const MOVESETS := {
 	},
 	# Mark Zuckerbot: Like Bomb power move + Metaverse Trap (command grab) super scene.
 	&"zuckerbot": {
-		tweak = {thunder_valkyrie = {cinematic = &"metaverse_trap", cinematic_ticks = 390}},
+		tweak = {
+			jab = {animation = &"style/zuckerbot_punch", animation_impact = 0.12, animation_end = 0.0, startup = 6, active = 2, recovery = 8},
+			mid_kick = {animation = &"style/zuckerbot_front_kick", animation_impact = 0.20, animation_end = 0.0, startup = 11, active = 3, recovery = 14},
+			thunder_valkyrie = {cinematic = &"metaverse_trap", cinematic_ticks = 390},
+		},
 		add = {
 			# Power move: throws chunky blue thumbs-up "Like" bombs at the opponent.
 			like_bomb = {from = "kenji/ki_blast", set = {name = "Like Bomb", input = "236P",
@@ -117,7 +123,12 @@ const MOVESETS := {
 	# Jensen Wong: Tensor Blast (kit fireball) plus the GPU Rain power move.
 	&"jensen": {
 		# The super's finisher plays the "Leather Jacket Tornado" scene when it hits.
-		tweak = {dragon_finish = {cinematic = &"jacket_tornado", cinematic_ticks = 320}},
+		tweak = {
+			dragon_finish = {cinematic = &"jacket_tornado", cinematic_ticks = 320},
+			straight = {animation = &"style/jensen_hook", animation_impact = 0.20, animation_end = 0.0, startup = 11, active = 3, recovery = 16},
+			uppercut = {animation = &"style/jensen_uppercut", animation_impact = 0.22, animation_end = 0.0, startup = 12, active = 4, recovery = 20},
+			advancing_straight = {animation = &"style/jensen_backfist", animation_impact = 0.28, animation_end = 0.0, startup = 16, active = 3, recovery = 18},
+		},
 		add = {
 			# Power move: four graphics cards fall on and around the opponent.
 			gpu_rain = {from = "kenji/ki_blast", set = {name = "GPU Rain", input = "214P",

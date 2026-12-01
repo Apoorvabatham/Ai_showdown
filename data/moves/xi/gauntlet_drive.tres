@@ -6,9 +6,8 @@
 script = ExtResource("1_8m4pt")
 name = "State Media Drive"
 input = "6HP"
-animation = &"ual1/Punch_Cross"
-animation_impact = 0.28
-animation_end = 0.85
+animation = &"style/xi_fan_strike"
+animation_impact = 0.24
 startup = 14
 recovery = 20
 damage = 95

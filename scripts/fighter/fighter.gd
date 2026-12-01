@@ -1666,6 +1666,9 @@ func _animation_request(frozen: bool) -> Array:
 		State.HITSTUN:
 			if crouching:
 				return [&"fight/crouch_guard", 0.0, 1.0]
+			var hurt := _style_clip("hurt")
+			if hurt != &"":
+				return [hurt, t, 1.0]
 			return [&"ual1/Hit_Head" if last_hit_level == MoveData.HitLevel.HIGH else &"ual1/Hit_Chest", t, 1.0]
 		State.AIR_HIT, State.KO:
 			return [&"ual2/Hit_Knockback", t, 1.0]

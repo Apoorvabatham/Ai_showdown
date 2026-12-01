@@ -97,6 +97,23 @@ end.
 | `xi_fan_strike` | 0.62 | 0.24 | both hands sweep out together like a fan |
 | `xi_walk` | Walk length / 0.75 | — (loop) | slow composed walk, hands behind the back |
 
+### O6-wire Nov 25 (Jensen, Zuckerbot, Xi)
+
+Wired the remaining `style/*` clips in `tools/showdown_movesets.gd` (rebuilt via `build_movesets.gd` + `build_showdown_roster.gd`) and `scripts/fighter/fighter.gd`:
+
+- **Loop / state clips**: `jensen_idle`, `jensen_walk`, `zuckerbot_idle`, `zuckerbot_dash`, `xi_idle`, `xi_walk` via existing `_style_clip()` routes; added `_style_clip("hurt")` in `State.HITSTUN` for `zuckerbot_hurt`.
+- **Jensen** (`kenji` kit):
+  - `straight` (`HP`): `style/jensen_hook` (`animation_impact = 0.20`, `animation_end = 0.0`, `startup` 9 → 11, `active` 3, `recovery` 18 → 16).
+  - `uppercut` (`2HP`): `style/jensen_uppercut` (`animation_impact = 0.22`, `animation_end = 0.0`, `startup` 8 → 12, `active` 4, `recovery` 24 → 20).
+  - `advancing_straight` (`6HP`, The More You Buy): `style/jensen_backfist` (`animation_impact = 0.28`, `animation_end = 0.0`, `startup` 12 → 16, `active` 3, `recovery` 18).
+- **Zuckerbot** (`valka` kit):
+  - `jab` (`LP`): `style/zuckerbot_punch` (`animation_impact = 0.12`, `animation_end = 0.0`, `startup` 5 → 6, `active` 2, `recovery` 8).
+  - `mid_kick` (`LK`): `style/zuckerbot_front_kick` (`animation_impact = 0.20`, `animation_end = 0.0`, `startup` 8 → 11, `active` 3, `recovery` 14).
+- **Xi** (`aelia` kit):
+  - `straight` (`HP`): `style/xi_palm_push` (`animation_impact = 0.20`, `animation_end = 0.0`, `startup` 10 → 11, `active` 3, `recovery` 18 → 16).
+  - `sweep` (`2HK`): `style/xi_sweep` (`animation_impact = 0.28`, `animation_end = 0.0`, `startup` 10 → 12, `active` 4, `recovery` 26 → 22).
+  - `gauntlet_drive` (`6HP`, State Media Drive): `style/xi_fan_strike` (`animation_impact = 0.24`, `animation_end = 0.0`, `startup` 14, `active` 3, `recovery` 20).
+
 ## O5: Xi's OpenCode helpers (helper_qwen, helper_alibaba, helper_kimi)
 
 State: **review** — `open_source_squad.gd` now loads the real NPCs instead of the kit

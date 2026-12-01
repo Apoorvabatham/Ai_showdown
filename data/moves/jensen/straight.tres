@@ -6,11 +6,9 @@
 script = ExtResource("1_ldn3k")
 name = "Straight"
 input = "HP"
-animation = &"ual1/Punch_Cross"
-animation_impact = 0.28
-animation_end = 0.85
-startup = 9
-recovery = 18
+animation = &"style/jensen_hook"
+startup = 11
+recovery = 16
 damage = 87
 hit_level = 0
 hitstun = 20

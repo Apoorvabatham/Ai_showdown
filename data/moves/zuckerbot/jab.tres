@@ -6,8 +6,9 @@
 script = ExtResource("1_pw80x")
 name = "Jab"
 input = "LP"
-animation = &"ual1/Punch_Jab"
-animation_end = 0.62
+animation = &"style/zuckerbot_punch"
+animation_impact = 0.12
+startup = 6
 active = 2
 recovery = 8
 damage = 32

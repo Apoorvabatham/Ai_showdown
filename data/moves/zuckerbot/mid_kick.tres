@@ -6,8 +6,8 @@
 script = ExtResource("1_nrdmp")
 name = "Mid Kick"
 input = "LK"
-animation = &"fight/front_kick"
-startup = 8
+animation = &"style/zuckerbot_front_kick"
+startup = 11
 recovery = 14
 damage = 53
 hitstun = 17
