@@ -17,6 +17,7 @@ var rows: Array[Button] = []
 var _list: VBoxContainer
 var _hint: Label
 var _empty: Label
+var _back_button: Button
 var _delete_armed := -1
 var _delete_time := 0
 
@@ -62,6 +63,14 @@ func _ready() -> void:
 	column.add_child(_empty)
 	_hint = _label("", 22, DIM, HORIZONTAL_ALIGNMENT_CENTER)
 	column.add_child(_hint)
+	_back_button = Button.new()
+	_back_button.name = "BackButton"
+	_back_button.text = "Back"
+	_back_button.custom_minimum_size = Vector2(220, 52)
+	_back_button.add_theme_font_size_override("font_size", 24)
+	_back_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_back_button.pressed.connect(_back)
+	column.add_child(_back_button)
 	refresh()
 
 
@@ -80,6 +89,8 @@ func refresh(focus_index := 0) -> void:
 	_update_hint()
 	if not rows.is_empty():
 		rows[clampi(focus_index, 0, rows.size() - 1)].grab_focus.call_deferred()
+	elif _back_button:
+		_back_button.grab_focus.call_deferred()
 
 
 func _row(replay: Replay, index: int) -> Button:
@@ -215,11 +226,15 @@ func _update_hint() -> void:
 		keep, Replay.MAX_UNKEPT]
 
 
+func _back() -> void:
+	Audio.sfx(&"ui_back", -4.0)
+	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
-		Audio.sfx(&"ui_back", -4.0)
-		get_tree().change_scene_to_file(MAIN_MENU_SCENE)
+		_back()
 	elif ReplayMatch._pressed(event, KEY_K, JOY_BUTTON_Y):
 		get_viewport().set_input_as_handled()
 		toggle_keep(focused_index())

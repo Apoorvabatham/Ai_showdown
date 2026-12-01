@@ -78,13 +78,26 @@ func _ready() -> void:
 		column.add_child(row)
 		_rows.append(row)
 	column.add_child(_label("Enter / A or Esc to return", 22, Color(0.55, 0.55, 0.6), HORIZONTAL_ALIGNMENT_CENTER))
+	var back := Button.new()
+	back.name = "BackButton"
+	back.text = "Back"
+	back.custom_minimum_size = Vector2(220, 52)
+	back.add_theme_font_size_override("font_size", 24)
+	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	back.pressed.connect(_back)
+	column.add_child(back)
+	back.grab_focus()
+
+
+func _back() -> void:
+	Audio.sfx(&"ui_back", -4.0)
+	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
-		Audio.sfx(&"ui_back", -4.0)
-		get_tree().change_scene_to_file(MAIN_MENU_SCENE)
+		_back()
 
 
 ## A centered panel holding one HBox row; `highlight` gives it a gold frame.

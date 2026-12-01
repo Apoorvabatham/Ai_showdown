@@ -694,8 +694,12 @@ func hide_pause() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if pause_menu.visible and event.is_action_pressed("pause"):
-		hide_pause()
+	if pause_menu.visible and (event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel")):
+		if move_list_panel.visible:
+			%MoveListButton.button_pressed = false
+			move_list_panel.visible = false
+		else:
+			hide_pause()
 		get_viewport().set_input_as_handled()
 
 

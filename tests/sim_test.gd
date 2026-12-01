@@ -372,6 +372,7 @@ func _initialize() -> void:
 	await replay_tests()
 	await controls_tests()
 	await options_tests()
+	await menu_back_tests()
 	await outfit_tests()
 	await hair_tests()
 	await tail_tests()
@@ -392,6 +393,9 @@ func _initialize() -> void:
 	check("the player's settings file is left as it was", not had_settings or FileAccess.get_file_as_bytes(settings_file) == settings_bytes)
 	check("no script errors during the run", errors.count == 0, "%d, first: %s" % [errors.count, errors.first])
 	print("\n%d failure(s)" % fails)
+	paused = false
+	if current_scene:
+		current_scene.free()
 	quit(1 if fails else 0)
 
 func ai_tests() -> void:
@@ -2694,6 +2698,163 @@ func how_to_play_tests() -> void:
 		later.close()
 	await process_frame; await process_frame
 	settings.seen_how_to_play = was_seen
+
+
+## Sends one UI action press+release through the real input pipeline.
+func _press_action(action: StringName) -> void:
+	var down := InputEventAction.new()
+	down.action = action
+	down.pressed = true
+	Input.parse_input_event(down)
+	Input.flush_buffered_events()
+	await process_frame
+	await process_frame
+	var up := InputEventAction.new()
+	up.action = action
+	up.pressed = false
+	Input.parse_input_event(up)
+	Input.flush_buffered_events()
+	await process_frame
+
+
+## Sends the UI cancel action (Esc / pad B) through the real input pipeline.
+func _cancel_pressed() -> void:
+	await _press_action(&"ui_cancel")
+
+
+func _open_scene(path: String) -> void:
+	change_scene_to_file(path)
+	await process_frame
+	await process_frame
+
+
+func _focus_owner() -> Control:
+	return current_scene.get_viewport().gui_get_focus_owner()
+
+
+## Every menu screen: opens with keyboard/pad focus and Esc / pad B goes back one screen
+## (never quits from a sub-menu). The pause and training menus close back to the fight.
+func menu_back_tests() -> void:
+	var gs = root.get_node("GameState")
+	gs.mode = gs.Mode.VS_CPU
+	gs.ensure_selections()
+
+	await _open_scene("res://scenes/main_menu.tscn")
+	var main := current_scene
+	check("Menus: the main menu opens with keyboard/pad focus", _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc on the main menu doesn't quit or change screen", current_scene == main)
+
+	await _open_scene("res://scenes/options.tscn")
+	check("Menus: Options opens with focus", _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc on Options returns to the main menu", current_scene.scene_file_path == "res://scenes/main_menu.tscn")
+
+	await _open_scene("res://scenes/controls.tscn")
+	check("Menus: Controls opens with focus", _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc on Controls returns to Options", current_scene.scene_file_path == "res://scenes/options.tscn")
+
+	await _open_scene("res://scenes/character_select.tscn")
+	check("Menus: character select opens with focus", _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc on character select returns to the main menu", current_scene.scene_file_path == "res://scenes/main_menu.tscn")
+
+	gs.stage_path = gs.DEFAULT_STAGE
+	await _open_scene("res://scenes/stage_select.tscn")
+	check("Menus: stage select opens with focus", _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc on stage select returns to character select", current_scene.scene_file_path == "res://scenes/character_select.tscn")
+
+	gs.mode = gs.Mode.STORY
+	gs.ensure_selections()
+	gs.story = null
+	await _open_scene("res://scenes/story_screen.tscn")
+	check("Menus: story screen opens with focus", _focus_owner() != null)
+	check("Menus: story screen shows the Skip hint", current_scene.skip_label.text == "Esc / B: Skip")
+	await _cancel_pressed()
+	check("Menus: Esc on the story screen skips (stays in story, advances to pre-fight)",
+		current_scene.scene_file_path == "res://scenes/story_screen.tscn"
+		and gs.story != null and gs.story.state == StoryRun.State.PRE_FIGHT)
+	gs.story = null
+
+	await _open_scene("res://scenes/credits.tscn")
+	check("Menus: credits open with no focused button so Up/Down can scroll", _focus_owner() == null)
+	await _press_action(&"ui_down")
+	check("Menus: Down on credits scrolls the list", current_scene._scroll.scroll_vertical > 0)
+	await _cancel_pressed()
+	check("Menus: Esc on credits returns to the main menu", current_scene.scene_file_path == "res://scenes/main_menu.tscn")
+
+	await _open_scene("res://scenes/best_scores.tscn")
+	check("Menus: best scores open with focus", _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc on best scores returns to the main menu", current_scene.scene_file_path == "res://scenes/main_menu.tscn")
+
+	await _open_scene("res://scenes/replays.tscn")
+	check("Menus: replays open with focus even with no replays", _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc on replays returns to the main menu", current_scene.scene_file_path == "res://scenes/main_menu.tscn")
+
+	var real_arcade_path: String = ArcadeRun.save_path
+	ArcadeRun.save_path = "user://arcade_menu_test.cfg"
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(ArcadeRun.save_path))
+	gs.arcade = null
+	await _open_scene("res://scenes/arcade_end.tscn")
+	check("Menus: the arcade results screen opens with focus", _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc on the arcade results returns to the main menu",
+		current_scene.scene_file_path == "res://scenes/main_menu.tscn" and gs.arcade == null)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(ArcadeRun.save_path))
+	ArcadeRun.save_path = real_arcade_path
+
+	await _open_scene("res://scenes/online_menu.tscn")
+	check("Menus: the online menu opens with focus", _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc on the online menu returns to the main menu", current_scene.scene_file_path == "res://scenes/main_menu.tscn")
+
+	await _open_scene("res://scenes/server_lobby.tscn")
+	check("Menus: the internet lobby opens with focus", _focus_owner() != null)
+	await _cancel_pressed()
+	check("Menus: Esc on the internet lobby returns to the online menu", current_scene.scene_file_path == "res://scenes/online_menu.tscn")
+	await _cancel_pressed() # clean up back to the main menu
+
+	# Pause menu: Esc / B closes Controls panel first, then closes the pause menu back to the fight.
+	gs.mode = gs.Mode.VS_CPU
+	gs.player_character = gs.roster[0]
+	gs.p2_character = gs.roster[2]
+	gs.stage_path = gs.DEFAULT_STAGE
+	await _open_scene("res://scenes/fight.tscn")
+	var fight = current_scene
+	fight.set_physics_process(false)
+	fight.hud.show_pause()
+	await process_frame
+	check("Menus: the pause menu opens with focus", _focus_owner() != null)
+	fight.hud.get_node("%MoveListButton").button_pressed = true
+	await process_frame
+	await _cancel_pressed()
+	check("Menus: Esc closes only the pause menu's Controls panel first",
+		fight.hud.pause_menu.visible and not fight.hud.move_list_panel.visible)
+	await _cancel_pressed()
+	check("Menus: Esc / B closes the pause menu back to the fight", not fight.hud.pause_menu.visible and not paused)
+	paused = false # a failed check must not leave the rest of the suite paused
+
+	# Training menu: Esc / B closes it, back to training.
+	gs.mode = gs.Mode.TRAINING
+	await _open_scene("res://scenes/fight.tscn")
+	var train_fight = current_scene
+	train_fight.set_physics_process(false)
+	var training = train_fight.get_node_or_null("TrainingMode")
+	check("Menus: training mode adds its menu", training != null)
+	if training:
+		training._toggle_menu()
+		await process_frame
+		check("Menus: the training menu opens with focus", training._menu.visible and _focus_owner() != null)
+		await _cancel_pressed()
+		check("Menus: Esc / B closes the training menu back to training", not training._menu.visible and not paused)
+	paused = false
+	gs.mode = gs.Mode.VS_CPU
+	gs.player_character = gs.roster[0]
+	gs.p2_character = gs.roster[2]
 
 
 func jin_tests() -> void:
@@ -5249,6 +5410,34 @@ func showdown_tests() -> void:
 				problems.append("%s: rival line for unknown %s" % [c.id, rival])
 	check("Showdown: every fighter has a kit, its own moveset with one super, CPU style, portrait, outfit and cut-in",
 		problems.is_empty(), "; ".join(problems))
+	# C23: character select has a "?" Random tile that yields a valid roster fighter.
+	var cs_scene: PackedScene = load("res://scenes/character_select.tscn")
+	var cs = cs_scene.instantiate()
+	root.add_child(cs)
+	await process_frame
+	var roster_box := cs.get_node("%Roster") as GridContainer
+	var random_tile := roster_box.get_child(roster_box.get_child_count() - 1) as Button
+	var random_label := ""
+	for child in random_tile.get_children():
+		if child is Label and (child as Label).text == "Random":
+			random_label = "Random"
+	check("Showdown C23: character select ends with a Random tile", roster_box.get_child_count() == gs.roster.size() + 1
+		and random_tile != null and cs._random_index == gs.roster.size() and random_label == "Random")
+	var random_ok := true
+	var random_ids := {}
+	for i in 30:
+		var picked: CharacterData = cs._random_roster_fighter()
+		if picked == null or not gs.roster.has(picked):
+			random_ok = false
+			break
+		if picked.archetype == "Boss": # AGI is left out of the random pool
+			random_ok = false
+			break
+		random_ids[picked.id] = true
+	check("Showdown C23: choosing Random yields a valid roster fighter (never the boss)", random_ok and random_ids.size() > 1,
+		str(random_ids.keys()))
+	cs.queue_free()
+	await process_frame
 	# Every move's animation must name a real clip in the fighter animation libraries
 	# (FighterModel.show_clip warns and shows the T-pose otherwise).
 	var missing := []

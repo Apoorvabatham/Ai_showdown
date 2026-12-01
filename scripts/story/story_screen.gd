@@ -29,6 +29,7 @@ const DIMMED_MODULATE := Color(0.38, 0.38, 0.44)
 
 var _story: StoryRun
 var _is_transitioning := false
+var _continue_button: Button
 
 
 func _ready() -> void:
@@ -44,6 +45,17 @@ func _ready() -> void:
 		dialogue_panel.gui_input.connect(func(event: InputEvent) -> void:
 			if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 				advance_line())
+		var box := dialogue_panel.get_node_or_null("Margin/VBox") as VBoxContainer
+		if box:
+			_continue_button = Button.new()
+			_continue_button.name = "ContinueButton"
+			_continue_button.text = "Continue  (Enter / A)"
+			_continue_button.custom_minimum_size = Vector2(0, 44)
+			_continue_button.pressed.connect(advance_line)
+			box.add_child(_continue_button)
+			_continue_button.grab_focus()
+	if skip_label:
+		skip_label.text = "Esc / B: Skip"
 	
 	_update_display()
 
