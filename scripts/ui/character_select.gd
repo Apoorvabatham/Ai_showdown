@@ -361,7 +361,8 @@ func _show_details(character: CharacterData) -> void:
 
 	name_label.text = character.display_name.to_upper()
 	archetype_label.text = character.archetype
-	var style: Dictionary = AIController.PERSONALITIES.get(character.kit_id(), AIController.DEFAULT_PERSONALITY)
+	var style: Dictionary = character.lookup(AIController.SHOWDOWN_PERSONALITIES,
+		character.lookup(AIController.PERSONALITIES, AIController.DEFAULT_PERSONALITY))
 	description_label.text = "%s
 As CPU: %s, %s." % [character.description, style.name, style.blurb]
 	power_bar.value = character.power_rating

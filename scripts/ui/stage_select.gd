@@ -52,6 +52,9 @@ func _ready() -> void:
 	UiStyle.use_display_font([_name_label])
 	column.add_child(_name_label)
 	_blurb_label = _label("", 28, Color(0.75, 0.78, 0.85))
+	_blurb_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_blurb_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_blurb_label.custom_minimum_size.x = 1280.0
 	column.add_child(_blurb_label)
 	column.add_child(_label("Left / Right to choose  ·  Enter / A to fight  ·  Esc to go back", 22, Color(0.5, 0.5, 0.55)))
 
