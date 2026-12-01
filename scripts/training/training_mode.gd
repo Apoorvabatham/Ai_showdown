@@ -459,7 +459,7 @@ func _build_ui() -> void:
 func _panel(offset: Vector2, preset: int) -> PanelContainer:
 	var panel := PanelContainer.new()
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0, 0, 0, 0.55)
+	style.bg_color = Color(0, 0, 0, 0.78) # 0.55 let bright stage signs show through the input pills
 	style.set_corner_radius_all(8)
 	style.set_content_margin_all(14)
 	panel.add_theme_stylebox_override("panel", style)
