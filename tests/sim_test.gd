@@ -380,6 +380,7 @@ func _initialize() -> void:
 	await net_tests()
 	await server_tests()
 	await showdown_tests()
+	await recent_feature_tests()
 	await how_to_play_tests()
 
 	if had_settings:
@@ -5377,6 +5378,113 @@ const SHOWDOWN_IDS := [&"ram", &"tesla", &"dario", &"zuckerbot", &"jensen", &"ya
 
 ## The parody roster (data/characters/), its four stages and the title screen, on top of
 ## the engine kits the rest of the suite tests.
+## T12: regression checks for the menu mode descriptions, the CPU-style text on character
+## select, the crowd reaction sounds, the victory quotes and the stage blurbs.
+func recent_feature_tests() -> void:
+	var gs = root.get_node("GameState")
+	gs.load_roster()
+
+	# 1. Main menu mode descriptions.
+	await _open_scene("res://scenes/main_menu.tscn")
+	var menu := current_scene
+	var desc := menu.find_child("ModeDescription", true, false) as Label
+	check("Mode descriptions: the main menu has a ModeDescription label", desc != null)
+	var box := menu.get_node("Center/VBox")
+	var shown := 0
+	var missing := []
+	var unchanged := []
+	for child in box.get_children():
+		if child is Button and child.is_visible_in_tree():
+			shown += 1
+			if not main_menu_descriptions().has(child.name) or str(main_menu_descriptions()[child.name]).strip_edges() == "":
+				missing.append(str(child.name))
+				continue
+			if desc != null and child.focus_mode != Control.FOCUS_NONE:
+				desc.text = ""
+				child.release_focus() # an already focused button would not emit focus_entered
+				child.grab_focus()
+				if desc.text != main_menu_descriptions()[child.name]:
+					unchanged.append(str(child.name))
+	check("Mode descriptions: every visible menu button has a description", shown >= 8 and missing.is_empty(),
+		"%d buttons, missing: %s" % [shown, missing])
+	check("Mode descriptions: focusing a button sets the ModeDescription text", desc != null and unchanged.is_empty(),
+		"not updated: %s" % [unchanged])
+
+	# 2. Character select CPU-style text.
+	await _open_scene("res://scenes/character_select.tscn")
+	var cs := current_scene
+	var own_style := []
+	var bad_style := []
+	for c: CharacterData in gs.roster:
+		var expected: Dictionary
+		if AIController.SHOWDOWN_PERSONALITIES.has(c.id):
+			expected = AIController.SHOWDOWN_PERSONALITIES[c.id]
+		else:
+			expected = c.lookup(AIController.PERSONALITIES, AIController.DEFAULT_PERSONALITY)
+		cs._show_details(c)
+		var text: String = cs.description_label.text
+		if str(expected.get("name", "")).strip_edges() == "" or str(expected.get("blurb", "")).strip_edges() == "":
+			bad_style.append("%s: empty name/blurb" % c.id)
+		elif not text.contains("As CPU: %s, %s." % [expected.name, expected.blurb]):
+			bad_style.append("%s: text lacks its CPU style" % c.id)
+		if AIController.SHOWDOWN_PERSONALITIES.has(c.id):
+			own_style.append(c.id)
+	check("CPU style: xi, sundar, donald and algorithm have their own Showdown style",
+		[&"xi", &"sundar", &"donald", &"algorithm"].all(func(id: StringName) -> bool: return own_style.has(id)), str(own_style))
+	check("CPU style: character select shows each fighter's style (own entry, else by kit), never empty",
+		bad_style.is_empty(), "; ".join(bad_style))
+
+	# 3. Stage crowd reaction sounds.
+	var unresolved := []
+	var crowd := StageCrowd.new()
+	root.add_child(crowd)
+	crowd.use_models = false
+	for key: String in StageCrowd.KEY_CROWD_SOUNDS:
+		for sound_name: String in StageCrowd.KEY_CROWD_SOUNDS[key]:
+			var found := crowd._crowd_stream(sound_name) != null
+			if not found:
+				for n in range(1, 9):
+					if ResourceLoader.exists("%s%s_%d.wav" % [StageCrowd.CROWD_DIR, sound_name, n]):
+						found = true
+			if not found:
+				unresolved.append("%s/%s" % [key, sound_name])
+	check("Crowd sounds: every KEY_CROWD_SOUNDS name resolves to an existing file",
+		not StageCrowd.KEY_CROWD_SOUNDS.is_empty() and unresolved.is_empty(), str(unresolved))
+	crowd.load_file("res://tests/fixtures/stage_life_example.json")
+	var players_before := crowd.find_children("*", "AudioStreamPlayer", true, false).size()
+	for key in ["super", "ko", "wall_hit", "big_hit", "round_start", "throw"]:
+		crowd.trigger(key)
+	crowd._play_crowd_reaction("super")
+	check("Crowd sounds: trigger() in headless adds no audio players and does not crash",
+		crowd.find_children("*", "AudioStreamPlayer", true, false).size() == players_before)
+	crowd.queue_free()
+
+	# 4. Victory quotes.
+	var quote_problems := []
+	for c: CharacterData in gs.roster:
+		if c.win_quotes.size() < 5:
+			quote_problems.append("%s: %d quotes" % [c.id, c.win_quotes.size()])
+		for q in c.win_quotes:
+			if q.strip_edges() == "":
+				quote_problems.append("%s: empty quote" % c.id)
+			elif q.length() > 90:
+				quote_problems.append("%s: %d chars" % [c.id, q.length()])
+	check("Win quotes: every fighter has 5+ quotes, none empty or over 90 characters",
+		not gs.roster.is_empty() and quote_problems.is_empty(), "; ".join(quote_problems))
+
+	# 5. Stage blurbs.
+	var blurb_problems := []
+	for st in gs.STAGES:
+		var b := str(st.get("blurb", ""))
+		if b.strip_edges() == "" or b.length() >= 130:
+			blurb_problems.append("%s: %d chars" % [st.get("name", "?"), b.length()])
+	check("Stage blurbs: all non-empty and under 130 characters", blurb_problems.is_empty(), "; ".join(blurb_problems))
+
+
+func main_menu_descriptions() -> Dictionary:
+	return load("res://scripts/ui/main_menu.gd").MODE_DESCRIPTIONS
+
+
 func showdown_tests() -> void:
 	var gs = root.get_node("GameState")
 	gs.load_roster()
