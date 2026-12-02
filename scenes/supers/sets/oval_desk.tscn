@@ -106,46 +106,154 @@ size = Vector3(26, 3.2, 0.45)
 size = Vector3(0.45, 3.2, 24)
 
 [sub_resource type="BoxMesh" id="Mesh_WindowGlass"]
-size = Vector3(9, 6.0, 0.05)
+size = Vector3(9.0, 6.0, 0.02)
 
 [sub_resource type="StandardMaterial3D" id="Mat_GlassGlow"]
 shading_mode = 0
-albedo_color = Color(0.7, 0.85, 1, 1)
+albedo_color = Color(0.45, 0.68, 0.94, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_SkyHorizon"]
+shading_mode = 0
+albedo_color = Color(0.78, 0.88, 0.97, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_SkyHorizon"]
+size = Vector3(9.0, 2.3, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Cloud"]
+shading_mode = 0
+albedo_color = Color(0.95, 0.97, 1.0, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_CloudWide"]
+size = Vector3(2.8, 0.35, 0.02)
+
+[sub_resource type="BoxMesh" id="Mesh_CloudSmall"]
+size = Vector3(1.8, 0.25, 0.02)
 
 [sub_resource type="BoxMesh" id="Mesh_WindowMullionV"]
-size = Vector3(0.2, 6.2, 0.25)
+size = Vector3(0.18, 6.0, 0.12)
 
 [sub_resource type="BoxMesh" id="Mesh_WindowMullionH"]
-size = Vector3(9.2, 0.2, 0.25)
+size = Vector3(9.0, 0.18, 0.12)
 
 [sub_resource type="BoxMesh" id="Mesh_WindowFrameTop"]
-size = Vector3(9.6, 0.35, 0.35)
+size = Vector3(9.6, 0.32, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_WindowFrameSide"]
+size = Vector3(0.32, 6.2, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_ValanceTrim"]
+size = Vector3(10.8, 0.22, 0.72)
 
 [sub_resource type="StandardMaterial3D" id="Mat_CurtainVelvet"]
 albedo_color = Color(0.55, 0.06, 0.1, 1)
 roughness = 0.85
 
+[sub_resource type="StandardMaterial3D" id="Mat_CurtainShadow"]
+albedo_color = Color(0.38, 0.03, 0.06, 1)
+roughness = 0.9
+
 [sub_resource type="BoxMesh" id="Mesh_CurtainSide"]
-size = Vector3(1.1, 6.8, 0.6)
+size = Vector3(1.1, 6.8, 0.45)
+
+[sub_resource type="CylinderMesh" id="Mesh_CurtainPleat"]
+top_radius = 0.18
+bottom_radius = 0.22
+height = 6.75
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="Mesh_CurtainTie"]
+size = Vector3(1.22, 0.18, 0.56)
 
 [sub_resource type="BoxMesh" id="Mesh_CurtainValance"]
-size = Vector3(10.6, 0.8, 0.7)
+size = Vector3(10.6, 0.75, 0.65)
 
-[sub_resource type="StandardMaterial3D" id="Mat_Skyline"]
-albedo_color = Color(0.58, 0.72, 0.88, 1)
+[sub_resource type="StandardMaterial3D" id="Mat_Limestone"]
+albedo_color = Color(0.84, 0.82, 0.77, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_StoneMid"]
+albedo_color = Color(0.66, 0.67, 0.70, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_CitySlate"]
+albedo_color = Color(0.42, 0.48, 0.57, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_CityWarm"]
+albedo_color = Color(0.58, 0.56, 0.54, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mat_SkylineWindow"]
+albedo_color = Color(0.22, 0.28, 0.38, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_TreeDark"]
+albedo_color = Color(0.18, 0.30, 0.18, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_TreeMid"]
+albedo_color = Color(0.25, 0.38, 0.21, 1)
 roughness = 0.95
 
 [sub_resource type="CylinderMesh" id="Mesh_Monument"]
-top_radius = 0.1
-bottom_radius = 0.5
-height = 5.0
+top_radius = 0.12
+bottom_radius = 0.32
+height = 3.8
 radial_segments = 4
 
-[sub_resource type="BoxMesh" id="Mesh_SkylineBox1"]
-size = Vector3(2.5, 3.0, 0.5)
+[sub_resource type="CylinderMesh" id="Mesh_MonumentTip"]
+top_radius = 0.0
+bottom_radius = 0.12
+height = 0.45
+radial_segments = 4
 
-[sub_resource type="BoxMesh" id="Mesh_SkylineBox2"]
-size = Vector3(3.2, 2.2, 0.5)
+[sub_resource type="BoxMesh" id="Mesh_CapitolWing"]
+size = Vector3(2.8, 0.95, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_CapitolCenter"]
+size = Vector3(1.3, 1.15, 0.07)
+
+[sub_resource type="CylinderMesh" id="Mesh_CapitolDrum"]
+top_radius = 0.52
+bottom_radius = 0.56
+height = 0.75
+radial_segments = 16
+
+[sub_resource type="SphereMesh" id="Mesh_CapitolDome"]
+radius = 0.52
+height = 1.04
+radial_segments = 16
+rings = 8
+
+[sub_resource type="CylinderMesh" id="Mesh_CapitolLantern"]
+top_radius = 0.1
+bottom_radius = 0.14
+height = 0.42
+radial_segments = 10
+
+[sub_resource type="BoxMesh" id="Mesh_CityTower1"]
+size = Vector3(1.05, 2.3, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_CityTower2"]
+size = Vector3(0.9, 1.75, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_CityTower3"]
+size = Vector3(1.2, 1.45, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_CityTower4"]
+size = Vector3(0.75, 2.65, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_WindowBand"]
+size = Vector3(0.86, 0.14, 0.02)
+
+[sub_resource type="BoxMesh" id="Mesh_ColonnadeBand"]
+size = Vector3(2.5, 0.26, 0.02)
+
+[sub_resource type="SphereMesh" id="Mesh_TreeCanopy"]
+radius = 0.55
+height = 0.85
+radial_segments = 10
+rings = 6
 
 [sub_resource type="BoxMesh" id="Mesh_DeskTop"]
 size = Vector3(8.4, 0.24, 3.2)
@@ -267,69 +375,326 @@ material_override = SubResource("Mat_GoldTrim")
 mesh = SubResource("Mesh_MoldingCornice")
 
 [node name="WindowSky" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.2, -7.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.2, -7.78)
+cast_shadow = 0
 material_override = SubResource("Mat_GlassGlow")
 mesh = SubResource("Mesh_WindowGlass")
 
+[node name="WindowSkyHorizon" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.35, -7.765)
+cast_shadow = 0
+material_override = SubResource("Mat_SkyHorizon")
+mesh = SubResource("Mesh_SkyHorizon")
+
+[node name="WindowCloud1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 7.3, -7.755)
+cast_shadow = 0
+material_override = SubResource("Mat_Cloud")
+mesh = SubResource("Mesh_CloudWide")
+
+[node name="WindowCloud2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 8.1, -7.755)
+cast_shadow = 0
+material_override = SubResource("Mat_Cloud")
+mesh = SubResource("Mesh_CloudWide")
+
+[node name="WindowCloud3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 6.9, -7.755)
+cast_shadow = 0
+material_override = SubResource("Mat_Cloud")
+mesh = SubResource("Mesh_CloudSmall")
+
 [node name="WindowMullionV1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 6.2, -7.65)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 6.2, -7.56)
 material_override = SubResource("Mat_WoodPBR")
 mesh = SubResource("Mesh_WindowMullionV")
 
 [node name="WindowMullionV2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 6.2, -7.65)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 6.2, -7.56)
 material_override = SubResource("Mat_WoodPBR")
 mesh = SubResource("Mesh_WindowMullionV")
 
 [node name="WindowMullionH1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -7.65)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -7.56)
 material_override = SubResource("Mat_WoodPBR")
 mesh = SubResource("Mesh_WindowMullionH")
 
 [node name="WindowMullionH2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.8, -7.65)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.8, -7.56)
 material_override = SubResource("Mat_WoodPBR")
 mesh = SubResource("Mesh_WindowMullionH")
 
 [node name="WindowFrameTop" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.2, -7.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.25, -7.54)
 material_override = SubResource("Mat_WoodPBR")
 mesh = SubResource("Mesh_WindowFrameTop")
 
+[node name="WindowSill" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, -7.54)
+material_override = SubResource("Mat_WoodPBR")
+mesh = SubResource("Mesh_WindowFrameTop")
+
+[node name="WindowFrameLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.65, 6.2, -7.54)
+material_override = SubResource("Mat_WoodPBR")
+mesh = SubResource("Mesh_WindowFrameSide")
+
+[node name="WindowFrameRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.65, 6.2, -7.54)
+material_override = SubResource("Mat_WoodPBR")
+mesh = SubResource("Mesh_WindowFrameSide")
+
 [node name="CurtainLeft" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 6.0, -7.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 6.0, -7.32)
 material_override = SubResource("Mat_CurtainVelvet")
 mesh = SubResource("Mesh_CurtainSide")
+
+[node name="CurtainLeftPleat1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.55, 6.0, -7.12)
+material_override = SubResource("Mat_CurtainShadow")
+mesh = SubResource("Mesh_CurtainPleat")
+
+[node name="CurtainLeftPleat2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 6.0, -7.1)
+material_override = SubResource("Mat_CurtainVelvet")
+mesh = SubResource("Mesh_CurtainPleat")
+
+[node name="CurtainLeftPleat3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 6.0, -7.12)
+material_override = SubResource("Mat_CurtainShadow")
+mesh = SubResource("Mesh_CurtainPleat")
+
+[node name="CurtainTieLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 5.2, -7.12)
+material_override = SubResource("Mat_GoldTrim")
+mesh = SubResource("Mesh_CurtainTie")
 
 [node name="CurtainRight" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 6.0, -7.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 6.0, -7.32)
 material_override = SubResource("Mat_CurtainVelvet")
 mesh = SubResource("Mesh_CurtainSide")
 
+[node name="CurtainRightPleat1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 6.0, -7.12)
+material_override = SubResource("Mat_CurtainShadow")
+mesh = SubResource("Mesh_CurtainPleat")
+
+[node name="CurtainRightPleat2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 6.0, -7.1)
+material_override = SubResource("Mat_CurtainVelvet")
+mesh = SubResource("Mesh_CurtainPleat")
+
+[node name="CurtainRightPleat3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.55, 6.0, -7.12)
+material_override = SubResource("Mat_CurtainShadow")
+mesh = SubResource("Mesh_CurtainPleat")
+
+[node name="CurtainTieRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 5.2, -7.12)
+material_override = SubResource("Mat_GoldTrim")
+mesh = SubResource("Mesh_CurtainTie")
+
 [node name="CurtainValance" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.4, -7.35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.35, -7.28)
 material_override = SubResource("Mat_CurtainVelvet")
 mesh = SubResource("Mesh_CurtainValance")
 
 [node name="CurtainValanceTrim" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.95, -7.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.95, -7.24)
 material_override = SubResource("Mat_GoldTrim")
-mesh = SubResource("Mesh_MoldingCornice")
+mesh = SubResource("Mesh_ValanceTrim")
 
 [node name="SkylineMonument" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, -7.72)
-material_override = SubResource("Mat_Skyline")
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0.35, 5.2, -7.71)
+cast_shadow = 0
+material_override = SubResource("Mat_Limestone")
 mesh = SubResource("Mesh_Monument")
 
+[node name="SkylineMonumentTip" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0.35, 7.32, -7.71)
+cast_shadow = 0
+material_override = SubResource("Mat_Limestone")
+mesh = SubResource("Mesh_MonumentTip")
+
 [node name="SkylineCapitolLeft" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 4.1, -7.72)
-material_override = SubResource("Mat_Skyline")
-mesh = SubResource("Mesh_SkylineBox1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 3.82, -7.72)
+cast_shadow = 0
+material_override = SubResource("Mat_Limestone")
+mesh = SubResource("Mesh_CapitolWing")
+
+[node name="CapitolColonnade" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 3.88, -7.68)
+cast_shadow = 0
+material_override = SubResource("Mat_SkylineWindow")
+mesh = SubResource("Mesh_ColonnadeBand")
+
+[node name="CapitolCenter" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 4.0, -7.7)
+cast_shadow = 0
+material_override = SubResource("Mat_Limestone")
+mesh = SubResource("Mesh_CapitolCenter")
+
+[node name="CapitolDrum" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 4.82, -7.7)
+cast_shadow = 0
+material_override = SubResource("Mat_Limestone")
+mesh = SubResource("Mesh_CapitolDrum")
+
+[node name="CapitolDome" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 5.18, -7.7)
+cast_shadow = 0
+material_override = SubResource("Mat_Limestone")
+mesh = SubResource("Mesh_CapitolDome")
+
+[node name="CapitolLantern" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 5.82, -7.7)
+cast_shadow = 0
+material_override = SubResource("Mat_StoneMid")
+mesh = SubResource("Mesh_CapitolLantern")
 
 [node name="SkylineCapitolRight" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 3.9, -7.72)
-material_override = SubResource("Mat_Skyline")
-mesh = SubResource("Mesh_SkylineBox2")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 4.5, -7.72)
+cast_shadow = 0
+material_override = SubResource("Mat_CitySlate")
+mesh = SubResource("Mesh_CityTower1")
+
+[node name="CityTower1Win1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 4.1, -7.68)
+cast_shadow = 0
+material_override = SubResource("Mat_SkylineWindow")
+mesh = SubResource("Mesh_WindowBand")
+
+[node name="CityTower1Win2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 4.5, -7.68)
+cast_shadow = 0
+material_override = SubResource("Mat_SkylineWindow")
+mesh = SubResource("Mesh_WindowBand")
+
+[node name="CityTower1Win3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 4.9, -7.68)
+cast_shadow = 0
+material_override = SubResource("Mat_SkylineWindow")
+mesh = SubResource("Mesh_WindowBand")
+
+[node name="CityTower1Win4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 5.3, -7.68)
+cast_shadow = 0
+material_override = SubResource("Mat_SkylineWindow")
+mesh = SubResource("Mesh_WindowBand")
+
+[node name="CityTower2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 4.2, -7.71)
+cast_shadow = 0
+material_override = SubResource("Mat_CityWarm")
+mesh = SubResource("Mesh_CityTower2")
+
+[node name="CityTower2Win1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 4.05, -7.67)
+cast_shadow = 0
+material_override = SubResource("Mat_SkylineWindow")
+mesh = SubResource("Mesh_WindowBand")
+
+[node name="CityTower2Win2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 4.45, -7.67)
+cast_shadow = 0
+material_override = SubResource("Mat_SkylineWindow")
+mesh = SubResource("Mesh_WindowBand")
+
+[node name="CityTower2Win3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 4.82, -7.67)
+cast_shadow = 0
+material_override = SubResource("Mat_SkylineWindow")
+mesh = SubResource("Mesh_WindowBand")
+
+[node name="CityTower3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 4.05, -7.72)
+cast_shadow = 0
+material_override = SubResource("Mat_StoneMid")
+mesh = SubResource("Mesh_CityTower3")
+
+[node name="CityTower4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 4.65, -7.73)
+cast_shadow = 0
+material_override = SubResource("Mat_CitySlate")
+mesh = SubResource("Mesh_CityTower4")
+
+[node name="CityTower4Win1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 4.35, -7.69)
+cast_shadow = 0
+material_override = SubResource("Mat_SkylineWindow")
+mesh = SubResource("Mesh_WindowBand")
+
+[node name="CityTower4Win2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 4.8, -7.69)
+cast_shadow = 0
+material_override = SubResource("Mat_SkylineWindow")
+mesh = SubResource("Mesh_WindowBand")
+
+[node name="CityTower4Win3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 5.25, -7.69)
+cast_shadow = 0
+material_override = SubResource("Mat_SkylineWindow")
+mesh = SubResource("Mesh_WindowBand")
+
+[node name="CityTower4Win4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 5.65, -7.69)
+cast_shadow = 0
+material_override = SubResource("Mat_SkylineWindow")
+mesh = SubResource("Mesh_WindowBand")
+
+[node name="Treeline1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.3, 0, 0, 0, 0.9, 0, 0, 0, 0.1, -3.9, 3.55, -7.65)
+cast_shadow = 0
+material_override = SubResource("Mat_TreeDark")
+mesh = SubResource("Mesh_TreeCanopy")
+
+[node name="Treeline2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.1, 0, 0, 0, 0.85, 0, 0, 0, 0.1, -2.9, 3.5, -7.64)
+cast_shadow = 0
+material_override = SubResource("Mat_TreeMid")
+mesh = SubResource("Mesh_TreeCanopy")
+
+[node name="Treeline3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.4, 0, 0, 0, 1.0, 0, 0, 0, 0.1, -1.9, 3.58, -7.65)
+cast_shadow = 0
+material_override = SubResource("Mat_TreeDark")
+mesh = SubResource("Mesh_TreeCanopy")
+
+[node name="Treeline4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.2, 0, 0, 0, 0.9, 0, 0, 0, 0.1, -0.8, 3.52, -7.64)
+cast_shadow = 0
+material_override = SubResource("Mat_TreeMid")
+mesh = SubResource("Mesh_TreeCanopy")
+
+[node name="Treeline5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.3, 0, 0, 0, 0.85, 0, 0, 0, 0.1, 0.2, 3.48, -7.64)
+cast_shadow = 0
+material_override = SubResource("Mat_TreeDark")
+mesh = SubResource("Mesh_TreeCanopy")
+
+[node name="Treeline6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.2, 0, 0, 0, 0.95, 0, 0, 0, 0.1, 1.2, 3.55, -7.65)
+cast_shadow = 0
+material_override = SubResource("Mat_TreeMid")
+mesh = SubResource("Mesh_TreeCanopy")
+
+[node name="Treeline7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.3, 0, 0, 0, 0.9, 0, 0, 0, 0.1, 2.3, 3.5, -7.64)
+cast_shadow = 0
+material_override = SubResource("Mat_TreeDark")
+mesh = SubResource("Mesh_TreeCanopy")
+
+[node name="Treeline8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.3, 0, 0, 0, 0.95, 0, 0, 0, 0.1, 3.5, 3.54, -7.65)
+cast_shadow = 0
+material_override = SubResource("Mat_TreeMid")
+mesh = SubResource("Mesh_TreeCanopy")
+
+[node name="Treeline9" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.1, 0, 0, 0, 0.85, 0, 0, 0, 0.1, 4.2, 3.5, -7.64)
+cast_shadow = 0
+material_override = SubResource("Mat_TreeDark")
+mesh = SubResource("Mesh_TreeCanopy")
 
 [node name="DeskTop" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
@@ -445,13 +810,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0.3)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0.3)
 
 [node name="Cam_Wide" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 11)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 13.2)
 
 [node name="Cam_Desk" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 4.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 5.2)
 
 [node name="Cam_Cower" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 1.45, 2.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.32, 3.3)
 
 [node name="Cam_Slam" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 1.6, 4.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 1.85, 4.6)

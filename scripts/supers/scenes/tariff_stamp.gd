@@ -36,9 +36,13 @@ func build() -> void:
 	victim.play(&"ual1/Idle")
 	victim.face = &"surprise"
 	stamp = prop("donald/tariff_stamp", _stamp_standin, office)
-	stamp.global_position = marker("oval_desk", "Stamp").origin + Vector3(0, 7.5, 0)
+	_add_stamp_front_label(stamp)
+	stamp.global_position = marker("oval_desk", "Stamp").origin + Vector3(0, 3.5, 0)
 	stamp.visible = false
 	mark = prop("donald/tariff_mark", _mark_standin, office)
+	var mark_text := mark.find_child("Text", true, false) as Label3D
+	if mark_text:
+		mark_text.pixel_size = 0.0044
 	mark.global_position = marker("oval_desk", "Stamp").origin + Vector3(0, 0.012, 0)
 	mark.visible = false
 
@@ -68,22 +72,24 @@ func run() -> void:
 	victim.face = &"pain"
 	donald.face = &"smirk"
 	donald.play(&"ual1/Idle")
-	shot("oval_desk", "Cam_Cower", desk + Vector3(0, 0.4, 0.0))
+	shot("oval_desk", "Cam_Cower", desk + Vector3(0, 1.15, -1.0))
 	await wait(COWER_TIME)
 
 	# 3. He raises the giant stamp.
-	shot("oval_desk", "Cam_Wide", desk + Vector3(0, 3.6, -1.0))
+	shot("oval_desk", "Cam_Wide", desk + Vector3(0, 3.2, -1.0))
 	stamp.visible = true
+	stamp.rotation_degrees = Vector3(14.0, 0.0, 0.0)
 	donald.play(&"fight/victory_fist_pump")
 	donald.face = &"shout"
 	var raise := create_tween()
-	raise.tween_property(stamp, "global_position:y", desk.y + 4.2, RAISE_TIME).from(desk.y + 7.5) \
+	raise.tween_property(stamp, "global_position:y", desk.y + 4.8, RAISE_TIME).from(desk.y + 3.5) \
 			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	sound("paper_flutter", -6.0)
 	await wait(RAISE_TIME)
 
 	# 4. SLAM.
-	shot("oval_desk", "Cam_Slam", desk + Vector3(0, 1.1, 0))
+	shot("oval_desk", "Cam_Slam", desk + Vector3(0, 1.15, -0.4))
+	stamp.rotation_degrees = Vector3.ZERO
 	var slam := create_tween()
 	slam.tween_property(stamp, "global_position:y", desk.y, SLAM_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	donald.play(&"fight/ground_pound")
@@ -92,9 +98,9 @@ func run() -> void:
 	await wait(0.35)
 
 	# 5. The stamp lifts: the opponent is flat in a red TARIFF mark.
-	shot("oval_desk", "Cam_Desk", desk + Vector3(0, 0.9, -0.6))
+	shot("oval_desk", "Cam_Desk", desk + Vector3(0, 1.25, -0.6))
 	var lift := create_tween()
-	lift.tween_property(stamp, "global_position:y", desk.y + 4.8, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	lift.tween_property(stamp, "global_position:y", desk.y + 6.5, 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	big_text("500% TARIFFED!", desk + Vector3(0, 1.4, 0.4), Color(1.0, 0.28, 0.28), 0.95)
 	donald.play(&"fight/victory_flex")
 	donald.face = &"grin"
@@ -163,6 +169,23 @@ func _burst(at: Vector3, amount: int, speed: float, color: Color, rainbow: bool)
 	add_child(particles)
 	particles.global_position = at
 	get_tree().create_timer(3.0).timeout.connect(particles.queue_free)
+
+
+## Places a readable TARIFF label on the front (+Z) face of the stamp's red block.
+func _add_stamp_front_label(stamp_node: Node3D) -> void:
+	var front := Label3D.new()
+	front.name = "FrontLabel"
+	front.font = preload("res://assets/fonts/InterDisplay-BlackItalic.otf")
+	front.text = "TARIFF"
+	front.font_size = 96
+	front.pixel_size = 0.0034
+	front.modulate = Color(0.98, 0.95, 0.9)
+	front.outline_size = 10
+	front.outline_modulate = Color(0.18, 0.02, 0.02)
+	front.double_sided = false
+	front.shaded = false
+	front.position = Vector3(0.0, 0.27, 0.61)
+	stamp_node.add_child(front)
 
 
 ## Stand-in stamp: wooden knob and handle on a red block whose underside reads TARIFF.
