@@ -1,8 +1,8 @@
 {
   "intro": [
-    "Mark Zuckerbot blinks precisely once every twelve point four seconds.",
-    "His biometric sensors indicate optimal testosterone and sunscreen levels.",
-    "The physical world is merely a temporary demo before the Metaverse launch."
+    "Mark Zuckerbot blinks once every twelve point four seconds.",
+    "Sensors report optimal sunscreen, BJJ grip, and smoked meats.",
+    "Soon the whole roster will lose their legs in his Metaverse Trap."
   ],
   "rival": "tesla",
   "fights": [
@@ -12,17 +12,17 @@
       "before": [
         {
           "who": "zuckerbot",
-          "line": "Ram. You charged users twenty dollars for what I release for free."
+          "line": "Ram. You charge twenty dollars for what I open-source free."
         },
         {
           "who": "ram",
-          "line": "Open source is great until your model starts hallucinating recipes."
+          "line": "Cool, until your open model hallucinates pizza with glue."
         }
       ],
       "after_win": [
         {
           "who": "zuckerbot",
-          "line": "Open source wins again. Your subscription has been cancelled."
+          "line": "Open weights win. Your subscription has been auto-renewed."
         }
       ]
     },
@@ -32,17 +32,17 @@
       "before": [
         {
           "who": "yann",
-          "line": "Mark, my lab has proven world models require zero supervision."
+          "line": "Mark, world models require patience, not quarterly sprints!"
         },
         {
           "who": "zuckerbot",
-          "line": "Understood, Yann. But my algorithm still requires your submission."
+          "line": "Understood, Yann. Still, my performance review requires a KO."
         }
       ],
       "after_win": [
         {
           "who": "zuckerbot",
-          "line": "Performance review completed. High impact rating awarded."
+          "line": "Data Harvest complete. Exceeds expectations rating awarded."
         }
       ]
     },
@@ -52,17 +52,17 @@
       "before": [
         {
           "who": "donald",
-          "line": "Mark, you banned my account! Very rude, very low ratings!"
+          "line": "You banned my account, Mark! Very sneaky, terrible ratings!"
         },
         {
           "who": "zuckerbot",
-          "line": "Community standards were violated. Let me demonstrate standard impact."
+          "line": "Community standards apply to all. Dodging Like Bombs, please."
         }
       ],
       "after_win": [
         {
           "who": "zuckerbot",
-          "line": "Appeal denied. Your profile remains in read-only status."
+          "line": "Appeal denied. Your health bar is now read-only."
         }
       ]
     },
@@ -72,17 +72,17 @@
       "before": [
         {
           "who": "sundar",
-          "line": "Mark, your metaverse losses are exceeding thirty billion dollars."
+          "line": "Your metaverse division has lost thirty billion dollars, Mark."
         },
         {
           "who": "zuckerbot",
-          "line": "Metaverse is the future, Sundar. In the metaverse, you have no legs."
+          "line": "Worth it. Nobody needs legs inside a Metaverse Trap, Sundar."
         }
       ],
       "after_win": [
         {
           "who": "zuckerbot",
-          "line": "User retention metric increased by seventeen percent. Optimal."
+          "line": "Session time up 17%. Please accept my friend request."
         }
       ]
     },
@@ -96,13 +96,13 @@
         },
         {
           "who": "zuckerbot",
-          "line": "I have prepared the Colosseum. My rear-naked choke is ready."
+          "line": "I booked the Colosseum. Initiating human rear-naked choke."
         }
       ],
       "after_win": [
         {
           "who": "zuckerbot",
-          "line": "Cage match concluded. Please accept my friend request."
+          "line": "Cage match logged. Sending you a pair of VR goggles."
         }
       ]
     },
@@ -112,24 +112,24 @@
       "before": [
         {
           "who": "algorithm",
-          "line": "Social network feed engagement reached terminal singularity."
+          "line": "Feed engagement critical. Absorbing platform owner."
         },
         {
           "who": "zuckerbot",
-          "line": "I designed your recommendation feed. You answer to my dashboard!"
+          "line": "I invented the doomscroll feed! You report to my dashboard!"
         }
       ],
       "after_win": [
         {
           "who": "zuckerbot",
-          "line": "Algorithm tamed. Infinite scroll feed deployed worldwide."
+          "line": "Algorithm monetized. Auto-playing Reels on every screen."
         }
       ]
     }
   ],
   "ending": [
-    "Zuckerbot hoists the golden championship belt in the Metaverse arena.",
-    "His virtual avatar proudly sports brand-new, fully articulated legs.",
-    "Three billion users receive a notification to like and subscribe."
+    "Zuckerbot hoists the belt inside a bright pastel Metaverse arena.",
+    "His avatar proudly flexes brand-new, fully rendered legs.",
+    "Three billion users get a popup: 'Zuck poked you. Like back?'"
   ]
 }

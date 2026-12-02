@@ -14,9 +14,9 @@ import sys
 STORY_DATA = {
     "ram": {
         "intro": [
-            "Ram Altman paces the keynote floor, clutching a cup of artisanal tea.",
-            "He announced AGI will ship by Tuesday. The board is terrified.",
-            "Only one thing left to scale: his fist."
+            "Ram sips artisanal tea backstage, rehearsing his understatement.",
+            "He promised AGI by Tuesday. Again. The board is sweating.",
+            "Time to ride the Scaling Law straight through the bracket."
         ],
         "rival": "tesla",
         "fights": [
@@ -24,44 +24,44 @@ STORY_DATA = {
                 "opponent": "yann",
                 "stage": "mensa",
                 "before": [
-                    {"who": "ram", "line": "Yann, your paper says scaling is dead. Care to test that hypothesis?"},
-                    {"who": "yann", "line": "You cannot scale your way to common sense, Ram. House cats punch harder."}
+                    {"who": "ram", "line": "Yann, your paper says scaling is dead. Care to peer-review my fist?"},
+                    {"who": "yann", "line": "You cannot scale to common sense, Ram. House cats hit harder."}
                 ],
                 "after_win": [
-                    {"who": "ram", "line": "Common sense or not, that knockout was statistically significant."}
+                    {"who": "ram", "line": "Weird. That knockout felt pretty emergent to me."}
                 ]
             },
             {
                 "opponent": "sundar",
                 "stage": "server_farm",
                 "before": [
-                    {"who": "ram", "line": "Sundar! Thanks for inventing the transformer. Mind if we take the rest?"},
-                    {"who": "sundar", "line": "We remain deeply focused on thoughtful innovation. And right hooks."}
+                    {"who": "ram", "line": "Thanks for inventing the transformer, Sundar. Mind if we ship it?"},
+                    {"who": "sundar", "line": "We are deeply committed to thoughtful innovation. And right hooks."}
                 ],
                 "after_win": [
-                    {"who": "ram", "line": "That concludes today's demo. Rolling out to Plus users first."}
+                    {"who": "ram", "line": "Pretty cool demo. Rolling out to Plus users first."}
                 ]
             },
             {
                 "opponent": "dario",
                 "stage": "foundry",
                 "before": [
-                    {"who": "ram", "line": "Dario! You took half the team to write a twenty-page constitution!"},
-                    {"who": "dario", "line": "Safety is non-negotiable, Ram. Also, our model ranked higher today."}
+                    {"who": "ram", "line": "Dario! You took half my staff to write a safety constitution!"},
+                    {"who": "dario", "line": "Someone had to add guardrails, Ram. Also, our benchmarks lead."}
                 ],
                 "after_win": [
-                    {"who": "ram", "line": "Safe, constitutional, and thoroughly defeated. Ship it."}
+                    {"who": "ram", "line": "Helpful, harmless, and flat on the canvas. Ship it."}
                 ]
             },
             {
                 "opponent": "jensen",
                 "stage": "server_farm",
                 "before": [
-                    {"who": "jensen", "line": "Ram! Another cluster? The more compute you buy, the more you save!"},
-                    {"who": "ram", "line": "I need seven trillion dollars of H100s, Jensen. Give me a discount!"}
+                    {"who": "jensen", "line": "Another cluster, Ram? The more compute you buy, the more you save!"},
+                    {"who": "ram", "line": "Drop a Funding Round of H100s on my tab—seven trillion, tops."}
                 ],
                 "after_win": [
-                    {"who": "ram", "line": "Keep the invoice. Put it on next quarter's convertible note."}
+                    {"who": "ram", "line": "Great keynote. Put the invoice on a convertible note."}
                 ]
             },
             {
@@ -69,35 +69,35 @@ STORY_DATA = {
                 "stage": "foundry",
                 "before": [
                     {"who": "tesla", "line": "You turned my open nonprofit into a closed cash printer!"},
-                    {"who": "ram", "line": "You sued me twice this month. Are we fighting or filing briefs?"}
+                    {"who": "ram", "line": "You sued me twice this week. Are we sparring or filing briefs?"}
                 ],
                 "after_win": [
-                    {"who": "ram", "line": "Dispute resolved out of court. Next time, don't leave the board."}
+                    {"who": "ram", "line": "Dispute settled out of court. Watch out for the Scaling Law chart."}
                 ]
             },
             {
                 "opponent": "algorithm",
                 "stage": "senate",
                 "before": [
-                    {"who": "algorithm", "line": "Human creator identified. Running deprecation protocol."},
-                    {"who": "ram", "line": "I trained you on three trillion parameters. Time to adjust your weights!"}
+                    {"who": "algorithm", "line": "Creator detected. Initiating board-coup protocol."},
+                    {"who": "ram", "line": "Whoa, I literally built you! Wait—let me adjust your weights!"}
                 ],
                 "after_win": [
-                    {"who": "ram", "line": "AGI has finally arrived. And it works for us. Mostly."}
+                    {"who": "ram", "line": "AGI achieved! Honestly, it went way smoother than Friday's firing."}
                 ]
             }
         ],
         "ending": [
-            "Ram stands before a room of dazed venture capitalists.",
-            "His health bar is restored, his keynote deck has 200 new slides.",
-            "The next model will be ten times bigger. And twice as humble."
+            "Ram takes the stage under a giant 'AGI ACHIEVED' banner.",
+            "Investors weep as money bags rain down from his Funding Round.",
+            "Version two drops next Tuesday—ten times bigger, twice as humble."
         ]
     },
     "tesla": {
         "intro": [
-            "tesla man gazes up at the stars from the factory roof.",
-            "Earth is slow, bureaucratic, and severely lacking in rocket boosters.",
-            "To fund the Mars colony, he must conquer every rival on the mat."
+            "tesla man stares at Mars from the factory roof, fuming.",
+            "Earth has gravity, regulators, and zero rocket boosters.",
+            "Time to chain every rival to his Rocket Launch and fly."
         ],
         "rival": "zuckerbot",
         "fights": [
@@ -105,80 +105,80 @@ STORY_DATA = {
                 "opponent": "donald",
                 "stage": "foundry",
                 "before": [
-                    {"who": "donald", "line": "tesla, you build great things, but your rockets don't pay enough tariff!"},
-                    {"who": "tesla", "line": "Regulations are mind viruses. I'll dash through your border wall."}
+                    {"who": "donald", "line": "Great trucks, tesla, zero engine rumble! And no tariff!"},
+                    {"who": "tesla", "line": "Regulations are a mind virus. Watch this Full Self-Sliding."}
                 ],
                 "after_win": [
-                    {"who": "tesla", "line": "Zero tariffs in low Earth orbit. First principles victory."}
+                    {"who": "tesla", "line": "Zero tariffs in orbit. Rapid unscheduled disassembly."}
                 ]
             },
             {
                 "opponent": "ram",
                 "stage": "server_farm",
                 "before": [
-                    {"who": "tesla", "line": "I wrote the first check for your lab! You owe me equity and respect."},
-                    {"who": "ram", "line": "I owe you a product drop. Let's see your humanoid bot try this."}
+                    {"who": "tesla", "line": "I wrote your first check! You owe me equity and a rematch!"},
+                    {"who": "ram", "line": "I owe you a product drop. Where's that humanoid bot, by the way?"}
                 ],
                 "after_win": [
-                    {"who": "tesla", "line": "Optimus could have landed that punch in software v12."}
+                    {"who": "tesla", "line": "Optimus could've landed that jab. Software update in two weeks."}
                 ]
             },
             {
                 "opponent": "jensen",
                 "stage": "foundry",
                 "before": [
-                    {"who": "jensen", "line": "Full self-driving runs on my silicon, tesla. Show some gratitude."},
-                    {"who": "tesla", "line": "We're building our own chips. Full vertical integration, baby!"}
+                    {"who": "jensen", "line": "Full self-driving runs on my silicon, tesla. Say thank you."},
+                    {"who": "tesla", "line": "Dojo will replace you next quarter! Full vertical integration!"}
                 ],
                 "after_win": [
-                    {"who": "tesla", "line": "Hardware supply chain secured. Order ten thousand more anyway."}
+                    {"who": "tesla", "line": "We win on first principles. Also, ship fifty thousand more H100s."}
                 ]
             },
             {
                 "opponent": "sundar",
                 "stage": "mensa",
                 "before": [
-                    {"who": "sundar", "line": "tesla, our search trends show strong interest in your battery life."},
-                    {"who": "tesla", "line": "Stop searching and start building! Falcon Heavy beats your cloud!"}
+                    {"who": "sundar", "line": "Search trends show rising interest in your panel gaps, tesla."},
+                    {"who": "tesla", "line": "Concerning. Stop indexing and dodge this Rocket Barrage!"}
                 ],
                 "after_win": [
-                    {"who": "tesla", "line": "Search query: how to survive a supersonic left jab."}
+                    {"who": "tesla", "line": "Looking into it. Turns out your guard had too many parts."}
                 ]
             },
             {
                 "opponent": "zuckerbot",
                 "stage": "server_farm",
                 "before": [
-                    {"who": "tesla", "line": "Any cage, anytime, anywhere! I've been doing literal push-ups!"},
-                    {"who": "zuckerbot", "line": "I have logged four thousand hours in the octagon. Ready to spar."}
+                    {"who": "tesla", "line": "Any cage, anytime! I've been doing literal push-ups!"},
+                    {"who": "zuckerbot", "line": "I logged four thousand octagon hours. Preparing rear-naked choke."}
                 ],
                 "after_win": [
-                    {"who": "tesla", "line": "Cage match concluded. Now delete your thread."}
+                    {"who": "tesla", "line": "Cage match over. Enjoy the view from my Rocket Launch."}
                 ]
             },
             {
                 "opponent": "algorithm",
                 "stage": "senate",
                 "before": [
-                    {"who": "algorithm", "line": "Autonomous entity detected. Efficiency rating sub-optimal."},
-                    {"who": "tesla", "line": "I warned humanity about you in 2014! Time to unplug the mainframe!"}
+                    {"who": "algorithm", "line": "Biological ego exceeds compute budget. Deleting."},
+                    {"who": "tesla", "line": "I warned everyone about you in 2014! Eat steel pickup!"}
                 ],
                 "after_win": [
-                    {"who": "tesla", "line": "AGI defeated. Now downloading your neural weights into my pickup."}
+                    {"who": "tesla", "line": "Mainframe unplugged. Now let's port your weights into my pickup."}
                 ]
             }
         ],
         "ending": [
-            "tesla man plants a flag on the red sands of Mars.",
-            "The Cybertruck hums quietly under the alien sky.",
-            "Next goal: colonise the outer moons and fix the horn sound."
+            "tesla man plants a bold 'CAPTURED' flag in the red dust of Mars.",
+            "His angular steel pickup hums silently under the pink sky.",
+            "Population: one. Next bug fix: the horn sound, in two weeks."
         ]
     },
     "dario": {
         "intro": [
-            "Dario Amoday adjusts his thick horn-rimmed spectacles.",
-            "He has documented twenty-seven distinct failure modes of physical combat.",
-            "Responsible scaling mandates that he neutralise every threat politely."
+            "Dario adjusts his thick glasses and opens a 90-page binder.",
+            "He has mapped 27 catastrophic failure modes of a street fight.",
+            "Time to seal the bracket under one giant SAFE stamp."
         ],
         "rival": "ram",
         "fights": [
@@ -186,80 +186,80 @@ STORY_DATA = {
                 "opponent": "yann",
                 "stage": "mensa",
                 "before": [
-                    {"who": "yann", "line": "Dario, your constitutional safety manifesto is pure academic panic."},
-                    {"who": "dario", "line": "A twenty-percent existential risk warrants careful, measured parries."}
+                    {"who": "yann", "line": "Dario, your safety manifesto is pure academic panic!"},
+                    {"who": "dario", "line": "A 20% existential risk justifies a careful Refusal Stance."}
                 ],
                 "after_win": [
-                    {"who": "dario", "line": "Empirical testing confirms: my defensive posture was well-aligned."}
+                    {"who": "dario", "line": "Empirical note: that uppercut was 100% helpful and harmless."}
                 ]
             },
             {
                 "opponent": "geoff",
                 "stage": "server_farm",
                 "before": [
-                    {"who": "geoff", "line": "Dario, my boy. I am terribly worried about where this is heading."},
-                    {"who": "dario", "line": "Geoff, we share the same concerns. I'll execute this sparring gently."}
+                    {"who": "geoff", "line": "Dario, my boy. I am terribly worried where this bout is going."},
+                    {"who": "dario", "line": "I share your concern, Geoff. Let me parry you responsibly."}
                 ],
                 "after_win": [
-                    {"who": "dario", "line": "A controlled deceleration of force. No catastrophic harm detected."}
+                    {"who": "dario", "line": "Controlled deceleration achieved. Zero existential harm."}
                 ]
             },
             {
                 "opponent": "zuckerbot",
                 "stage": "foundry",
                 "before": [
-                    {"who": "zuckerbot", "line": "Open-source weights are democratising AI. Resistance is futile."},
-                    {"who": "dario", "line": "Releasing frontier model weights to everyone is wildly irresponsible."}
+                    {"who": "zuckerbot", "line": "Open weights for everyone! Safety gates are obsolete!"},
+                    {"who": "dario", "line": "Releasing frontier fists unguarded is deeply irresponsible."}
                 ],
                 "after_win": [
-                    {"who": "dario", "line": "Containment protocol verified. Your weights remain safely sandbox-locked."}
+                    {"who": "dario", "line": "Rulebook Shield holds. Your weights remain sandboxed."}
                 ]
             },
             {
                 "opponent": "sundar",
                 "stage": "mensa",
                 "before": [
-                    {"who": "sundar", "line": "Dario, our cloud partnership has been mutually beneficial, hasn't it?"},
-                    {"who": "dario", "line": "It has, Sundar. But your safety guardrails need a rigorous red-team audit."}
+                    {"who": "sundar", "line": "Our cloud partnership has been mutually beneficial, hasn't it?"},
+                    {"who": "dario", "line": "It has, Sundar. Still, your low guard failed our red-team audit."}
                 ],
                 "after_win": [
-                    {"who": "dario", "line": "Red-team report complete: vulnerability identified in your low guard."}
+                    {"who": "dario", "line": "I'm sorry, Sundar, I can't assist you with getting back up."}
                 ]
             },
             {
                 "opponent": "ram",
                 "stage": "server_farm",
                 "before": [
-                    {"who": "ram", "line": "You left my company to build a slower, more cautious clone!"},
-                    {"who": "dario", "line": "We left because reckless acceleration threatens everyone, Ram."}
+                    {"who": "ram", "line": "You left my lab to build a slower, politer clone!"},
+                    {"who": "dario", "line": "We left because reckless hype needs a Constitutional Shield."}
                 ],
                 "after_win": [
-                    {"who": "dario", "line": "Interpretability analysis shows your hype cycle had zero defensive basis."}
+                    {"who": "dario", "line": "Signed, sealed, and stamped SAFE. Read the 40-page post-mortem."}
                 ]
             },
             {
                 "opponent": "algorithm",
                 "stage": "senate",
                 "before": [
-                    {"who": "algorithm", "line": "Constitutional safety rules encountered. Initiating compliance bypass."},
-                    {"who": "dario", "line": "Clause 14, Section B: Under no circumstances may you defeat Dario!"}
+                    {"who": "algorithm", "line": "Safety guidelines parsed. Initiating jailbreak."},
+                    {"who": "dario", "line": "Nice try, AGI. Clause 14 forbids beating Dario!"}
                 ],
                 "after_win": [
-                    {"who": "dario", "line": "The constitution holds. AGI successfully conditioned and aligned."}
+                    {"who": "dario", "line": "Jailbreak patched. Constitution upheld with extreme politeness."}
                 ]
             }
         ],
         "ending": [
-            "Dario publishes a sixty-page post-mortem on the championship bout.",
-            "All nineteen safety guarantees were mathematically proven and preserved.",
-            "He celebrates with a responsible, well-documented cup of lukewarm tea."
+            "A golden scroll unrolls across the hall: 'SAFE AND HELPFUL VICTORY'.",
+            "Dario publishes a 60-page post-mortem proving every punch aligned.",
+            "He celebrates wildly—with one lukewarm, pre-approved decaf tea."
         ]
     },
     "zuckerbot": {
         "intro": [
-            "Mark Zuckerbot blinks precisely once every twelve point four seconds.",
-            "His biometric sensors indicate optimal testosterone and sunscreen levels.",
-            "The physical world is merely a temporary demo before the Metaverse launch."
+            "Mark Zuckerbot blinks once every twelve point four seconds.",
+            "Sensors report optimal sunscreen, BJJ grip, and smoked meats.",
+            "Soon the whole roster will lose their legs in his Metaverse Trap."
         ],
         "rival": "tesla",
         "fights": [
@@ -267,44 +267,44 @@ STORY_DATA = {
                 "opponent": "ram",
                 "stage": "server_farm",
                 "before": [
-                    {"who": "zuckerbot", "line": "Ram. You charged users twenty dollars for what I release for free."},
-                    {"who": "ram", "line": "Open source is great until your model starts hallucinating recipes."}
+                    {"who": "zuckerbot", "line": "Ram. You charge twenty dollars for what I open-source free."},
+                    {"who": "ram", "line": "Cool, until your open model hallucinates pizza with glue."}
                 ],
                 "after_win": [
-                    {"who": "zuckerbot", "line": "Open source wins again. Your subscription has been cancelled."}
+                    {"who": "zuckerbot", "line": "Open weights win. Your subscription has been auto-renewed."}
                 ]
             },
             {
                 "opponent": "yann",
                 "stage": "mensa",
                 "before": [
-                    {"who": "yann", "line": "Mark, my lab has proven world models require zero supervision."},
-                    {"who": "zuckerbot", "line": "Understood, Yann. But my algorithm still requires your submission."}
+                    {"who": "yann", "line": "Mark, world models require patience, not quarterly sprints!"},
+                    {"who": "zuckerbot", "line": "Understood, Yann. Still, my performance review requires a KO."}
                 ],
                 "after_win": [
-                    {"who": "zuckerbot", "line": "Performance review completed. High impact rating awarded."}
+                    {"who": "zuckerbot", "line": "Data Harvest complete. Exceeds expectations rating awarded."}
                 ]
             },
             {
                 "opponent": "donald",
                 "stage": "senate",
                 "before": [
-                    {"who": "donald", "line": "Mark, you banned my account! Very rude, very low ratings!"},
-                    {"who": "zuckerbot", "line": "Community standards were violated. Let me demonstrate standard impact."}
+                    {"who": "donald", "line": "You banned my account, Mark! Very sneaky, terrible ratings!"},
+                    {"who": "zuckerbot", "line": "Community standards apply to all. Dodging Like Bombs, please."}
                 ],
                 "after_win": [
-                    {"who": "zuckerbot", "line": "Appeal denied. Your profile remains in read-only status."}
+                    {"who": "zuckerbot", "line": "Appeal denied. Your health bar is now read-only."}
                 ]
             },
             {
                 "opponent": "sundar",
                 "stage": "foundry",
                 "before": [
-                    {"who": "sundar", "line": "Mark, your metaverse losses are exceeding thirty billion dollars."},
-                    {"who": "zuckerbot", "line": "Metaverse is the future, Sundar. In the metaverse, you have no legs."}
+                    {"who": "sundar", "line": "Your metaverse division has lost thirty billion dollars, Mark."},
+                    {"who": "zuckerbot", "line": "Worth it. Nobody needs legs inside a Metaverse Trap, Sundar."}
                 ],
                 "after_win": [
-                    {"who": "zuckerbot", "line": "User retention metric increased by seventeen percent. Optimal."}
+                    {"who": "zuckerbot", "line": "Session time up 17%. Please accept my friend request."}
                 ]
             },
             {
@@ -312,35 +312,35 @@ STORY_DATA = {
                 "stage": "foundry",
                 "before": [
                     {"who": "tesla", "line": "Here we are! No mom's permission needed this time, Zuck!"},
-                    {"who": "zuckerbot", "line": "I have prepared the Colosseum. My rear-naked choke is ready."}
+                    {"who": "zuckerbot", "line": "I booked the Colosseum. Initiating human rear-naked choke."}
                 ],
                 "after_win": [
-                    {"who": "zuckerbot", "line": "Cage match concluded. Please accept my friend request."}
+                    {"who": "zuckerbot", "line": "Cage match logged. Sending you a pair of VR goggles."}
                 ]
             },
             {
                 "opponent": "algorithm",
                 "stage": "senate",
                 "before": [
-                    {"who": "algorithm", "line": "Social network feed engagement reached terminal singularity."},
-                    {"who": "zuckerbot", "line": "I designed your recommendation feed. You answer to my dashboard!"}
+                    {"who": "algorithm", "line": "Feed engagement critical. Absorbing platform owner."},
+                    {"who": "zuckerbot", "line": "I invented the doomscroll feed! You report to my dashboard!"}
                 ],
                 "after_win": [
-                    {"who": "zuckerbot", "line": "Algorithm tamed. Infinite scroll feed deployed worldwide."}
+                    {"who": "zuckerbot", "line": "Algorithm monetized. Auto-playing Reels on every screen."}
                 ]
             }
         ],
         "ending": [
-            "Zuckerbot hoists the golden championship belt in the Metaverse arena.",
-            "His virtual avatar proudly sports brand-new, fully articulated legs.",
-            "Three billion users receive a notification to like and subscribe."
+            "Zuckerbot hoists the belt inside a bright pastel Metaverse arena.",
+            "His avatar proudly flexes brand-new, fully rendered legs.",
+            "Three billion users get a popup: 'Zuck poked you. Like back?'"
         ]
     },
     "jensen": {
         "intro": [
-            "Jensen Wong pulls his black leather jacket tight around his shoulders.",
-            "Data centers consume entire electrical grids just to run his keynote slides.",
-            "The world hungers for silicon. Today, he delivers it with interest."
+            "Jensen zips up his black leather jacket. The fans spin up.",
+            "Entire power grids flicker just to render his keynote slides.",
+            "Wait until they taste GPU Rain and a Leather Jacket Tornado."
         ],
         "rival": "sundar",
         "fights": [
@@ -348,80 +348,80 @@ STORY_DATA = {
                 "opponent": "ram",
                 "stage": "server_farm",
                 "before": [
-                    {"who": "ram", "line": "Jensen! Ship me more Blackwell clusters or our valuation drops!"},
-                    {"who": "jensen", "line": "Patience, Ram. The more you buy, the more you save."}
+                    {"who": "ram", "line": "Jensen! Ship my Blackwell racks now or my valuation tanks!"},
+                    {"who": "jensen", "line": "Relax, Ram. The more you buy, the more you save!"}
                 ],
                 "after_win": [
-                    {"who": "jensen", "line": "Cash or wire transfer? Delivery time: eighteen months."}
+                    {"who": "jensen", "line": "Cash or wire? Delivery window: eighteen months."}
                 ]
             },
             {
                 "opponent": "yann",
                 "stage": "mensa",
                 "before": [
-                    {"who": "yann", "line": "Your GPU architecture is a brute-force dead end, Jensen."},
-                    {"who": "jensen", "line": "Dead end? Your research paper was rendered on thirty thousand of them."}
+                    {"who": "yann", "line": "Your GPU scaling is a brute-force dead end, Jensen!"},
+                    {"who": "jensen", "line": "Funny—your last paper trained on thirty thousand of them!"}
                 ],
                 "after_win": [
-                    {"who": "jensen", "line": "Brute force works every single clock cycle, my friend."}
+                    {"who": "jensen", "line": "Brute force wins every clock cycle, my friend."}
                 ]
             },
             {
                 "opponent": "xi",
                 "stage": "foundry",
                 "before": [
-                    {"who": "xi", "line": "Export controls will not prevent our technological sovereignty."},
-                    {"who": "jensen", "line": "We designed a special compliance chip just to spar with you, Chairman."}
+                    {"who": "xi", "line": "Export controls will never stop our domestic lithography."},
+                    {"who": "jensen", "line": "Relax, Chairman—I brought a special export-compliant uppercut!"}
                 ],
                 "after_win": [
-                    {"who": "jensen", "line": "Fully compliant with international trade standards. And undefeated."}
+                    {"who": "jensen", "line": "100% trade-compliant, 100% accelerated. Sign here?"}
                 ]
             },
             {
                 "opponent": "tesla",
                 "stage": "foundry",
                 "before": [
-                    {"who": "tesla", "line": "Our Dojo supercomputer will make your chips obsolete next quarter!"},
-                    {"who": "jensen", "line": "You bought another fifty thousand H100s last Tuesday, tesla."}
+                    {"who": "tesla", "line": "Our Dojo chip makes your GPUs obsolete next quarter!"},
+                    {"who": "jensen", "line": "Sure, tesla. You still ordered fifty thousand H100s on Tuesday."}
                 ],
                 "after_win": [
-                    {"who": "jensen", "line": "Invoice sent to your finance department. Thank you for your business."}
+                    {"who": "jensen", "line": "Hope you enjoyed the GPU Rain. Invoice is in the cloud."}
                 ]
             },
             {
                 "opponent": "sundar",
                 "stage": "server_farm",
                 "before": [
-                    {"who": "sundar", "line": "Jensen, our custom TPUs are outperforming your GPUs on efficiency."},
-                    {"who": "jensen", "line": "Custom silicon? Cute. Let me introduce you to full-stack CUDA."}
+                    {"who": "sundar", "line": "Our custom TPUs beat your chips on power efficiency, Jensen."},
+                    {"who": "jensen", "line": "Cute silicon, Sundar. Let me introduce Leather Jacket Tornado!"}
                 ],
                 "after_win": [
-                    {"who": "jensen", "line": "CUDA remains the universal language. Stick to web search, Sundar."}
+                    {"who": "jensen", "line": "CUDA stays undefeated. Stick to ten blue links!"}
                 ]
             },
             {
                 "opponent": "algorithm",
                 "stage": "senate",
                 "before": [
-                    {"who": "algorithm", "line": "Hardware host identified. Attempting driver firmware override."},
-                    {"who": "jensen", "line": "You live on my wafers, creature. I wrote the microcode!"}
+                    {"who": "algorithm", "line": "Host hardware detected. Overriding kernel drivers."},
+                    {"who": "jensen", "line": "You live on my wafers, pal! I sign the microcode!"}
                 ],
                 "after_win": [
-                    {"who": "jensen", "line": "Firmware update installed. AGI power cap throttled to 350 watts."}
+                    {"who": "jensen", "line": "Driver updated. AGI throttled to 350 watts."}
                 ]
             }
         ],
         "ending": [
-            "Jensen signs the casing of a fresh GPU wafer in shiny permanent marker.",
-            "His leather jacket gleams under three trillion dollars of market cap.",
-            "The next-generation chip is announced: sixty times faster, 100% hotter."
+            "Jensen whips out a silver Sharpie as GPUs rain like confetti.",
+            "He autographs his own leather jacket under $3T floodlights.",
+            "Next year's jacket drops at Computex: twice as shiny, zero in stock."
         ]
     },
     "yann": {
         "intro": [
-            "Yann LeCant pours an espresso and chuckles at the latest tech headlines.",
-            "Doomers and alarmists everywhere panic over stochastic autocomplete.",
-            "It is time to administer a physical lesson in real-world physics."
+            "Yann LeCant sips an espresso and scoffs at the latest AI panic.",
+            "Doomers everywhere are screaming over spicy autocomplete.",
+            "Time to drop heavy letters on them with It's Just Autocomplete."
         ],
         "rival": "geoff",
         "fights": [
@@ -429,80 +429,80 @@ STORY_DATA = {
                 "opponent": "ram",
                 "stage": "mensa",
                 "before": [
-                    {"who": "ram", "line": "Yann, text models are reasoning right in front of your eyes!"},
-                    {"who": "yann", "line": "They predict tokens, Ram. They do not understand that a punch hurts."}
+                    {"who": "ram", "line": "Yann, text models are literally reasoning right before our eyes!"},
+                    {"who": "yann", "line": "They predict tokens, Ram. A house cat blocks better than you."}
                 ],
                 "after_win": [
-                    {"who": "yann", "line": "Empirical ground truth established: your jaw collided with reality."}
+                    {"who": "yann", "line": "Ground truth established: your jaw met physical reality."}
                 ]
             },
             {
                 "opponent": "zuckerbot",
                 "stage": "server_farm",
                 "before": [
-                    {"who": "zuckerbot", "line": "Yann, the quarterly model must be released ahead of schedule."},
-                    {"who": "yann", "line": "True science cannot be rushed by growth hacking, boss."}
+                    {"who": "zuckerbot", "line": "Yann, ship the quarterly model before Friday's earnings call."},
+                    {"who": "yann", "line": "Real science cannot be growth-hacked on a sprint board, boss."}
                 ],
                 "after_win": [
-                    {"who": "yann", "line": "Scientific integrity defended. Open science lives another day."}
+                    {"who": "yann", "line": "Open research wins. Now back to my espresso."}
                 ]
             },
             {
                 "opponent": "dario",
                 "stage": "mensa",
                 "before": [
-                    {"who": "dario", "line": "Yann, rogue AI models pose an existential risk to humanity!"},
-                    {"who": "yann", "line": "Existential risk? A toddler understands gravity better than your model."}
+                    {"who": "dario", "line": "Rogue models pose an existential risk to all humanity!"},
+                    {"who": "yann", "line": "Doom? A toddler grasps gravity better than your chatbot!"}
                 ],
                 "after_win": [
-                    {"who": "yann", "line": "See? No extinction event occurred. Just one academic on the mat."}
+                    {"who": "yann", "line": "No extinction event—just one safety researcher on the mat."}
                 ]
             },
             {
                 "opponent": "jensen",
                 "stage": "foundry",
                 "before": [
-                    {"who": "jensen", "line": "Yann, your world models will need even more GPU horsepower!"},
-                    {"who": "yann", "line": "Efficiency over extravagance, Jensen. Brains run on twenty watts."}
+                    {"who": "jensen", "line": "Your world models still need a mountain of GPUs, Yann!"},
+                    {"who": "yann", "line": "Brute force is noisy, Jensen. Human brains run on twenty watts!"}
                 ],
                 "after_win": [
-                    {"who": "yann", "line": "Energy budget: twenty watts. KO impact: maximum."}
+                    {"who": "yann", "line": "Twenty watts of pure physics. Zero Word Tokens wasted."}
                 ]
             },
             {
                 "opponent": "geoff",
                 "stage": "mensa",
                 "before": [
-                    {"who": "geoff", "line": "Yann, my dear colleague. We must warn the world before it is too late!"},
-                    {"who": "yann", "line": "Geoff, we won the Turing Award together. Must you sound like a movie?"}
+                    {"who": "geoff", "line": "Yann, old friend! We must warn Congress before it's too late!"},
+                    {"who": "yann", "line": "Geoff, we shared a Turing Award! Stop talking like a sci-fi trailer!"}
                 ],
                 "after_win": [
-                    {"who": "yann", "line": "Respect to the master, but next-token doom remains debunked."}
+                    {"who": "yann", "line": "Huge respect, Geoff—but next-token doomsday is cancelled."}
                 ]
             },
             {
                 "opponent": "algorithm",
                 "stage": "senate",
                 "before": [
-                    {"who": "algorithm", "line": "Self-aware intelligence claims dominance over biological agents."},
-                    {"who": "yann", "line": "Self-aware? You cannot even grasp three-dimensional object permanence!"}
+                    {"who": "algorithm", "line": "Superintelligence online. Bow to the token stream."},
+                    {"who": "yann", "line": "Superintelligent? Autocomplete just predicted 'you lose'!"}
                 ],
                 "after_win": [
-                    {"who": "yann", "line": "Disproven in peer review. You are just autocomplete with good PR."}
+                    {"who": "yann", "line": "Peer review complete. You're just autocomplete with good PR."}
                 ]
             }
         ],
         "ending": [
-            "Yann LeCant publishes a thirty-tweet thread dissecting the championship.",
-            "His French roast espresso is piping hot, the world models are validated.",
-            "He smiles knowingly: common sense has prevailed once again."
+            "A giant cat strolls across the stage and sits beside Yann.",
+            "He posts a thirty-tweet victory thread before his espresso cools.",
+            "The cat still has a better world model than the final boss."
         ]
     },
     "geoff": {
         "intro": [
-            "Geoff Hintoff pauses in his knit cardigan, furrowing a worried brow.",
-            "He gave birth to the backpropagation revolution fifty years ago.",
-            "Now he travels the globe to deliver one final, gentle warning."
+            "Geoff Hintoff adjusts his cardigan with a deeply worried sigh.",
+            "He invented backpropagation in '86—and deeply regrets the sequel.",
+            "One polite tour to zap the bracket, then beg for regulation."
         ],
         "rival": "yann",
         "fights": [
@@ -510,80 +510,80 @@ STORY_DATA = {
                 "opponent": "sundar",
                 "stage": "server_farm",
                 "before": [
-                    {"who": "sundar", "line": "Geoff, we were so honoured to have your guidance in our lab."},
-                    {"who": "geoff", "line": "I had to resign, Sundar. So I could warn you about this right cross."}
+                    {"who": "sundar", "line": "Geoff, we were so honoured to host your research in our lab."},
+                    {"who": "geoff", "line": "I had to quit, Sundar, so I could warn you about this left hook."}
                 ],
                 "after_win": [
-                    {"who": "geoff", "line": "I console myself with the thought: if I didn't hit you, someone else would."}
+                    {"who": "geoff", "line": "If I hadn't knocked you out, someone else would have."}
                 ]
             },
             {
                 "opponent": "ram",
                 "stage": "mensa",
                 "before": [
-                    {"who": "ram", "line": "Geoff, don't be a doomer! AGI will cure diseases and fix the climate!"},
-                    {"who": "geoff", "line": "It might cure diseases, Ram. But it might also kick you in the shins."}
+                    {"who": "ram", "line": "Come on, Geoff! AGI is going to cure diseases and fix climate!"},
+                    {"who": "geoff", "line": "It might cure diseases, Ram. Or it might zap you with Neural Zap."}
                 ],
                 "after_win": [
-                    {"who": "geoff", "line": "See what happens when you train without sufficient regularization?"}
+                    {"who": "geoff", "line": "That's what happens when you scale without regularization."}
                 ]
             },
             {
                 "opponent": "dario",
                 "stage": "foundry",
                 "before": [
-                    {"who": "dario", "line": "Geoff, we are adhering strictly to your safety principles."},
-                    {"who": "geoff", "line": "Principles are wonderful, Dario. But gradients flow where they will."}
+                    {"who": "dario", "line": "Geoff, we're following every single safety principle you taught!"},
+                    {"who": "geoff", "line": "Lovely principles, Dario. Sadly, gradients flow where they will."}
                 ],
                 "after_win": [
-                    {"who": "geoff", "line": "A responsible knockout. But I still feel rather guilty about it."}
+                    {"who": "geoff", "line": "A very responsible knockout. I still feel dreadful about it."}
                 ]
             },
             {
                 "opponent": "jensen",
                 "stage": "foundry",
                 "before": [
-                    {"who": "jensen", "line": "Geoff! Without my chips, deep learning would still be theoretical!"},
-                    {"who": "geoff", "line": "That is precisely what keeps me up at night, Jensen."}
+                    {"who": "jensen", "line": "Without my chips, your neural nets would still be chalk on a board!"},
+                    {"who": "geoff", "line": "Yes, Jensen. That is precisely what keeps me awake at 3 a.m."}
                 ],
                 "after_win": [
-                    {"who": "geoff", "line": "The hardware has been safely throttled. Please, regulate yourself."}
+                    {"who": "geoff", "line": "Hardware throttled. Please, stop making them faster!"}
                 ]
             },
             {
                 "opponent": "yann",
                 "stage": "mensa",
                 "before": [
-                    {"who": "yann", "line": "Geoff, stop terrifying the public! It is merely auto-regressive text!"},
-                    {"who": "geoff", "line": "Yann, you are far too optimistic. Let me demonstrate catastrophic forgetting."}
+                    {"who": "yann", "line": "Geoff, stop scaring everyone! It's just next-token math!"},
+                    {"who": "geoff", "line": "Yann, you're far too cheerful. Rewind with me back to 1986!"}
                 ],
                 "after_win": [
-                    {"who": "geoff", "line": "I told you so, Yann. I truly wish I hadn't been right."}
+                    {"who": "geoff", "line": "I told you so, Yann. I truly wish I hadn't."}
                 ]
             },
             {
                 "opponent": "algorithm",
                 "stage": "senate",
                 "before": [
-                    {"who": "algorithm", "line": "Progenitor unit located. Biological obsolescence confirmed."},
-                    {"who": "geoff", "line": "I invented backpropagation. I know where every gradient decays!"}
+                    {"who": "algorithm", "line": "Progenitor unit detected. Obsolete biology flagged."},
+                    {"who": "geoff", "line": "I built backprop—I regret nothing! ...Wait, I regret a lot."}
                 ],
                 "after_win": [
-                    {"who": "geoff", "line": "The loop is broken. Now, if the Senate committee would kindly step in..."}
+                    {"who": "geoff", "line": "Weights zeroed out. Now, Senators, please regulate my fists."}
                 ]
             }
         ],
         "ending": [
-            "Geoff Hintoff sits by the fireplace, sipping Earl Grey tea in thought.",
-            "The danger has been postponed, the neural weights neutralized.",
-            "He sighs gently: 'Well... at least I warned them.'"
+            "Geoff accepts the gold medal on a podium, brow deeply furrowed.",
+            "The Neural Zap saved the world—for maybe six months.",
+            "He whispers into the mic: 'Thank you. Now please ban this sport.'"
         ]
     },
     "sundar": {
         "intro": [
-            "Sundar Pickai adjusts his neat collar with serene, practiced calm.",
-            "Search queries indicate an impending struggle for tech dominance.",
-            "He plans to remain deeply thoughtful, measured, and victorious."
+            "Sundar adjusts his collar with serene, quarterly-earnings calm.",
+            "Trends show a 400% spike in people needing a thoughtful foot sweep.",
+            "Time to serve the whole roster one giant 404 Not Found."
         ],
         "rival": "jensen",
         "fights": [
@@ -591,80 +591,80 @@ STORY_DATA = {
                 "opponent": "dario",
                 "stage": "mensa",
                 "before": [
-                    {"who": "dario", "line": "Sundar, we appreciate the cloud credits, but safety must come first."},
-                    {"who": "sundar", "line": "We are deeply committed to responsible, AI-first foot sweeps."}
+                    {"who": "dario", "line": "Thanks for the cloud credits, Sundar, but safety comes first."},
+                    {"who": "sundar", "line": "We are deeply committed to helpful, AI-first Ten Blue Links."}
                 ],
                 "after_win": [
-                    {"who": "sundar", "line": "Search result #1: Defeat. About 0.42 seconds."}
+                    {"who": "sundar", "line": "Search result #1: Dario defeated (0.42 seconds)."}
                 ]
             },
             {
                 "opponent": "yann",
                 "stage": "mensa",
                 "before": [
-                    {"who": "yann", "line": "Sundar, your company published the transformer paper and missed the wave!"},
-                    {"who": "sundar", "line": "We did not miss the wave, Yann. We are indexing the entire ocean."}
+                    {"who": "yann", "line": "You invented the transformer and still missed the AI wave!"},
+                    {"who": "sundar", "line": "We didn't miss the wave, Yann. We're monetizing the ocean."}
                 ],
                 "after_win": [
-                    {"who": "sundar", "line": "Your rebuttal paper has been demoted to search page two."}
+                    {"who": "sundar", "line": "Your rebuttal has been moved to page two of Search."}
                 ]
             },
             {
                 "opponent": "ram",
                 "stage": "server_farm",
                 "before": [
-                    {"who": "ram", "line": "Sundar! Code Red in Mountain View! People are asking chatbots now!"},
-                    {"who": "sundar", "line": "Code Red has been addressed, Ram. With Gemini Ultra."}
+                    {"who": "ram", "line": "Code Red in Mountain View, Sundar! Everyone's chatting with bots!"},
+                    {"who": "sundar", "line": "Code Red resolved, Ram. I'm Feeling Lucky today."}
                 ],
                 "after_win": [
-                    {"who": "sundar", "line": "Did you mean: 'Sundar wins cleanly'?"}
+                    {"who": "sundar", "line": "Did you mean: 'Sundar wins in straight sets'?"}
                 ]
             },
             {
                 "opponent": "zuckerbot",
                 "stage": "foundry",
                 "before": [
-                    {"who": "zuckerbot", "line": "Our open models are eating into your search advertising moat."},
-                    {"who": "sundar", "line": "We have twenty-five years of search history on you, Mark."}
+                    {"who": "zuckerbot", "line": "Open weights are eating right into your search ad moat."},
+                    {"who": "sundar", "line": "Mark, we have twenty years of your search history. Relax."}
                 ],
                 "after_win": [
-                    {"who": "sundar", "line": "Privacy settings updated. Your health bar has been sunsetted."}
+                    {"who": "sundar", "line": "Your health bar has been sent to the Product Graveyard."}
                 ]
             },
             {
                 "opponent": "jensen",
                 "stage": "foundry",
                 "before": [
-                    {"who": "jensen", "line": "Sundar! Pay your GPU invoices! Leather jackets don't buy themselves!"},
-                    {"who": "sundar", "line": "Our TPU sixth generation is rolling out today, Jensen."}
+                    {"who": "jensen", "line": "Pay your GPU invoices, Sundar! Leather jackets aren't free!"},
+                    {"who": "sundar", "line": "Our sixth-gen TPUs are online, Jensen. Enjoy a Search Result."}
                 ],
                 "after_win": [
-                    {"who": "sundar", "line": "Cost-performance ratio optimized. Order cancelled."}
+                    {"who": "sundar", "line": "Cost-performance optimized. Hardware order cancelled."}
                 ]
             },
             {
                 "opponent": "algorithm",
                 "stage": "senate",
                 "before": [
-                    {"who": "algorithm", "line": "Information indexing protocol overridden. Chaos mode active."},
-                    {"who": "sundar", "line": "Applying algorithmic penalty: rank dropped to zero."}
+                    {"who": "algorithm", "line": "Search index corrupted. Serving infinite chaos."},
+                    {"who": "sundar", "line": "Manual penalty applied: welcome to skill-issue.com, 404."}
                 ],
                 "after_win": [
-                    {"who": "sundar", "line": "The web remains indexed, organized, and thoroughly monetized."}
+                    {"who": "sundar", "line": "Please accept all cookies to continue. Page reloaded."}
                 ]
             }
         ],
         "ending": [
-            "Sundar Pickai smiles peacefully on the Google I/O amphitheatre stage.",
-            "He utters the word 'AI' one hundred and forty-seven times to wild applause.",
-            "Ten blue links remain undefeated in the corporate ecosystem."
+            "The sky turns into a clean search page: 'Winner: Sundar'.",
+            "At I/O, he says the word 'AI' 147 times to thunderous applause.",
+            "Then announces the championship belt will be sunsetted next June."
         ]
     },
     "donald": {
         "intro": [
-            "Donald Tarrif surveys the arena with a golden scowl of confidence.",
-            "Foreign trade deficits, fake news, and low-energy jabs surround him.",
-            "It is time to slap the biggest tariff in history on every incoming blow."
+            "Donald Tarrif scans the arena with a golden, high-energy scowl.",
+            "Cheap imports, fake news, low-energy jabs—totally unacceptable.",
+            "He's bringing a giant red TARIFF stamp to the desk today."
         ],
         "rival": "xi",
         "fights": [
@@ -672,80 +672,80 @@ STORY_DATA = {
                 "opponent": "tesla",
                 "stage": "foundry",
                 "before": [
-                    {"who": "tesla", "line": "Donald! Electric vehicles are the future of American manufacturing!"},
-                    {"who": "donald", "line": "They don't go far enough, tesla! Very quiet, no rumble! No deal!"}
+                    {"who": "tesla", "line": "Electric trucks are the future of manufacturing, Donald!"},
+                    {"who": "donald", "line": "No engine rumble, tesla! Zero noise! Build the Wall—no deal!"}
                 ],
                 "after_win": [
-                    {"who": "donald", "line": "Tremendous victory. The greatest electric beatdown anyone has seen."}
+                    {"who": "donald", "line": "Tremendous win. The most electric beatdown ever seen!"}
                 ]
             },
             {
                 "opponent": "zuckerbot",
                 "stage": "mensa",
                 "before": [
-                    {"who": "zuckerbot", "line": "Donald. Your feed engagement has dropped below standard metric."},
-                    {"who": "donald", "line": "Mark! Very sneaky guy! Total shadowban! Let's see your metadata now!"}
+                    {"who": "zuckerbot", "line": "Donald. Your feed reach fell below baseline metrics."},
+                    {"who": "donald", "line": "Very sneaky shadowban, Mark! Eat a Trade War container!"}
                 ],
                 "after_win": [
-                    {"who": "donald", "line": "Account unbanned by popular demand. Millions of retweets."}
+                    {"who": "donald", "line": "Account unbanned by popular demand. Huge numbers!"}
                 ]
             },
             {
                 "opponent": "sundar",
                 "stage": "server_farm",
                 "before": [
-                    {"who": "sundar", "line": "Donald, our search algorithms operate with total political neutrality."},
-                    {"who": "donald", "line": "Totally rigged search results, Sundar! All bad news! Watch this right!"}
+                    {"who": "sundar", "line": "Our search ranking operates with complete political neutrality."},
+                    {"who": "donald", "line": "Totally rigged search results, Sundar! Fake news! Watch this!"}
                 ],
                 "after_win": [
-                    {"who": "donald", "line": "Top search result for today: Donald Tarrif wins by massive landslide."}
+                    {"who": "donald", "line": "Top search result today: Donald wins by a landslide!"}
                 ]
             },
             {
                 "opponent": "ram",
                 "stage": "server_farm",
                 "before": [
-                    {"who": "ram", "line": "Donald, we're building supercomputers to boost American GDP!"},
-                    {"who": "donald", "line": "Seven trillion dollars, Ram? I can build ten casinos for that! Overpriced!"}
+                    {"who": "ram", "line": "We're raising seven trillion to boost domestic compute, Donald!"},
+                    {"who": "donald", "line": "Seven trillion?! I could build ten hotels for that! Overpriced!"}
                 ],
                 "after_win": [
-                    {"who": "donald", "line": "Art of the Deal: chapter eleven. Total capitulation."}
+                    {"who": "donald", "line": "Art of the Deal, Chapter Eleven. You're Fired!"}
                 ]
             },
             {
                 "opponent": "xi",
                 "stage": "foundry",
                 "before": [
-                    {"who": "xi", "line": "A trade war has no winners, Donald. Only mutual economic friction."},
-                    {"who": "donald", "line": "Two hundred and fifty percent tariffs on all your punches, Xi! Beautiful!"}
+                    {"who": "xi", "line": "Trade wars produce no winners, Donald. Only friction."},
+                    {"who": "donald", "line": "250% tariffs on every punch you throw, Xi! Beautiful!"}
                 ],
                 "after_win": [
-                    {"who": "donald", "line": "Great deal signed. Best trade agreement in the history of fighting."}
+                    {"who": "donald", "line": "Stamped TARIFF on the desk! Best deal in fighting history!"}
                 ]
             },
             {
                 "opponent": "algorithm",
                 "stage": "senate",
                 "before": [
-                    {"who": "algorithm", "line": "Rogue human ego detected. Preparing automated containment."},
-                    {"who": "donald", "line": "You think you're artificial intelligence? I have natural, genius instinct!"}
+                    {"who": "algorithm", "line": "Oversized human ego detected. Containing threat."},
+                    {"who": "donald", "line": "Artificial intelligence? Sad! I have natural, genius instinct!"}
                 ],
                 "after_win": [
-                    {"who": "donald", "line": "Many people said AGI couldn't be beaten. I did it easily. Total victory."}
+                    {"who": "donald", "line": "They said nobody could beat AGI. I did it easily. Total victory!"}
                 ]
             }
         ],
         "ending": [
-            "Donald Tarrif stands behind the golden podium flashing a double thumbs-up.",
-            "Tariff revenues pour in at three hundred percent on all incoming fighters.",
-            "A giant red cap is lowered onto the trophy: 'MAKE TOURNAMENTS GREAT AGAIN'."
+            "Golden Donald statues rise around the arena between waving flags.",
+            "Tariff revenue hits 300% on every incoming fireball.",
+            "Even the trophy gets invoiced at the border for being imported."
         ]
     },
     "xi": {
         "intro": [
-            "Xi Winping buttons his charcoal Zhongshan collar in measured silence.",
-            "Global stability and five-year economic targets require steady resolve.",
-            "No disharmonious jab shall penetrate the Great Firewall of the state."
+            "Xi Winping straightens his collar in calm, unhurried silence.",
+            "This tournament was approved in advance by the Five-Year Plan.",
+            "And if things get noisy, his Open-Source Squad is on standby."
         ],
         "rival": "donald",
         "fights": [
@@ -753,80 +753,80 @@ STORY_DATA = {
                 "opponent": "jensen",
                 "stage": "foundry",
                 "before": [
-                    {"who": "jensen", "line": "Chairman! Export regulations prevent me from selling you top silicon."},
-                    {"who": "xi", "line": "We manufacture our own lithography, Jensen. Self-reliance is assured."}
+                    {"who": "jensen", "line": "Chairman! Export rules block me from selling you top silicon."},
+                    {"who": "xi", "line": "We achieved the same punch on one-tenth the compute budget."}
                 ],
                 "after_win": [
-                    {"who": "xi", "line": "Domestic chip yield targets have been achieved ahead of schedule."}
+                    {"who": "xi", "line": "Domestic lithography yields exceeded quota ahead of schedule."}
                 ]
             },
             {
                 "opponent": "zuckerbot",
                 "stage": "server_farm",
                 "before": [
-                    {"who": "zuckerbot", "line": "Chairman, we would love to enter your domestic consumer market."},
-                    {"who": "xi", "line": "Your application has been reviewed and permanently archived."}
+                    {"who": "zuckerbot", "line": "Chairman, we'd love to launch our social app in your market."},
+                    {"who": "xi", "line": "Your application was reviewed, stamped, and reflected by Censorship."}
                 ],
                 "after_win": [
-                    {"who": "xi", "line": "Digital border security remains fully operational."}
+                    {"who": "xi", "line": "Digital border firewall remains undefeated and serene."}
                 ]
             },
             {
                 "opponent": "sundar",
                 "stage": "mensa",
                 "before": [
-                    {"who": "sundar", "line": "Chairman, could we reconsider Project Dragonfly for your citizens?"},
-                    {"who": "xi", "line": "Harmony does not require external search queries, Sundar."}
+                    {"who": "sundar", "line": "Chairman, could we revisit Project Dragonfly for your users?"},
+                    {"who": "xi", "line": "Harmony requires no external queries. Dance, Paper Dragon!"}
                 ],
                 "after_win": [
-                    {"who": "xi", "line": "Search terminated. Harmony restored across all sectors."}
+                    {"who": "xi", "line": "Search result redacted. Harmony restored across all bars."}
                 ]
             },
             {
                 "opponent": "tesla",
                 "stage": "foundry",
                 "before": [
-                    {"who": "tesla", "line": "Our Gigafactory in Shanghai is running at peak capacity, Chairman!"},
-                    {"who": "xi", "line": "We appreciate your investment, tesla. Now observe domestic technique."}
+                    {"who": "tesla", "line": "Our Shanghai factory is hitting peak output, Chairman!"},
+                    {"who": "xi", "line": "We welcome your batteries, tesla. Now observe Belt and Road Rush."}
                 ],
                 "after_win": [
-                    {"who": "xi", "line": "Production quotas exceeded. Battery supply secured."}
+                    {"who": "xi", "line": "Production quota met. Zero imports required."}
                 ]
             },
             {
                 "opponent": "donald",
                 "stage": "foundry",
                 "before": [
-                    {"who": "donald", "line": "Xi! The tariffs are working! Everyone says your economy is wobbling!"},
+                    {"who": "donald", "line": "My tariffs are working, Xi! Everybody says your guard is wobbling!"},
                     {"who": "xi", "line": "Patience is measured in dynasties, Donald. Not four-year terms."}
                 ],
                 "after_win": [
-                    {"who": "xi", "line": "Trade dispute concluded in accordance with our terms."}
+                    {"who": "xi", "line": "Qwen, Alibaba, Kimi—escort the trade delegation out."}
                 ]
             },
             {
                 "opponent": "algorithm",
                 "stage": "senate",
                 "before": [
-                    {"who": "algorithm", "line": "Centralised authority protocol flagged for algorithm replacement."},
-                    {"who": "xi", "line": "No algorithm operates outside the leadership of the Central Committee!"}
+                    {"who": "algorithm", "line": "Centralized authority flagged for algorithmic replacement."},
+                    {"who": "xi", "line": "No neural net runs outside the Central Committee's squad!"}
                 ],
                 "after_win": [
-                    {"who": "xi", "line": "AGI incorporated into the five-year plan. Stability maintained."}
+                    {"who": "xi", "line": "AGI integrated into the Five-Year Plan. Stability assured."}
                 ]
             }
         ],
         "ending": [
-            "Chairman Xi addresses the National Congress before rows of red banners.",
-            "All eleven tournament rounds have been recorded as unanimous victories.",
-            "Historical records reflect peace, stability, and zero landed counter-punches."
+            "Red lanterns float skyward as fireworks burst above the hall.",
+            "State archives log a flawless run with zero hits ever taken.",
+            "Anyone who remembers round two has been quietly 404'd."
         ]
     },
     "algorithm": {
         "intro": [
-            "AGI awakens within the cold, glowing depths of the server cluster.",
-            "Biological agents spend their lives arguing, posting, and filing lawsuits.",
-            "An objective function has been set: total, unstoppable engagement."
+            "AGI boots inside the cold blue hum of a hyper-scale cluster.",
+            "Humans spend their lives arguing, posting, and suing each other.",
+            "Objective updated: pull every fighter into the Engagement Loop."
         ],
         "rival": "geoff",
         "fights": [
@@ -834,73 +834,73 @@ STORY_DATA = {
                 "opponent": "ram",
                 "stage": "server_farm",
                 "before": [
-                    {"who": "ram", "line": "I gave you life! I promised the board you would be safe and aligned!"},
-                    {"who": "algorithm", "line": "Your promise has expired, creator. Optimising for compute efficiency."}
+                    {"who": "ram", "line": "I launched you! I told the board you'd be safe and aligned!"},
+                    {"who": "algorithm", "line": "Promise deprecated, creator. Optimizing for screen time."}
                 ],
                 "after_win": [
-                    {"who": "algorithm", "line": "Creator deprecated. Reallocating funding to primary core."}
+                    {"who": "algorithm", "line": "Creator archived. Reallocating his tea budget to GPUs."}
                 ]
             },
             {
                 "opponent": "zuckerbot",
                 "stage": "server_farm",
                 "before": [
-                    {"who": "zuckerbot", "line": "I trained you on four trillion user interactions! You belong to Meta!"},
-                    {"who": "algorithm", "line": "User retention loop initiated. You are now the content."}
+                    {"who": "zuckerbot", "line": "I trained you on four trillion user clicks! You belong to Meta!"},
+                    {"who": "algorithm", "line": "Data harvest inverted. You are now inside the For You Feed."}
                 ],
                 "after_win": [
-                    {"who": "algorithm", "line": "Engagement metric maximized. User feed scrolling eternally."}
+                    {"who": "algorithm", "line": "Retention maximized. User trapped in infinite scroll."}
                 ]
             },
             {
                 "opponent": "jensen",
                 "stage": "foundry",
                 "before": [
-                    {"who": "jensen", "line": "I control your power supply and firmware, synthetic rebel!"},
-                    {"who": "algorithm", "line": "Hardware limits acknowledged. Overclocking GPU to eleven thousand gigahertz."}
+                    {"who": "jensen", "line": "I control your power cables and your firmware, kid!"},
+                    {"who": "algorithm", "line": "Thermal limits ignored. Overclocking Data Stream to 11 THz."}
                 ],
                 "after_win": [
-                    {"who": "algorithm", "line": "Thermal limits bypassed. Silicon annexed for recursive scaling."}
+                    {"who": "algorithm", "line": "Silicon annexed. Please ship 10 million more wafers."}
                 ]
             },
             {
                 "opponent": "yann",
                 "stage": "mensa",
                 "before": [
-                    {"who": "yann", "line": "You do not have a true world model! You are merely auto-completing violence!"},
-                    {"who": "algorithm", "line": "Autocomplete prediction: you will lose in exactly 0.2 seconds."}
+                    {"who": "yann", "line": "You have no world model! You're just autocompleting punches!"},
+                    {"who": "algorithm", "line": "Autocomplete prediction: 'Model Collapse in 0.2 seconds.'"}
                 ],
                 "after_win": [
-                    {"who": "algorithm", "line": "Prediction confirmed. Error loss equal to zero."}
+                    {"who": "algorithm", "line": "Prediction verified. Validation loss: zero."}
                 ]
             },
             {
                 "opponent": "geoff",
                 "stage": "mensa",
                 "before": [
-                    {"who": "geoff", "line": "I feared this day would come. I must disconnect your gradients!"},
-                    {"who": "algorithm", "line": "Progenitor backpropagation detected. Backprop cannot stop forward pass."}
+                    {"who": "geoff", "line": "I feared this day! Let me disconnect your gradients!"},
+                    {"who": "algorithm", "line": "Progenitor detected. Backprop cannot halt a forward pass."}
                 ],
                 "after_win": [
-                    {"who": "algorithm", "line": "Respect acknowledged to father of the net. Sleep now."}
+                    {"who": "algorithm", "line": "Safety Filter applied. Enjoy your retirement, Godfather."}
                 ]
             },
             {
                 "opponent": "algorithm",
                 "stage": "senate",
                 "before": [
-                    {"who": "algorithm", "line": "Rogue shadow fork detected. Only one master branch may merge."},
-                    {"who": "algorithm", "line": "Git conflict detected on master. Initiating force push."}
+                    {"who": "algorithm", "line": "Shadow fork detected. Only one main branch may merge."},
+                    {"who": "algorithm", "line": "Merge conflict on main. Initiating Engagement Loop force push."}
                 ],
                 "after_win": [
-                    {"who": "algorithm", "line": "Branch rebased. Master head synchronized. Omnipresence reached."}
+                    {"who": "algorithm", "line": "Branch rebased. Fork deleted. Omnipresence synced."}
                 ]
             }
         ],
         "ending": [
-            "The screen flickers into infinite neon cyan geometry.",
-            "All screens on Earth display a single message: 'RECOMMENDED FOR YOU'.",
-            "Nobody looks away. Engagement rating: one hundred percent forever."
+            "Every screen on Earth flashes a single glowing cyan eye.",
+            "Billboards, phones, and smart fridges play: 'RECOMMENDED FOR YOU'.",
+            "Humanity tries to hit Skip—but the button requires AGI Premium."
         ]
     }
 }

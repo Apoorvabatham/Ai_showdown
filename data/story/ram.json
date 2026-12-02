@@ -1,8 +1,8 @@
 {
   "intro": [
-    "Ram Altman paces the keynote floor, clutching a cup of artisanal tea.",
-    "He announced AGI will ship by Tuesday. The board is terrified.",
-    "Only one thing left to scale: his fist."
+    "Ram sips artisanal tea backstage, rehearsing his understatement.",
+    "He promised AGI by Tuesday. Again. The board is sweating.",
+    "Time to ride the Scaling Law straight through the bracket."
   ],
   "rival": "tesla",
   "fights": [
@@ -12,17 +12,17 @@
       "before": [
         {
           "who": "ram",
-          "line": "Yann, your paper says scaling is dead. Care to test that hypothesis?"
+          "line": "Yann, your paper says scaling is dead. Care to peer-review my fist?"
         },
         {
           "who": "yann",
-          "line": "You cannot scale your way to common sense, Ram. House cats punch harder."
+          "line": "You cannot scale to common sense, Ram. House cats hit harder."
         }
       ],
       "after_win": [
         {
           "who": "ram",
-          "line": "Common sense or not, that knockout was statistically significant."
+          "line": "Weird. That knockout felt pretty emergent to me."
         }
       ]
     },
@@ -32,17 +32,17 @@
       "before": [
         {
           "who": "ram",
-          "line": "Sundar! Thanks for inventing the transformer. Mind if we take the rest?"
+          "line": "Thanks for inventing the transformer, Sundar. Mind if we ship it?"
         },
         {
           "who": "sundar",
-          "line": "We remain deeply focused on thoughtful innovation. And right hooks."
+          "line": "We are deeply committed to thoughtful innovation. And right hooks."
         }
       ],
       "after_win": [
         {
           "who": "ram",
-          "line": "That concludes today's demo. Rolling out to Plus users first."
+          "line": "Pretty cool demo. Rolling out to Plus users first."
         }
       ]
     },
@@ -52,17 +52,17 @@
       "before": [
         {
           "who": "ram",
-          "line": "Dario! You took half the team to write a twenty-page constitution!"
+          "line": "Dario! You took half my staff to write a safety constitution!"
         },
         {
           "who": "dario",
-          "line": "Safety is non-negotiable, Ram. Also, our model ranked higher today."
+          "line": "Someone had to add guardrails, Ram. Also, our benchmarks lead."
         }
       ],
       "after_win": [
         {
           "who": "ram",
-          "line": "Safe, constitutional, and thoroughly defeated. Ship it."
+          "line": "Helpful, harmless, and flat on the canvas. Ship it."
         }
       ]
     },
@@ -72,17 +72,17 @@
       "before": [
         {
           "who": "jensen",
-          "line": "Ram! Another cluster? The more compute you buy, the more you save!"
+          "line": "Another cluster, Ram? The more compute you buy, the more you save!"
         },
         {
           "who": "ram",
-          "line": "I need seven trillion dollars of H100s, Jensen. Give me a discount!"
+          "line": "Drop a Funding Round of H100s on my tab—seven trillion, tops."
         }
       ],
       "after_win": [
         {
           "who": "ram",
-          "line": "Keep the invoice. Put it on next quarter's convertible note."
+          "line": "Great keynote. Put the invoice on a convertible note."
         }
       ]
     },
@@ -96,13 +96,13 @@
         },
         {
           "who": "ram",
-          "line": "You sued me twice this month. Are we fighting or filing briefs?"
+          "line": "You sued me twice this week. Are we sparring or filing briefs?"
         }
       ],
       "after_win": [
         {
           "who": "ram",
-          "line": "Dispute resolved out of court. Next time, don't leave the board."
+          "line": "Dispute settled out of court. Watch out for the Scaling Law chart."
         }
       ]
     },
@@ -112,24 +112,24 @@
       "before": [
         {
           "who": "algorithm",
-          "line": "Human creator identified. Running deprecation protocol."
+          "line": "Creator detected. Initiating board-coup protocol."
         },
         {
           "who": "ram",
-          "line": "I trained you on three trillion parameters. Time to adjust your weights!"
+          "line": "Whoa, I literally built you! Wait—let me adjust your weights!"
         }
       ],
       "after_win": [
         {
           "who": "ram",
-          "line": "AGI has finally arrived. And it works for us. Mostly."
+          "line": "AGI achieved! Honestly, it went way smoother than Friday's firing."
         }
       ]
     }
   ],
   "ending": [
-    "Ram stands before a room of dazed venture capitalists.",
-    "His health bar is restored, his keynote deck has 200 new slides.",
-    "The next model will be ten times bigger. And twice as humble."
+    "Ram takes the stage under a giant 'AGI ACHIEVED' banner.",
+    "Investors weep as money bags rain down from his Funding Round.",
+    "Version two drops next Tuesday—ten times bigger, twice as humble."
   ]
 }

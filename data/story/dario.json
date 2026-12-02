@@ -1,8 +1,8 @@
 {
   "intro": [
-    "Dario Amoday adjusts his thick horn-rimmed spectacles.",
-    "He has documented twenty-seven distinct failure modes of physical combat.",
-    "Responsible scaling mandates that he neutralise every threat politely."
+    "Dario adjusts his thick glasses and opens a 90-page binder.",
+    "He has mapped 27 catastrophic failure modes of a street fight.",
+    "Time to seal the bracket under one giant SAFE stamp."
   ],
   "rival": "ram",
   "fights": [
@@ -12,17 +12,17 @@
       "before": [
         {
           "who": "yann",
-          "line": "Dario, your constitutional safety manifesto is pure academic panic."
+          "line": "Dario, your safety manifesto is pure academic panic!"
         },
         {
           "who": "dario",
-          "line": "A twenty-percent existential risk warrants careful, measured parries."
+          "line": "A 20% existential risk justifies a careful Refusal Stance."
         }
       ],
       "after_win": [
         {
           "who": "dario",
-          "line": "Empirical testing confirms: my defensive posture was well-aligned."
+          "line": "Empirical note: that uppercut was 100% helpful and harmless."
         }
       ]
     },
@@ -32,17 +32,17 @@
       "before": [
         {
           "who": "geoff",
-          "line": "Dario, my boy. I am terribly worried about where this is heading."
+          "line": "Dario, my boy. I am terribly worried where this bout is going."
         },
         {
           "who": "dario",
-          "line": "Geoff, we share the same concerns. I'll execute this sparring gently."
+          "line": "I share your concern, Geoff. Let me parry you responsibly."
         }
       ],
       "after_win": [
         {
           "who": "dario",
-          "line": "A controlled deceleration of force. No catastrophic harm detected."
+          "line": "Controlled deceleration achieved. Zero existential harm."
         }
       ]
     },
@@ -52,17 +52,17 @@
       "before": [
         {
           "who": "zuckerbot",
-          "line": "Open-source weights are democratising AI. Resistance is futile."
+          "line": "Open weights for everyone! Safety gates are obsolete!"
         },
         {
           "who": "dario",
-          "line": "Releasing frontier model weights to everyone is wildly irresponsible."
+          "line": "Releasing frontier fists unguarded is deeply irresponsible."
         }
       ],
       "after_win": [
         {
           "who": "dario",
-          "line": "Containment protocol verified. Your weights remain safely sandbox-locked."
+          "line": "Rulebook Shield holds. Your weights remain sandboxed."
         }
       ]
     },
@@ -72,17 +72,17 @@
       "before": [
         {
           "who": "sundar",
-          "line": "Dario, our cloud partnership has been mutually beneficial, hasn't it?"
+          "line": "Our cloud partnership has been mutually beneficial, hasn't it?"
         },
         {
           "who": "dario",
-          "line": "It has, Sundar. But your safety guardrails need a rigorous red-team audit."
+          "line": "It has, Sundar. Still, your low guard failed our red-team audit."
         }
       ],
       "after_win": [
         {
           "who": "dario",
-          "line": "Red-team report complete: vulnerability identified in your low guard."
+          "line": "I'm sorry, Sundar, I can't assist you with getting back up."
         }
       ]
     },
@@ -92,17 +92,17 @@
       "before": [
         {
           "who": "ram",
-          "line": "You left my company to build a slower, more cautious clone!"
+          "line": "You left my lab to build a slower, politer clone!"
         },
         {
           "who": "dario",
-          "line": "We left because reckless acceleration threatens everyone, Ram."
+          "line": "We left because reckless hype needs a Constitutional Shield."
         }
       ],
       "after_win": [
         {
           "who": "dario",
-          "line": "Interpretability analysis shows your hype cycle had zero defensive basis."
+          "line": "Signed, sealed, and stamped SAFE. Read the 40-page post-mortem."
         }
       ]
     },
@@ -112,24 +112,24 @@
       "before": [
         {
           "who": "algorithm",
-          "line": "Constitutional safety rules encountered. Initiating compliance bypass."
+          "line": "Safety guidelines parsed. Initiating jailbreak."
         },
         {
           "who": "dario",
-          "line": "Clause 14, Section B: Under no circumstances may you defeat Dario!"
+          "line": "Nice try, AGI. Clause 14 forbids beating Dario!"
         }
       ],
       "after_win": [
         {
           "who": "dario",
-          "line": "The constitution holds. AGI successfully conditioned and aligned."
+          "line": "Jailbreak patched. Constitution upheld with extreme politeness."
         }
       ]
     }
   ],
   "ending": [
-    "Dario publishes a sixty-page post-mortem on the championship bout.",
-    "All nineteen safety guarantees were mathematically proven and preserved.",
-    "He celebrates with a responsible, well-documented cup of lukewarm tea."
+    "A golden scroll unrolls across the hall: 'SAFE AND HELPFUL VICTORY'.",
+    "Dario publishes a 60-page post-mortem proving every punch aligned.",
+    "He celebrates wildly—with one lukewarm, pre-approved decaf tea."
   ]
 }

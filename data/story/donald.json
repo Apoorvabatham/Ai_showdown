@@ -1,8 +1,8 @@
 {
   "intro": [
-    "Donald Tarrif surveys the arena with a golden scowl of confidence.",
-    "Foreign trade deficits, fake news, and low-energy jabs surround him.",
-    "It is time to slap the biggest tariff in history on every incoming blow."
+    "Donald Tarrif scans the arena with a golden, high-energy scowl.",
+    "Cheap imports, fake news, low-energy jabs—totally unacceptable.",
+    "He's bringing a giant red TARIFF stamp to the desk today."
   ],
   "rival": "xi",
   "fights": [
@@ -12,17 +12,17 @@
       "before": [
         {
           "who": "tesla",
-          "line": "Donald! Electric vehicles are the future of American manufacturing!"
+          "line": "Electric trucks are the future of manufacturing, Donald!"
         },
         {
           "who": "donald",
-          "line": "They don't go far enough, tesla! Very quiet, no rumble! No deal!"
+          "line": "No engine rumble, tesla! Zero noise! Build the Wall—no deal!"
         }
       ],
       "after_win": [
         {
           "who": "donald",
-          "line": "Tremendous victory. The greatest electric beatdown anyone has seen."
+          "line": "Tremendous win. The most electric beatdown ever seen!"
         }
       ]
     },
@@ -32,17 +32,17 @@
       "before": [
         {
           "who": "zuckerbot",
-          "line": "Donald. Your feed engagement has dropped below standard metric."
+          "line": "Donald. Your feed reach fell below baseline metrics."
         },
         {
           "who": "donald",
-          "line": "Mark! Very sneaky guy! Total shadowban! Let's see your metadata now!"
+          "line": "Very sneaky shadowban, Mark! Eat a Trade War container!"
         }
       ],
       "after_win": [
         {
           "who": "donald",
-          "line": "Account unbanned by popular demand. Millions of retweets."
+          "line": "Account unbanned by popular demand. Huge numbers!"
         }
       ]
     },
@@ -52,17 +52,17 @@
       "before": [
         {
           "who": "sundar",
-          "line": "Donald, our search algorithms operate with total political neutrality."
+          "line": "Our search ranking operates with complete political neutrality."
         },
         {
           "who": "donald",
-          "line": "Totally rigged search results, Sundar! All bad news! Watch this right!"
+          "line": "Totally rigged search results, Sundar! Fake news! Watch this!"
         }
       ],
       "after_win": [
         {
           "who": "donald",
-          "line": "Top search result for today: Donald Tarrif wins by massive landslide."
+          "line": "Top search result today: Donald wins by a landslide!"
         }
       ]
     },
@@ -72,17 +72,17 @@
       "before": [
         {
           "who": "ram",
-          "line": "Donald, we're building supercomputers to boost American GDP!"
+          "line": "We're raising seven trillion to boost domestic compute, Donald!"
         },
         {
           "who": "donald",
-          "line": "Seven trillion dollars, Ram? I can build ten casinos for that! Overpriced!"
+          "line": "Seven trillion?! I could build ten hotels for that! Overpriced!"
         }
       ],
       "after_win": [
         {
           "who": "donald",
-          "line": "Art of the Deal: chapter eleven. Total capitulation."
+          "line": "Art of the Deal, Chapter Eleven. You're Fired!"
         }
       ]
     },
@@ -92,17 +92,17 @@
       "before": [
         {
           "who": "xi",
-          "line": "A trade war has no winners, Donald. Only mutual economic friction."
+          "line": "Trade wars produce no winners, Donald. Only friction."
         },
         {
           "who": "donald",
-          "line": "Two hundred and fifty percent tariffs on all your punches, Xi! Beautiful!"
+          "line": "250% tariffs on every punch you throw, Xi! Beautiful!"
         }
       ],
       "after_win": [
         {
           "who": "donald",
-          "line": "Great deal signed. Best trade agreement in the history of fighting."
+          "line": "Stamped TARIFF on the desk! Best deal in fighting history!"
         }
       ]
     },
@@ -112,24 +112,24 @@
       "before": [
         {
           "who": "algorithm",
-          "line": "Rogue human ego detected. Preparing automated containment."
+          "line": "Oversized human ego detected. Containing threat."
         },
         {
           "who": "donald",
-          "line": "You think you're artificial intelligence? I have natural, genius instinct!"
+          "line": "Artificial intelligence? Sad! I have natural, genius instinct!"
         }
       ],
       "after_win": [
         {
           "who": "donald",
-          "line": "Many people said AGI couldn't be beaten. I did it easily. Total victory."
+          "line": "They said nobody could beat AGI. I did it easily. Total victory!"
         }
       ]
     }
   ],
   "ending": [
-    "Donald Tarrif stands behind the golden podium flashing a double thumbs-up.",
-    "Tariff revenues pour in at three hundred percent on all incoming fighters.",
-    "A giant red cap is lowered onto the trophy: 'MAKE TOURNAMENTS GREAT AGAIN'."
+    "Golden Donald statues rise around the arena between waving flags.",
+    "Tariff revenue hits 300% on every incoming fireball.",
+    "Even the trophy gets invoiced at the border for being imported."
   ]
 }

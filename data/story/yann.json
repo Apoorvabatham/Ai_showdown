@@ -1,8 +1,8 @@
 {
   "intro": [
-    "Yann LeCant pours an espresso and chuckles at the latest tech headlines.",
-    "Doomers and alarmists everywhere panic over stochastic autocomplete.",
-    "It is time to administer a physical lesson in real-world physics."
+    "Yann LeCant sips an espresso and scoffs at the latest AI panic.",
+    "Doomers everywhere are screaming over spicy autocomplete.",
+    "Time to drop heavy letters on them with It's Just Autocomplete."
   ],
   "rival": "geoff",
   "fights": [
@@ -12,17 +12,17 @@
       "before": [
         {
           "who": "ram",
-          "line": "Yann, text models are reasoning right in front of your eyes!"
+          "line": "Yann, text models are literally reasoning right before our eyes!"
         },
         {
           "who": "yann",
-          "line": "They predict tokens, Ram. They do not understand that a punch hurts."
+          "line": "They predict tokens, Ram. A house cat blocks better than you."
         }
       ],
       "after_win": [
         {
           "who": "yann",
-          "line": "Empirical ground truth established: your jaw collided with reality."
+          "line": "Ground truth established: your jaw met physical reality."
         }
       ]
     },
@@ -32,17 +32,17 @@
       "before": [
         {
           "who": "zuckerbot",
-          "line": "Yann, the quarterly model must be released ahead of schedule."
+          "line": "Yann, ship the quarterly model before Friday's earnings call."
         },
         {
           "who": "yann",
-          "line": "True science cannot be rushed by growth hacking, boss."
+          "line": "Real science cannot be growth-hacked on a sprint board, boss."
         }
       ],
       "after_win": [
         {
           "who": "yann",
-          "line": "Scientific integrity defended. Open science lives another day."
+          "line": "Open research wins. Now back to my espresso."
         }
       ]
     },
@@ -52,17 +52,17 @@
       "before": [
         {
           "who": "dario",
-          "line": "Yann, rogue AI models pose an existential risk to humanity!"
+          "line": "Rogue models pose an existential risk to all humanity!"
         },
         {
           "who": "yann",
-          "line": "Existential risk? A toddler understands gravity better than your model."
+          "line": "Doom? A toddler grasps gravity better than your chatbot!"
         }
       ],
       "after_win": [
         {
           "who": "yann",
-          "line": "See? No extinction event occurred. Just one academic on the mat."
+          "line": "No extinction event—just one safety researcher on the mat."
         }
       ]
     },
@@ -72,17 +72,17 @@
       "before": [
         {
           "who": "jensen",
-          "line": "Yann, your world models will need even more GPU horsepower!"
+          "line": "Your world models still need a mountain of GPUs, Yann!"
         },
         {
           "who": "yann",
-          "line": "Efficiency over extravagance, Jensen. Brains run on twenty watts."
+          "line": "Brute force is noisy, Jensen. Human brains run on twenty watts!"
         }
       ],
       "after_win": [
         {
           "who": "yann",
-          "line": "Energy budget: twenty watts. KO impact: maximum."
+          "line": "Twenty watts of pure physics. Zero Word Tokens wasted."
         }
       ]
     },
@@ -92,17 +92,17 @@
       "before": [
         {
           "who": "geoff",
-          "line": "Yann, my dear colleague. We must warn the world before it is too late!"
+          "line": "Yann, old friend! We must warn Congress before it's too late!"
         },
         {
           "who": "yann",
-          "line": "Geoff, we won the Turing Award together. Must you sound like a movie?"
+          "line": "Geoff, we shared a Turing Award! Stop talking like a sci-fi trailer!"
         }
       ],
       "after_win": [
         {
           "who": "yann",
-          "line": "Respect to the master, but next-token doom remains debunked."
+          "line": "Huge respect, Geoff—but next-token doomsday is cancelled."
         }
       ]
     },
@@ -112,24 +112,24 @@
       "before": [
         {
           "who": "algorithm",
-          "line": "Self-aware intelligence claims dominance over biological agents."
+          "line": "Superintelligence online. Bow to the token stream."
         },
         {
           "who": "yann",
-          "line": "Self-aware? You cannot even grasp three-dimensional object permanence!"
+          "line": "Superintelligent? Autocomplete just predicted 'you lose'!"
         }
       ],
       "after_win": [
         {
           "who": "yann",
-          "line": "Disproven in peer review. You are just autocomplete with good PR."
+          "line": "Peer review complete. You're just autocomplete with good PR."
         }
       ]
     }
   ],
   "ending": [
-    "Yann LeCant publishes a thirty-tweet thread dissecting the championship.",
-    "His French roast espresso is piping hot, the world models are validated.",
-    "He smiles knowingly: common sense has prevailed once again."
+    "A giant cat strolls across the stage and sits beside Yann.",
+    "He posts a thirty-tweet victory thread before his espresso cools.",
+    "The cat still has a better world model than the final boss."
   ]
 }
