@@ -6254,6 +6254,53 @@ func showdown_tests() -> void:
 	check("Showdown: as AGI, the boss is its shadow", run.stages[-1].character == algorithm
 		and run.opponent_title(run.stages[-1]) == "SHADOW AGI" and run.stages.size() == gs.roster.size())
 
+	# Arcade endings (G16): every fighter has a 3-4 line parody ending + 3D vignette,
+	# and arcade_end.tscn still follows results -> credits -> main menu.
+	var endings_script := preload("res://scripts/arcade/arcade_endings.gd")
+	var all_endings_ok := true
+	for c in gs.roster:
+		var ed: Dictionary = endings_script.get_ending(c)
+		var lines: PackedStringArray = ed.get("lines", PackedStringArray())
+		if not endings_script.ENDINGS.has(c.id) or String(ed.get("title", "")) == "" or lines.size() < 3 or lines.size() > 4:
+			all_endings_ok = false
+			break
+		var vig: Node3D = endings_script.create_vignette(c, true)
+		root.add_child(vig)
+		await process_frame
+		if vig.camera == null or vig.winner == null:
+			all_endings_ok = false
+		vig.queue_free()
+		if not all_endings_ok:
+			break
+	check("Showdown G16: all 11 fighters have 3-4 line endings and 3D vignettes", all_endings_ok)
+
+	var prev_arcade_save: String = ArcadeRun.save_path
+	ArcadeRun.save_path = "user://test_arcade_g16.cfg"
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(ArcadeRun.save_path))
+	var g16_run := ArcadeRun.create(gs.find_character(&"tesla"), gs.roster, 1, 1, gs.arcade_arenas(), gs.boss_stage, algorithm)
+	g16_run.cleared = true
+	gs.arcade = g16_run
+	await _open_scene("res://scenes/arcade_end.tscn")
+	var end_sc := current_scene
+	var has_ending_ui: bool = end_sc.find_child("EndingPanel", true, false) != null \
+		and end_sc.find_child("EndingTitle", true, false) != null \
+		and end_sc.find_child("EndingText", true, false) != null \
+		and end_sc.find_child("VignetteViewport", true, false) != null
+	var cont_btn := end_sc.find_child("ContinueButton", true, false) as Button
+	check("Showdown G16: arcade_end shows 3D vignette, ending text and focused ContinueButton",
+		has_ending_ui and cont_btn != null and _focus_owner() == cont_btn)
+	if cont_btn:
+		cont_btn.pressed.emit()
+		await process_frame
+		check("Showdown G16: ContinueButton starts CreditsRoll", end_sc.get("_credits") != null)
+		cont_btn.pressed.emit()
+		await process_frame
+		await process_frame
+		check("Showdown G16: second ContinueButton returns to main menu",
+			current_scene.scene_file_path == "res://scenes/main_menu.tscn" and gs.arcade == null)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(ArcadeRun.save_path))
+	ArcadeRun.save_path = prev_arcade_save
+
 	# Story mode (C11): every fighter has a story JSON, StoryRun drives the flow, progress saves,
 	# and StoryScreen presents the dialogue over VS style.
 	var all_story_ok := true
