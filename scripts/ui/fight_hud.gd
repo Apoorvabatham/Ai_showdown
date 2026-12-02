@@ -227,6 +227,7 @@ func setup(p1: Fighter, p2: Fighter, rounds_to_win: int, p2_tag: String = "CPU")
 
 ## Big center text with an optional second line. `pop` scales it in.
 func announce(text: String, sub: String = "", pop: bool = false) -> void:
+	_stinger_for(text, sub)
 	center_label.text = text
 	sub_label.text = sub
 	sub_label.visible = sub != "" # an empty line would push the title up
@@ -245,6 +246,28 @@ func announce(text: String, sub: String = "", pop: bool = false) -> void:
 		if text == "FIGHT!":
 			_announce_tween.tween_interval(0.5)
 			_announce_tween.tween_property(center_label, "modulate:a", 0.0, 0.25)
+
+
+## Plays the synthesized announcer stinger that matches a center call-out ("ROUND N",
+## "FIGHT!", "K.O.", "TIME", "PERFECT"). Cosmetic only; the Audio autoload is silent in
+## headless, so tests hear nothing. Looked up at run time (this script also compiles where
+## autoload names aren't known).
+func _stinger_for(text: String, sub: String) -> void:
+	if text == "":
+		return
+	var audio := get_tree().root.get_node_or_null("Audio")
+	if audio == null:
+		return
+	if text.begins_with("ROUND ") or text == "FINAL ROUND":
+		audio.stinger(&"round_start", -2.0)
+	elif text == "FIGHT!":
+		audio.stinger(&"fight_go", -1.0)
+	elif text == "TIME":
+		audio.stinger(&"time_up", -3.0)
+	elif text == "K.O." or text == "DOUBLE K.O.":
+		audio.stinger(&"ko_boom", -1.0)
+	if sub == "PERFECT":
+		audio.stinger(&"perfect", -4.0)
 
 
 func set_timer_text(text: String) -> void:

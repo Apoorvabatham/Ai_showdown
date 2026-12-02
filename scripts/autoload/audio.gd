@@ -10,6 +10,16 @@ const VOICE_DIR := "res://assets/audio/voice/"
 ## Fighter voice files: drop-ins can be Ogg Vorbis, WAV or MP3.
 const SHOUT_EXTENSIONS := ["ogg", "wav", "mp3"]
 const MUSIC_DIR := "res://assets/audio/music/"
+## Synthesized announcer stingers (tools/make_announcer_sfx.py): one short WAV per
+## call-out, played quietly on the SFX bus at the matching HUD moment.
+const ANNOUNCER_DIR := "res://assets/audio/announcer/"
+const ANNOUNCER := {
+	&"round_start": "round_start",
+	&"fight_go": "fight_go",
+	&"ko_boom": "ko_boom",
+	&"perfect": "perfect",
+	&"time_up": "time_up",
+}
 const SFX := {
 	&"hit_light": ["impactPunch_medium_000", "impactPunch_medium_001", "impactPunch_medium_002", "impactPunch_medium_003", "impactPunch_medium_004"],
 	&"hit_heavy": ["impactPunch_heavy_000", "impactPunch_heavy_001", "impactPunch_heavy_002", "impactPunch_heavy_003", "impactPunch_heavy_004"],
@@ -40,6 +50,7 @@ const SFX_VOICES := 16
 const MUSIC_FADE := 1.2
 
 var _sfx: Dictionary = {} # name -> Array[AudioStream]
+var _announcer := {} # name -> AudioStream (one stinger each)
 var _pool: Array[AudioStreamPlayer] = []
 var _next_player := 0
 var _voice: AudioStreamPlayer
@@ -78,6 +89,10 @@ func _ready() -> void:
 		for file: String in SFX[sound]:
 			streams.append(load(SFX_DIR + (file if file.contains(".") else file + ".ogg")))
 		_sfx[sound] = streams
+	for name: StringName in ANNOUNCER:
+		var path := ANNOUNCER_DIR + ANNOUNCER[name] + ".wav"
+		if ResourceLoader.exists(path):
+			_announcer[name] = load(path)
 	for i in SFX_VOICES:
 		_pool.append(_make_player("SFX"))
 	_voice = _make_player("Voice")
@@ -104,6 +119,23 @@ func sfx(sound: StringName, volume_db: float = 0.0, pitch: float = 1.0) -> void:
 	player.stream = streams[_rng.randi() % streams.size()]
 	player.volume_db = volume_db
 	player.pitch_scale = pitch * _rng.randf_range(0.94, 1.06)
+	player.play()
+
+
+## A short synthesized announcer stinger (assets/audio/announcer/<name>.wav) on the SFX
+## bus, for the ROUND / FIGHT! / K.O. / TIME / PERFECT call-outs. The WAVs peak around
+## -6 dBFS so they sit quietly under the music. Cosmetic only, and silent in headless.
+func stinger(name: StringName, volume_db: float = 0.0) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var stream: AudioStream = _announcer.get(name)
+	if stream == null:
+		return
+	var player := _pool[_next_player]
+	_next_player = (_next_player + 1) % _pool.size()
+	player.stream = stream
+	player.volume_db = volume_db
+	player.pitch_scale = 1.0
 	player.play()
 
 
