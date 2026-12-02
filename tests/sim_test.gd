@@ -5841,6 +5841,34 @@ func showdown_tests() -> void:
 	await process_frame; await process_frame
 	var sf = current_scene
 	sf.set_physics_process(false)
+	var hud_missing := []
+	for c: CharacterData in gs.roster:
+		var ko_line: String = FightHud.KO_SUBTITLES.get(c.id, "")
+		var time_line: String = FightHud.TIME_SUBTITLES.get(c.id, "")
+		if ko_line == "" or ko_line.length() > 30 or time_line == "" or time_line.length() > 30:
+			hud_missing.append(String(c.id))
+	check("HUD flair: every Showdown fighter has short KO and TIME subtitles", hud_missing.is_empty(), str(hud_missing))
+	sf.start_match()
+	var round_ok: bool = sf.hud.center_label.text == "ROUND 1" and sf.hud._announce_tween != null and not sf.hud.sub_label.visible
+	sf.hud.announce("FIGHT!", "", true)
+	var fight_ok: bool = sf.hud.center_label.text == "FIGHT!" and sf.hud._announce_tween != null
+	var wins_p1: Array[int] = [1, 0]
+	sf.hud.set_round_wins(wins_p1)
+	sf.hud.announce("K.O.", "", true)
+	var ko_ok: bool = sf.hud.center_label.text == "K.O.!" and sf.hud.sub_label.visible and sf.hud.sub_label.text == FightHud.KO_SUBTITLES[&"tesla"]
+	sf.hud.announce("K.O.", "PERFECT", true)
+	var perfect_ok: bool = sf.hud.center_label.text == "K.O.!" and sf.hud.sub_label.text == "PERFECT!  " + FightHud.KO_SUBTITLES[&"tesla"]
+	var wins_p2: Array[int] = [1, 1]
+	sf.hud.set_round_wins(wins_p2)
+	sf.hud.announce("TIME", "", true)
+	var time_ok: bool = sf.hud.center_label.text == "TIME!" and sf.hud.sub_label.text == FightHud.TIME_SUBTITLES[&"jensen"]
+	sf.hud.announce("DOUBLE K.O.", "DRAW", true)
+	var dko_ok: bool = sf.hud.center_label.text == "DOUBLE K.O.!" and sf.hud.sub_label.text == "DRAW — BOTH DOWN"
+	sf.hud.announce("TIME", "DRAW", true)
+	var tdraw_ok: bool = sf.hud.center_label.text == "TIME!" and sf.hud.sub_label.text == "DRAW — DEADLOCK"
+	check("HUD flair: round start, FIGHT!, K.O.!, PERFECT, TIME and DRAW format and animate",
+		round_ok and fight_ok and ko_ok and perfect_ok and time_ok and dko_ok and tdraw_ok,
+		"round=%s fight=%s ko=%s perf=%s time=%s dko=%s tdraw=%s" % [round_ok, fight_ok, ko_ok, perfect_ok, time_ok, dko_ok, tdraw_ok])
 	sf.start_match(); sf.start_fight_immediately()
 	var rp1: Fighter = sf.fighters[0]
 	var rp2: Fighter = sf.fighters[1]

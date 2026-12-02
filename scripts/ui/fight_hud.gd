@@ -52,6 +52,35 @@ const NOTE_COLORS := {
 	"ESCAPED!": Color(0.55, 0.8, 1.0),
 }
 const NOTE_POP := 1.35 # a callout starts this much larger and settles
+const CENTER_DEFAULT_COLOR := Color(1.0, 0.9, 0.3)
+const SUB_DEFAULT_COLOR := Color(1.0, 1.0, 1.0)
+## Short funny round-end lines keyed by winner fighter id.
+const KO_SUBTITLES := {
+	&"ram": "Shipped.",
+	&"donald": "Tremendous.",
+	&"jensen": "Accelerated.",
+	&"xi": "Harmonised.",
+	&"zuckerbot": "Engagement up.",
+	&"dario": "Responsibly scaled.",
+	&"yann": "Not even intelligent.",
+	&"geoff": "Told you so.",
+	&"sundar": "Indexed.",
+	&"tesla": "Two weeks early.",
+	&"algorithm": "Optimised.",
+}
+const TIME_SUBTITLES := {
+	&"ram": "Ran out the runway.",
+	&"donald": "Stalled the count.",
+	&"jensen": "Outlasted the clock.",
+	&"xi": "Five-year plan complete.",
+	&"zuckerbot": "Won on watch time.",
+	&"dario": "Safety review passed.",
+	&"yann": "Still not impressed.",
+	&"geoff": "Clock's ticking.",
+	&"sundar": "Cached the lead.",
+	&"tesla": "Next quarter, definitely.",
+	&"algorithm": "Converged on time.",
+}
 
 const ARROWS :={"1": "↙", "2": "↓", "3": "↘", "4": "←", "6": "→", "7": "↖", "8": "↑", "9": "↗"}
 
@@ -80,6 +109,10 @@ var _move_list_grid: GridContainer
 var _trail_tweens := {}
 var _note_tweens := {} # note label -> its tween
 var _announce_tween: Tween
+var _announce_flash: ColorRect
+var _fighters: Array[Fighter] = []
+var _last_wins: Array[int] = [0, 0]
+var _last_winner: Fighter
 var _letterbox: Array[ColorRect] = []
 var _top_shade: TextureRect
 var _cinematic_tween: Tween
@@ -118,6 +151,7 @@ func _ready() -> void:
 	_set_letterbox(0.0)
 	_style_top()
 	_build_super_flash()
+	_build_announce_flash()
 	_build_meters()
 	_build_score()
 	_build_quote()
@@ -206,6 +240,9 @@ func show_how_to_play():
 
 ## `p2_tag` labels P2: "CPU", "P2" (versus, which also tags P1) or "Dummy".
 func setup(p1: Fighter, p2: Fighter, rounds_to_win: int, p2_tag: String = "CPU") -> void:
+	_fighters = [p1, p2]
+	_last_wins = [0, 0]
+	_last_winner = null
 	p1_name.text = "%s (P1)" % p1.data.display_name if p2_tag == "P2" else p1.data.display_name
 	p2_name.text = "%s (%s)" % [p2.data.display_name, p2_tag]
 	_bind_health(p1, p1_health, p1_trail)
@@ -225,26 +262,156 @@ func setup(p1: Fighter, p2: Fighter, rounds_to_win: int, p2_tag: String = "CPU")
 
 # --- Announcements & timer -------------------------------------------------------
 
-## Big center text with an optional second line. `pop` scales it in.
+## Big center text with an optional second line. `pop` scales it in; round calls,
+## FIGHT!, K.O.! and TIME! get a punchier scale pop, flash and per-winner subtitle.
 func announce(text: String, sub: String = "", pop: bool = false) -> void:
-	center_label.text = text
-	sub_label.text = sub
-	sub_label.visible = sub != "" # an empty line would push the title up
+	var formatted := _format_announcement(text, sub)
+	var title: String = formatted[0]
+	var subtitle: String = formatted[1]
+	var kind: StringName = formatted[2]
+	center_label.text = title
+	sub_label.text = subtitle
+	sub_label.visible = subtitle != "" # an empty line would push the title up
 	if _cinematic:
-		center_label.add_theme_font_size_override("font_size", 56 if sub != "" else 70)
+		center_label.add_theme_font_size_override("font_size", 56 if subtitle != "" else 70)
 		sub_label.add_theme_font_size_override("font_size", 30)
 	if _announce_tween:
 		_announce_tween.kill()
+	if _announce_flash:
+		_announce_flash.visible = false
 	center_label.scale = Vector2.ONE
-	center_label.modulate.a = 1.0
-	if pop and text != "":
-		center_label.pivot_offset = center_label.size / 2.0
-		center_label.scale = Vector2(1.6, 1.6)
-		_announce_tween = create_tween()
-		_announce_tween.tween_property(center_label, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		if text == "FIGHT!":
-			_announce_tween.tween_interval(0.5)
-			_announce_tween.tween_property(center_label, "modulate:a", 0.0, 0.25)
+	center_label.modulate = Color.WHITE
+	sub_label.scale = Vector2.ONE
+	sub_label.modulate = Color.WHITE
+	_apply_announce_colors(kind, title, sub)
+	var should_pop := pop or kind != &"other"
+	if should_pop and title != "":
+		center_label.pivot_offset = _label_center(center_label)
+		sub_label.pivot_offset = _label_center(sub_label)
+		_animate_announcement(kind, subtitle != "")
+
+
+func _format_announcement(text: String, sub: String) -> Array:
+	if text == "FINAL ROUND" or text.begins_with("ROUND "):
+		return [text, sub, &"round"]
+	if text == "FIGHT!":
+		return [text, sub, &"fight"]
+	if text == "K.O." or text == "K.O.!":
+		var winner_id := _round_winner_id()
+		var quip: String = KO_SUBTITLES.get(winner_id, "")
+		if sub == "PERFECT":
+			return ["K.O.!", "PERFECT!  " + quip if quip != "" else "PERFECT!", &"ko"]
+		if sub == "":
+			return ["K.O.!", quip, &"ko"]
+		return ["K.O.!", sub, &"ko"]
+	if text == "DOUBLE K.O." or text == "DOUBLE K.O.!":
+		return ["DOUBLE K.O.!", "DRAW — BOTH DOWN" if sub == "DRAW" or sub == "" else sub, &"ko"]
+	if text == "TIME" or text == "TIME!":
+		var winner_id := _round_winner_id()
+		var quip: String = TIME_SUBTITLES.get(winner_id, "")
+		if sub == "DRAW":
+			return ["TIME!", "DRAW — DEADLOCK", &"time"]
+		if sub == "PERFECT":
+			return ["TIME!", "PERFECT!  " + quip if quip != "" else "PERFECT!", &"time"]
+		if sub == "":
+			return ["TIME!", quip, &"time"]
+		return ["TIME!", sub, &"time"]
+	return [text, sub, &"other"]
+
+
+func _round_winner_id() -> StringName:
+	if _last_winner and _last_winner.data:
+		return _last_winner.data.id
+	if _fighters.size() >= 2:
+		if _fighters[0].health <= 0 and _fighters[1].health > 0:
+			return _fighters[1].data.id
+		if _fighters[1].health <= 0 and _fighters[0].health > 0:
+			return _fighters[0].data.id
+	return &""
+
+
+func _apply_announce_colors(kind: StringName, title: String, raw_sub: String) -> void:
+	var title_color := CENTER_DEFAULT_COLOR
+	var sub_color := SUB_DEFAULT_COLOR
+	match kind:
+		&"round":
+			title_color = Color(1.0, 0.65, 0.22) if title == "FINAL ROUND" else CENTER_DEFAULT_COLOR
+		&"fight":
+			title_color = Color(1.0, 0.94, 0.35)
+		&"ko":
+			title_color = Color(1.0, 0.36, 0.2)
+			sub_color = Color(0.45, 0.96, 1.0) if raw_sub == "PERFECT" else Color(1.0, 0.95, 0.7)
+		&"time":
+			title_color = Color(0.45, 0.92, 1.0)
+			sub_color = Color(0.45, 0.96, 1.0) if raw_sub == "PERFECT" else Color(0.92, 0.96, 1.0)
+	center_label.add_theme_color_override("font_color", title_color)
+	sub_label.add_theme_color_override("font_color", sub_color)
+
+
+func _animate_announcement(kind: StringName, has_sub: bool) -> void:
+	_announce_tween = create_tween()
+	if _cinematic or kind == &"other":
+		var start_scale := 1.45 if _cinematic else 1.6
+		center_label.scale = Vector2(start_scale, start_scale)
+		center_label.modulate = Color(1.6, 1.6, 1.6, 1.0)
+		_announce_tween.tween_property(center_label, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		_announce_tween.parallel().tween_property(center_label, "modulate", Color.WHITE, 0.16)
+		if has_sub:
+			sub_label.scale = Vector2(1.18, 1.18)
+			sub_label.modulate.a = 0.0
+			_announce_tween.parallel().tween_property(sub_label, "scale", Vector2.ONE, 0.15).set_delay(0.05).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			_announce_tween.parallel().tween_property(sub_label, "modulate:a", 1.0, 0.12).set_delay(0.05)
+		return
+	var punch := 1.8 if kind == &"round" else 2.15
+	var flash_tint := Color(1.0, 0.92, 0.6, 0.18)
+	if kind == &"fight":
+		flash_tint = Color(1.0, 0.95, 0.72, 0.28)
+	elif kind == &"ko":
+		flash_tint = Color(1.0, 0.38, 0.22, 0.30)
+	elif kind == &"time":
+		flash_tint = Color(0.55, 0.88, 1.0, 0.24)
+	center_label.scale = Vector2(punch, punch)
+	center_label.modulate = Color(2.3, 2.1, 1.7, 1.0)
+	if _announce_flash:
+		_announce_flash.color = flash_tint
+		_announce_flash.visible = true
+	_announce_tween.tween_property(center_label, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_announce_tween.parallel().tween_property(center_label, "modulate", Color.WHITE, 0.17)
+	if _announce_flash:
+		_announce_tween.parallel().tween_property(_announce_flash, "color:a", 0.0, 0.19)
+	if has_sub:
+		sub_label.scale = Vector2(0.82, 0.82)
+		sub_label.modulate.a = 0.0
+		_announce_tween.parallel().tween_property(sub_label, "scale", Vector2.ONE, 0.14).set_delay(0.06).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		_announce_tween.parallel().tween_property(sub_label, "modulate:a", 1.0, 0.10).set_delay(0.06)
+	_announce_tween.tween_callback(func() -> void:
+		if _announce_flash:
+			_announce_flash.visible = false)
+	var hold := 0.50 if kind == &"fight" else 0.92
+	_announce_tween.tween_interval(hold)
+	_announce_tween.tween_property(center_label, "modulate:a", 0.0, 0.22)
+	if kind == &"fight" or kind == &"round":
+		_announce_tween.parallel().tween_property(center_label, "scale", Vector2(1.14, 1.14), 0.22)
+	if has_sub:
+		_announce_tween.parallel().tween_property(sub_label, "modulate:a", 0.0, 0.22)
+
+
+func _label_center(label: Label) -> Vector2:
+	var min_sz := label.get_combined_minimum_size()
+	return Vector2(maxf(label.size.x, min_sz.x), maxf(label.size.y, min_sz.y)) * 0.5
+
+
+func _build_announce_flash() -> void:
+	_announce_flash = ColorRect.new()
+	_announce_flash.name = "AnnounceFlash"
+	_announce_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_announce_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_announce_flash.color = Color(1.0, 0.95, 0.8, 0.0)
+	_announce_flash.visible = false
+	add_child(_announce_flash)
+	move_child(_announce_flash, $Margin.get_index())
+	center_label.resized.connect(func() -> void: center_label.pivot_offset = _label_center(center_label))
+	sub_label.resized.connect(func() -> void: sub_label.pivot_offset = _label_center(sub_label))
 
 
 func set_timer_text(text: String) -> void:
@@ -258,6 +425,13 @@ func set_timer(seconds: int) -> void:
 
 
 func set_round_wins(wins: Array[int]) -> void:
+	var p1_gained := wins.size() >= 2 and wins[0] > _last_wins[0]
+	var p2_gained := wins.size() >= 2 and wins[1] > _last_wins[1]
+	if p1_gained != p2_gained and _fighters.size() >= 2:
+		_last_winner = _fighters[0] if p1_gained else _fighters[1]
+	elif wins.size() >= 2 and wins[0] == 0 and wins[1] == 0:
+		_last_winner = null
+	_last_wins = wins.duplicate()
 	for side in 2:
 		var pips: HBoxContainer = p1_pips if side == 0 else p2_pips
 		for i in pips.get_child_count():

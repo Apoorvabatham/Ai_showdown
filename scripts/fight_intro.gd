@@ -80,7 +80,7 @@ func advance(delta: float) -> void:
 	var fighter: Fighter = manager.fighters[_shot]
 	if _time >= LINE_AT and not _line_shown:
 		_line_shown = true
-		manager.hud.announce(fighter.data.display_name.to_upper())
+		manager.hud.announce(fighter.data.display_name.to_upper(), "", true)
 		manager.hud.show_quote(_lines[_shot])
 	if _time >= SHOUT_AT and not _shouted:
 		_shouted = true
