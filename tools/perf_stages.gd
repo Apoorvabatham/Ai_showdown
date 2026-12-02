@@ -4,19 +4,22 @@ extends SceneTree
 ## primitives and node count per stage, then a summary. Cosmetic tooling only.
 ##
 ## Run windowed (needs a GPU renderer, not --headless):
-##   godot-q.cmd --path . -s res://tools/perf_stages.gd [-- seconds=15]
+##   godot-q.cmd --path . -s res://tools/perf_stages.gd [-- seconds=15 graphics=high|medium|low]
 
 var gs
 var seconds := 15.0
+var preset := 2 # Settings.Graphics: 0 LOW, 1 MEDIUM, 2 HIGH (graphics=low|medium|high)
 
 
 func _initialize() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("seconds="):
 			seconds = float(arg.get_slice("=", 1))
+		if arg.begins_with("graphics="):
+			preset = ["low", "medium", "high"].find(arg.get_slice("=", 1).to_lower())
 	await process_frame
 	var settings: Node = root.get_node("Settings")
-	settings.graphics = settings.Graphics.HIGH
+	settings.graphics = clampi(preset, 0, 2)
 	settings.auto_graphics = false
 	settings.display_mode = settings.DisplayMode.WINDOWED
 	settings.window_size = settings.WINDOW_SIZES.find(Vector2i(1280, 720))
