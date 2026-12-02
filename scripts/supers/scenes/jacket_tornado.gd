@@ -13,8 +13,8 @@ const END_TIME := 0.7
 const LENGTH := WHIP_TIME + GROW_TIME + SUCK_TIME + FLING_TIME + END_TIME
 
 const RING_COUNT := 10
-const BIT_COUNT := 56
-const TORNADO_HEIGHT := 6.2
+const BIT_COUNT := 48
+const TORNADO_HEIGHT := 4.8
 
 const VORTEX_SHADER := """shader_type spatial;
 render_mode cull_disabled, unshaded, blend_mix;
@@ -43,7 +43,7 @@ var jacket: Node3D
 var tornado: Node3D
 var _shells: Array[MeshInstance3D] = []
 var _rings: Array[MeshInstance3D] = []
-var _bits: Array[MeshInstance3D] = []
+var _bits: Array[Node3D] = []
 var _vortex_particles: GPUParticles3D
 var _strength := 0.0 # 0..1: how grown the tornado is
 var _spin := 0.0
@@ -72,7 +72,8 @@ func build() -> void:
 	tornado = Node3D.new()
 	tornado.name = "Tornado"
 	stage.add_child(tornado)
-	tornado.global_position = _center
+	# Offset tornado to stage-right so the keynote slogan board stays readable in the 3/4 shot.
+	tornado.global_position = _center + Vector3(1.85, 0.0, 0.5)
 	build_tornado()
 	tornado.scale = Vector3(1, 0.01, 1)
 
@@ -88,37 +89,38 @@ func run() -> void:
 	await wait(0.25)
 	_jacket_spinning = true
 	var toss := create_tween().set_parallel(true)
-	toss.tween_property(jacket, "global_position", _center + Vector3(0, 2.5, 0), WHIP_TIME - 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	toss.tween_property(jacket, "scale", Vector3.ONE * 1.9, WHIP_TIME - 0.25)
+	toss.tween_property(jacket, "global_position", tornado.global_position + Vector3(0, 2.3, 0), WHIP_TIME - 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	toss.tween_property(jacket, "scale", Vector3.ONE * 1.7, WHIP_TIME - 0.25)
 	await wait(WHIP_TIME - 0.25)
 
-	# It spins into a tornado, growing from the floor.
+	# It spins into a tornado, growing from the floor. Shoot 3/4 from Jensen's side so the slogan reads clearly.
 	sound("tornado")
-	camera_move(Vector3(0.4, 2.5, 7.6), Vector3(0.5, 2.8, 0.2), GROW_TIME + SUCK_TIME)
+	camera_move(Vector3(-3.8, 1.75, 8.0), Vector3(0.45, 2.65, -0.8), GROW_TIME)
 	if _vortex_particles:
 		_vortex_particles.emitting = true
 	var grow := create_tween().set_parallel(true)
 	grow.tween_property(tornado, "scale", Vector3.ONE, GROW_TIME).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	grow.tween_property(self, "_strength", 1.0, GROW_TIME)
-	grow.tween_property(jacket, "global_position", _center + Vector3(0, TORNADO_HEIGHT * 0.78, 0), GROW_TIME)
+	grow.tween_property(jacket, "global_position", tornado.global_position + Vector3(0, TORNADO_HEIGHT * 0.78, 0), GROW_TIME)
 	await wait(GROW_TIME)
 
 	# The opponent is sucked in and carried up, round and round.
+	camera_move(Vector3(-3.6, 1.80, 7.3), Vector3(0.45, 2.55, -0.8), SUCK_TIME)
 	victim.play(&"fight/thrown", 1.0)
 	victim.face = &"shout"
-	_orbit = Vector3(0.0, 2.0, 0.0)
+	_orbit = Vector3(0.0, 1.65, 0.0)
 	_caught = true
 	var suck := create_tween().set_parallel(true)
-	suck.tween_property(self, "_orbit:y", 0.75, SUCK_TIME) # radius pulls in
-	suck.tween_property(self, "_orbit:z", 4.0, SUCK_TIME).set_trans(Tween.TRANS_QUAD) # and climbs
+	suck.tween_property(self, "_orbit:y", 0.65, SUCK_TIME) # radius pulls in
+	suck.tween_property(self, "_orbit:z", 3.2, SUCK_TIME).set_trans(Tween.TRANS_QUAD) # and climbs
 	await wait(SUCK_TIME)
 
 	# Spat out: flung off across the stage, the tornado winds down.
 	_caught = false
 	sound("whoosh")
 	var out := create_tween()
-	out.tween_property(victim, "global_position", _center + Vector3(4.5, 4.5, 2.2), FLING_TIME * 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	out.tween_property(victim, "global_position", marker("keynote_stage", "Victim").origin + Vector3(1.1, 0, 0.8), FLING_TIME * 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	out.tween_property(victim, "global_position", tornado.global_position + Vector3(1.6, 3.6, 1.4), FLING_TIME * 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	out.tween_property(victim, "global_position", marker("keynote_stage", "Victim").origin + Vector3(0.9, 0, 0.7), FLING_TIME * 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	var spin_out := create_tween()
 	spin_out.tween_property(victim, "rotation:z", TAU * 2.0, FLING_TIME)
 	var wind_down := create_tween().set_parallel(true)
@@ -186,9 +188,9 @@ func build_tornado() -> void:
 	var shader := Shader.new()
 	shader.code = VORTEX_SHADER
 	var shell_specs := [
-		[0.24, 1.55, 6.0, Color(0.05, 0.045, 0.055), Color(0.18, 0.11, 0.08), Color(0.48, 0.9, 0.1), 5.5, 4.0, 0.85],
-		[0.42, 2.25, 6.2, Color(0.07, 0.06, 0.07), Color(0.28, 0.18, 0.11), Color(0.35, 0.78, 0.08), -4.2, 6.0, 0.65],
-		[0.65, 2.85, 5.8, Color(0.09, 0.08, 0.09), Color(0.22, 0.15, 0.10), Color(0.55, 0.92, 0.15), 3.0, 3.0, 0.42],
+		[0.22, 1.20, 4.6, Color(0.05, 0.045, 0.055), Color(0.18, 0.11, 0.08), Color(0.48, 0.9, 0.1), 5.5, 4.0, 0.85],
+		[0.36, 1.68, 4.8, Color(0.07, 0.06, 0.07), Color(0.28, 0.18, 0.11), Color(0.35, 0.78, 0.08), -4.2, 6.0, 0.65],
+		[0.52, 2.10, 4.5, Color(0.09, 0.08, 0.09), Color(0.22, 0.15, 0.10), Color(0.55, 0.92, 0.15), 3.0, 3.0, 0.42],
 	]
 	for i in shell_specs.size():
 		var spec: Array = shell_specs[i]
@@ -216,10 +218,15 @@ func build_tornado() -> void:
 		tornado.add_child(shell)
 		_shells.append(shell)
 
-	var dark_leather := SuperStandins.metal(Color(0.09, 0.085, 0.095), 0.25, 0.35)
-	var warm_leather := SuperStandins.metal(Color(0.24, 0.15, 0.10), 0.15, 0.45)
-	var chrome := SuperStandins.metal(Color(0.78, 0.80, 0.84), 0.95, 0.22)
+	var leather_grain := _leather_grain_texture()
+	var dark_leather := SuperStandins.metal(Color(0.20, 0.19, 0.22), 0.28, 0.34)
+	dark_leather.albedo_texture = leather_grain
+	var warm_leather := SuperStandins.metal(Color(0.40, 0.22, 0.13), 0.18, 0.38)
+	warm_leather.albedo_texture = leather_grain
+	var chrome := SuperStandins.metal(Color(0.82, 0.84, 0.88), 0.95, 0.2)
 	var green_glow := SuperStandins.glow(Color(0.46, 0.82, 0.06), 1.6)
+	var gpu_box_mat := _gpu_box_material()
+	var receipt_mat := _receipt_material()
 	for i in RING_COUNT:
 		var ring := MeshInstance3D.new()
 		var torus := TorusMesh.new()
@@ -233,20 +240,21 @@ func build_tornado() -> void:
 		tornado.add_child(ring)
 		_rings.append(ring)
 	for i in BIT_COUNT:
-		var bit := MeshInstance3D.new()
-		var shape := BoxMesh.new()
-		var is_zip := i % 7 == 0
-		var is_spark := i % 5 == 0
-		shape.size = Vector3(0.08, 0.04, 0.22) if is_zip else (Vector3(0.26, 0.03, 0.18) * (1.0 + (i % 3) * 0.35))
-		bit.mesh = shape
-		bit.material_override = chrome if is_zip else (green_glow if is_spark else (warm_leather if i % 2 == 0 else dark_leather))
+		var bit: Node3D
+		match i % 3:
+			0:
+				bit = _make_gpu_box(gpu_box_mat, green_glow)
+			1:
+				bit = _make_leather_piece(i, dark_leather, warm_leather, chrome)
+			_:
+				bit = _make_receipt(receipt_mat)
 		bit.set_meta(&"index", i)
 		tornado.add_child(bit)
 		_bits.append(bit)
 
 	_vortex_particles = SuperStandins._particles(
 		Color(0.45, 0.85, 0.1, 0.75), Color(0.14, 0.12, 0.14, 0.0),
-		70, 0.9, 0.28, Vector3.UP * 5.5, 1.4, false
+		70, 0.9, 0.28, Vector3.UP * 5.0, 1.4, false
 	)
 	_vortex_particles.emitting = false
 	_vortex_particles.position.y = 0.4
@@ -255,7 +263,7 @@ func build_tornado() -> void:
 
 ## Radius of the funnel at `t` (0 = floor, 1 = top).
 func funnel_radius(t: float) -> float:
-	return lerpf(0.28, 2.35, pow(t, 1.15))
+	return lerpf(0.24, 1.85, pow(t, 1.15))
 
 
 func animate_tornado() -> void:
@@ -289,6 +297,140 @@ func _impact_dust() -> GPUParticles3D:
 	)
 	dust.one_shot = true
 	return dust
+
+
+# --- Debris builders --------------------------------------------------------------------
+
+static func _make_gpu_box(box_mat: Material, green_glow: Material) -> Node3D:
+	var root := Node3D.new()
+	root.add_child(SuperStandins.box(Vector3(0.46, 0.32, 0.15), Vector3.ZERO, box_mat))
+	root.add_child(SuperStandins.box(Vector3(0.47, 0.045, 0.16), Vector3(0.0, 0.14, 0.0), green_glow))
+	return root
+
+
+static func _make_leather_piece(index: int, dark_leather: Material, warm_leather: Material, chrome: Material) -> Node3D:
+	if index % 6 == 1:
+		var mini := leather_jacket()
+		mini.scale = Vector3.ONE * 0.42
+		return mini
+	var root := Node3D.new()
+	var mat := warm_leather if index % 2 == 0 else dark_leather
+	# Sleeve cylinder + folded collar/lapel flap + chrome zipper teeth and pull tab.
+	var sleeve := MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = 0.075
+	cyl.bottom_radius = 0.095
+	cyl.height = 0.38
+	cyl.radial_segments = 10
+	sleeve.mesh = cyl
+	sleeve.material_override = mat
+	sleeve.rotation.z = 0.35
+	root.add_child(sleeve)
+	var flap := SuperStandins.box(Vector3(0.22, 0.28, 0.045), Vector3(0.11, 0.02, 0.02), mat)
+	flap.rotation.y = -0.35
+	root.add_child(flap)
+	root.add_child(SuperStandins.box(Vector3(0.032, 0.27, 0.02), Vector3(0.03, 0.02, 0.05), chrome))
+	root.add_child(SuperStandins.box(Vector3(0.055, 0.07, 0.025), Vector3(0.03, 0.12, 0.062), chrome))
+	return root
+
+
+static func _make_receipt(receipt_mat: Material) -> Node3D:
+	var root := Node3D.new()
+	# Two slightly hinged halves give the receipt paper a fluttered 3D curl.
+	for half_idx in 2:
+		var seg := MeshInstance3D.new()
+		var quad := QuadMesh.new()
+		quad.size = Vector2(0.24, 0.32)
+		seg.mesh = quad
+		seg.material_override = receipt_mat
+		var sign := 1.0 if half_idx == 0 else -1.0
+		seg.position = Vector3(0.0, 0.145 * sign, -0.025)
+		seg.rotation.x = 0.22 * sign
+		root.add_child(seg)
+	return root
+
+
+static func _gpu_box_material() -> StandardMaterial3D:
+	var w := 128
+	var h := 96
+	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.07, 0.08, 0.09, 1.0))
+	var green := Color(0.46, 0.88, 0.08, 1.0)
+	var silver := Color(0.86, 0.90, 0.92, 1.0)
+	var dark_ring := Color(0.16, 0.18, 0.20, 1.0)
+	for y in h:
+		for x in w:
+			if y < 18 or y >= h - 6 or x < 5 or x >= w - 5:
+				img.set_pixel(x, y, green if y < 18 else Color(0.20, 0.36, 0.08, 1.0))
+			elif y >= 26 and y <= 40 and x >= 14 and x <= 56 and ((x - 14) % 7 < 5):
+				img.set_pixel(x, y, silver) # "GPU" block text
+			elif y >= 48 and y <= 62 and x >= 14 and x <= 68 and ((x - 14) % 9 < 6):
+				img.set_pixel(x, y, green) # "5090" model badge
+			var dx := float(x - 94)
+			var dy := float(y - 54)
+			var r := sqrt(dx * dx + dy * dy)
+			if r >= 15.0 and r <= 21.0:
+				img.set_pixel(x, y, green)
+			elif r < 15.0 and absf(sin(atan2(dy, dx) * 5.0)) > 0.65:
+				img.set_pixel(x, y, dark_ring)
+	var tex := ImageTexture.create_from_image(img)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = tex
+	mat.emission_enabled = true
+	mat.emission_texture = tex
+	mat.emission_energy_multiplier = 0.45
+	mat.roughness = 0.45
+	return mat
+
+
+static func _receipt_material() -> StandardMaterial3D:
+	var w := 96
+	var h := 192
+	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.96, 0.95, 0.90, 1.0))
+	var ink := Color(0.10, 0.11, 0.14, 1.0)
+	var green_ink := Color(0.18, 0.45, 0.05, 1.0)
+	for y in h:
+		for x in w:
+			# Header logo band
+			if y >= 10 and y <= 24 and x >= 16 and x <= w - 16 and (x % 6 < 4):
+				img.set_pixel(x, y, green_ink)
+			# Dashed divider lines
+			elif (y == 34 or y == 134) and x >= 8 and x <= w - 8 and (x % 8 < 5):
+				img.set_pixel(x, y, ink)
+			# Itemized lines + prices on the right
+			elif y >= 44 and y <= 126 and (y % 14 >= 2 and y % 14 <= 7):
+				if (x >= 10 and x <= 52 and (x % 5 < 4)) or (x >= 62 and x <= 86 and (x % 4 < 3)):
+					img.set_pixel(x, y, ink)
+			# Bold TOTAL line
+			elif y >= 142 and y <= 152 and ((x >= 10 and x <= 42) or (x >= 58 and x <= 86)):
+				img.set_pixel(x, y, ink)
+			# Barcode at bottom
+			elif y >= 162 and y <= 182 and x >= 14 and x <= w - 14 and ((x * 3 + (x / 5)) % 5 < 2):
+				img.set_pixel(x, y, ink)
+	var tex := ImageTexture.create_from_image(img)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = tex
+	mat.emission_enabled = true
+	mat.emission_texture = tex
+	mat.emission_energy_multiplier = 0.28
+	mat.roughness = 0.85
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return mat
+
+
+static func _leather_grain_texture() -> ImageTexture:
+	var size := 64
+	var img := Image.create(size, size, false, Image.FORMAT_RGBA8)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4090
+	for y in size:
+		for x in size:
+			var v := rng.randf_range(0.76, 1.0)
+			if (x + y * 3) % 11 == 0:
+				v *= 0.72
+			img.set_pixel(x, y, Color(v, v * 0.97, v * 0.94, 1.0))
+	return ImageTexture.create_from_image(img)
 
 
 # --- Stand-ins -------------------------------------------------------------------------

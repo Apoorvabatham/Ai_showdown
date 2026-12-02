@@ -10,6 +10,7 @@ var plaque: Node3D
 var seal: Node3D
 var guardrail_root: Node3D
 var _centre := Vector3.ZERO
+var _cam_offset_x := 0.0
 var _time := 0.0
 var _gold_mat: StandardMaterial3D
 var _guard_mat: StandardMaterial3D
@@ -84,12 +85,16 @@ func build() -> void:
 	guardrail_root.global_position = Vector3(pen_pos.x, _centre.y, pen_pos.z)
 	guardrail_root.scale = Vector3(1.0, 0.001, 1.0)
 	guardrail_root.visible = false
+	# Keep the guardrail sign clear of the bottom-right result menu when defender is on the right.
+	var pen_dx := guardrail_root.global_position.x - _centre.x
+	_cam_offset_x = clampf(pen_dx - 0.50, 0.0, 1.6) if pen_dx > -0.2 else 0.0
+	scroll_root.global_position.x = _centre.x + _cam_offset_x * 0.45
 
 
 func run() -> void:
 	camera.fov = 46.0
-	camera.global_position = _centre + Vector3(0.0, 1.85, 5.5)
-	camera.look_at(_centre + Vector3(0.0, 1.65, -0.8))
+	camera.global_position = _centre + Vector3(_cam_offset_x, 1.90, 6.45)
+	camera.look_at(_centre + Vector3(_cam_offset_x, 1.60, -0.8))
 	sound("victory")
 
 	# Scroll unrolls quickly so the full constitution plaque is crisp and legible.
@@ -108,7 +113,7 @@ func run() -> void:
 	# Wax seal stamps onto the corner of the scroll with golden sparkles.
 	var stamp := create_tween()
 	stamp.tween_property(seal, "scale", Vector3.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_gold_sparkles(_centre + Vector3(0.0, 2.70, -1.2))
+	_gold_sparkles(scroll_root.global_position)
 
 
 func _process(delta: float) -> void:
@@ -117,8 +122,8 @@ func _process(delta: float) -> void:
 	if scroll_root:
 		scroll_root.position.y = 2.70 + sin(_time * 1.6) * 0.04
 	if camera and _time > 0.1 and attacker:
-		camera.global_position.x = _centre.x + sin(_time * 0.22) * 0.55
-		camera.look_at(_centre + Vector3(0.0, 1.65, -0.8))
+		camera.global_position.x = _centre.x + _cam_offset_x + sin(_time * 0.22) * 0.30
+		camera.look_at(_centre + Vector3(_cam_offset_x, 1.60, -0.8))
 
 
 func _make_roller(node_name: String) -> Node3D:
