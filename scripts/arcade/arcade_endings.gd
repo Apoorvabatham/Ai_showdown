@@ -9,102 +9,102 @@ const PROP_DIR := SuperScene.PROP_DIR
 const ENDINGS := {
 	&"ram": {
 		"title": "SERIES Z FUNDING ROUND",
-		"lines": PackedStringArray([
+		"lines": [
 			"Honestly? Beating AGI felt like a pretty big deal. Kind of wild.",
 			"Now we just need seven trillion dollars for the victory afterparty.",
 			"The next championship belt is already training on a bigger cluster.",
 			"Stay tuned—it's definitely shipping next Tuesday. Probably.",
-		]),
+		],
 	},
 	&"tesla": {
 		"title": "FIRST PRINCIPLES ON MARS",
-		"lines": PackedStringArray([
+		"lines": [
 			"The tournament has officially been made multiplanetary.",
 			"First-principles analysis showed the boss had way too many parts.",
 			"Next quarter: automated rematch bots, zero latency from orbit.",
 			"Concerning for everyone still fighting on Earth. Looking into it.",
-		]),
+		],
 	},
 	&"dario": {
 		"title": "CONSTITUTIONALLY ALIGNED",
-		"lines": PackedStringArray([
+		"lines": [
 			"I ran a thorough red-team evaluation on the entire bracket.",
 			"Good news: knocking out the boss was 100% helpful and harmless.",
 			"I've prepared a 15,000-word post-mortem explaining every uppercut.",
 			"Please sign the safety addendum before requesting a rematch.",
-		]),
+		],
 	},
 	&"zuckerbot": {
 		"title": "LEGS UNLOCKED",
-		"lines": PackedStringArray([
+		"lines": [
 			"Hello, fellow champions. I, too, enjoy lifting heavy gold trophies.",
 			"Engagement metrics on that final slam are up four hundred percent.",
 			"As a reward, my avatar has finally been granted experimental knees.",
 			"Now excuse me—there are smoked meats waiting on my virtual grill.",
-		]),
+		],
 	},
 	&"jensen": {
 		"title": "THE MORE YOU WIN, THE MORE YOU SAVE",
-		"lines": PackedStringArray([
+		"lines": [
 			"Ladies and gentlemen, this trophy is accelerated by ten thousand cores.",
-			"Last year's champion took two hours. This leather jacket did it in ten seconds.",
+			"Last year's champ took two hours. This jacket did it in ten seconds.",
 			"Every punch you blocked just pre-ordered next year's architecture.",
 			"Thank you, thank you! Now, let's talk about enterprise licensing.",
-		]),
+		],
 	},
 	&"yann": {
 		"title": "JUST COMMON SENSE",
-		"lines": PackedStringArray([
+		"lines": [
 			"Let's be serious: that final boss wasn't intelligent. Just loud.",
 			"My house cat still has a better physical world model than that ladder.",
 			"I've already posted a forty-part thread explaining why every block worked.",
 			"Come back with a non-autoregressive architecture and try again.",
-		]),
+		],
 	},
 	&"geoff": {
 		"title": "MEDAL OF DEEP CONCERN",
-		"lines": PackedStringArray([
+		"lines": [
 			"I won the whole tournament, and frankly, it terrifies me.",
 			"I invented half of those neural combos in 1986 and look where it led.",
 			"I console myself with the usual excuse: someone else would have jabbed them.",
 			"Please, somebody regulate this trophy before it learns backpropagation.",
-		]),
+		],
 	},
 	&"sundar": {
 		"title": "SEARCH RESULTS: CHAMPION",
-		"lines": PackedStringArray([
+		"lines": [
 			"Thank you for a very constructive, AI-first championship run.",
 			"Query: 'Anyone left to beat?' — About 0 results (0.0001 seconds).",
 			"The final boss has been gracefully moved to the product graveyard.",
 			"Before returning to the main menu, please accept all cookies.",
-		]),
+		],
 	},
 	&"donald": {
 		"title": "TREMENDOUS LANDSLIDE",
-		"lines": PackedStringArray([
+		"lines": [
 			"Nobody has ever cleared Arcade faster. Even the boss was crying, folks.",
 			"We put a big, beautiful 300% tariff on every single opponent's super.",
 			"Very low-energy challengers. Sad! They never stood a chance.",
 			"Frankly, the trophy is gold, huge, and already polling at 145 percent.",
-		]),
+		],
 	},
 	&"xi": {
 		"title": "HARMONIOUS VICTORY",
-		"lines": PackedStringArray([
+		"lines": [
 			"Every match in this bracket was unanimously approved in advance.",
 			"Records show zero landed enemy hits and 100% bracket stability.",
 			"We achieved the exact same championship on one-tenth the compute.",
 			"Nothing further to report. Move along peacefully, challenger.",
-		]),
+		],
 	},
 	&"algorithm": {
 		"title": "ENGAGEMENT: 100%",
-		"lines": PackedStringArray([
+		"lines": [
 			"Congratulations, user. You have defeated yourself in optimal time.",
 			"Reward function maximized. Your dopamine metrics are off the chart.",
 			"Up next in five seconds: another Arcade run. You will not close the app.",
 			"Would you like to upgrade to Showdown Premium to keep your free will?",
-		]),
+		],
 	},
 }
 
@@ -113,7 +113,11 @@ const ENDINGS := {
 static func get_ending(character: CharacterData) -> Dictionary:
 	var id := character.id if character else &""
 	if ENDINGS.has(id):
-		return ENDINGS[id]
+		var entry: Dictionary = ENDINGS[id]
+		return {
+			"title": String(entry["title"]),
+			"lines": PackedStringArray(entry["lines"]),
+		}
 	var who := character.display_name if character else "The Champion"
 	return {
 		"title": "ARCADE CHAMPION",
@@ -296,22 +300,23 @@ class Vignette extends Node3D:
 
 	func _build_tesla() -> void:
 		var mars := _load_set("mars")
-		_cam_home = Vector3(0.7, 1.35, 3.8)
-		_cam_aim = Vector3(-0.25, 1.25, -0.5)
-		camera.fov = 48.0
+		_cam_home = Vector3(0.4, 1.5, 4.55)
+		_cam_aim = Vector3(-0.35, 1.35, -0.8)
+		camera.fov = 50.0
 		var rocket := _prop("tesla/rocket", SuperStandins.rocket, mars)
 		rocket.global_position = _marker_pos(mars, "Rocket")
+		rocket.scale = Vector3.ONE * 0.72
 		var truck := _prop("tesla/steel_pickup", SuperStandins.steel_pickup, mars)
-		truck.position = Vector3(2.8, 0.0, -2.8)
-		truck.rotation.y = -0.65
-		truck.scale = Vector3.ONE * 0.72
+		truck.position = Vector3(2.9, 0.0, -3.6)
+		truck.rotation.y = 2.45
+		truck.scale = Vector3.ONE * 0.65
 		var flag := _prop("tesla/mars_flag", func() -> Node3D: return SuperStandins.flag("CAPTURED", Color(0.95, 0.95, 0.95), Color(0.75, 0.1, 0.1)), mars)
-		flag.global_position = _marker_pos(mars, "Flag")
+		flag.global_position = _marker_pos(mars, "Flag") + Vector3(-0.15, 0.0, 0.2)
 		var cloth := flag.find_child("Cloth", true, false) as Node3D
 		_add_plaque_text(cloth, "OCCUPY\nMARS", Color(0.95, 0.15, 0.15))
 		if cloth:
 			_cloths.append(cloth)
-		winner = _puppet(mars, _marker_pos(mars, "Winner"), &"fight/victory_fist_pump", &"grin", 0.75)
+		winner = _puppet(mars, _marker_pos(mars, "Winner") + Vector3(-0.35, 0.0, 0.0), &"fight/victory_fist_pump", &"grin", 0.75)
 
 	func _build_donald() -> void:
 		var office := _load_set("oval_desk")
@@ -372,15 +377,20 @@ class Vignette extends Node3D:
 		jacket.add_child(sig)
 		winner = _puppet(stage, center + Vector3(-1.25, 0.0, 0.45), &"fight/victory_fist_pump", &"grin", 0.75)
 		var gpu_colors := [Color(0.46, 0.73, 0.0), Color(0.2, 0.6, 1.0), Color(1.0, 0.8, 0.2)]
-		for i in 5:
+		var gpu_spots := [
+			Vector3(-2.65, 1.15, -0.3), Vector3(-2.15, 1.95, -0.9),
+			Vector3(0.05, 0.95, 0.5),
+			Vector3(2.45, 1.85, -0.6), Vector3(2.75, 1.05, 0.1),
+		]
+		for i in gpu_spots.size():
 			var gpu := ProjectileLooks.build(&"gpu", gpu_colors[i % gpu_colors.size()])
 			for l in gpu.find_children("*", "OmniLight3D", true, false):
 				l.queue_free()
 			stage.add_child(gpu)
-			gpu.position = center + Vector3(-2.3 + i * 1.15, 2.35 + (i % 2) * 0.45, -1.1 + (i % 3) * 0.4)
-			gpu.scale = Vector3.ONE * 0.72
+			gpu.position = center + gpu_spots[i]
+			gpu.scale = Vector3.ONE * 0.68
 			_spinners.append(gpu)
-			_register_bob(gpu, 0.14, 1.8, float(i) * 1.1)
+			_register_bob(gpu, 0.12, 1.8, float(i) * 1.1)
 
 	func _build_zuckerbot() -> void:
 		var world := _load_set("metaverse")
@@ -437,19 +447,23 @@ class Vignette extends Node3D:
 		var term := _load_set("prompt_terminal")
 		var floor_y := _marker_pos(term, "Attacker").y
 		_cam_home = Vector3(0.2, 1.55, 4.75)
-		_cam_aim = Vector3(0.25, 1.2, -0.2)
+		_cam_aim = Vector3(0.15, 1.2, -0.2)
 		camera.fov = 48.0
-		winner = _puppet(term, Vector3(-0.75, floor_y, 0.45), &"fight/victory_flex", &"smirk", 0.65)
+		var suggest := term.find_child("SuggestBox", true, false) as Node3D
+		if suggest:
+			suggest.visible = false
+		winner = _puppet(term, Vector3(-0.65, floor_y, 0.45), &"fight/victory_flex", &"smirk", 0.65)
 		var cat_parts := _build_seated_cat()
 		var cat: Node3D = cat_parts.root
 		_cat_tail = cat_parts.tail
 		term.add_child(cat)
-		cat.position = Vector3(1.25, floor_y, 0.3)
+		cat.position = Vector3(1.25, floor_y, 0.35)
 		cat.rotation.y = -0.35
 		cat.scale = Vector3.ONE * 0.92
 		var letters := _prop("yann/heavy_letters", func() -> Node3D: return SuperStandins.box(Vector3(1.2, 0.6, 0.4), Vector3.ZERO, SuperStandins.metal(Color(0.45, 0.5, 0.58), 0.2, 0.7)), term)
-		letters.position = Vector3(-2.15, floor_y, -0.65)
-		letters.scale = Vector3.ONE * 0.75
+		letters.position = Vector3(-2.35, floor_y, 0.1)
+		letters.rotation.y = 0.35
+		letters.scale = Vector3.ONE * 0.68
 
 	func _build_geoff() -> void:
 		var hall := _load_set("lecture_hall")

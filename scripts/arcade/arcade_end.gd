@@ -155,7 +155,7 @@ func _build_ending_panel(character: CharacterData) -> Control:
 func _process(delta: float) -> void:
 	_time += delta
 	if _record_label:
-		_record_label.modulate.a = 0.6 + 0.4 * sin(_time * 6.0)
+		_record_label.modulate.a = 0.78 + 0.22 * sin(_time * 5.0)
 	if _run.cleared and _credits == null and _time >= AUTO_CREDITS_SECONDS:
 		_start_credits()
 
