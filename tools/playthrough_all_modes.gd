@@ -21,7 +21,8 @@ extends SceneTree
 ## Results covered: Vs CPU is lost (P1 stands still), Quick Match is a time-out draw (both
 ## stand still for 5 rounds), Versus is won; Arcade goes through a Continue, Story through
 ## a Retry. Options, Best Scores, Replays (one saved by the fights above is played back)
-## and Credits run after the modes.
+## and Credits run after the modes. Controls rebinds a P1 key through the real UI (and
+## restores it); Replay Manage keeps and deletes a replay with real key presses.
 
 ## Menus, timers and tweens run this much faster than real time.
 const SPEED := 20.0
@@ -33,8 +34,8 @@ const MAX_FIGHT_TICKS := 6 * (99 * 60 + 110 + 210)
 ## Real-time limit per mode, in seconds.
 const TIMEOUTS := {
 	"Boot": 180, "Vs CPU": 300, "1v1 Quick Match": 240, "Arcade": 900, "Story": 1200,
-	"Versus 2P": 300, "Training": 240, "Demo": 240, "Options": 120, "Best Scores": 120,
-	"Replays": 240, "Credits": 120,
+	"Versus 2P": 300, "Training": 240, "Demo": 240, "Options": 120, "Controls": 120, "Best Scores": 120,
+	"Replays": 240, "Replay Manage": 120, "Credits": 120,
 }
 ## Arcade: regular fights played before the run skips ahead to the boss (then the ending).
 const ARCADE_FIGHTS_BEFORE_BOSS := 2
@@ -48,7 +49,7 @@ const ARCADE_END := "res://scenes/arcade_end.tscn"
 const STORY_SCREEN := "res://scenes/story_screen.tscn"
 const SCENES := [TITLE, MAIN_MENU, CHARACTER_SELECT, STAGE_SELECT, VS_SCREEN, FIGHT, ARCADE_END, STORY_SCREEN,
 	"res://scenes/loading_screen.tscn", "res://scenes/options.tscn", "res://scenes/best_scores.tscn",
-	"res://scenes/credits.tscn", "res://scenes/replays.tscn", "res://scenes/fighter/fighter.tscn"]
+	"res://scenes/credits.tscn", "res://scenes/replays.tscn", CONTROLS, "res://scenes/fighter/fighter.tscn"]
 const SCRATCH_ARCADE := "user://playthrough_arcade.cfg"
 const SCRATCH_STORY := "user://playthrough_story.cfg"
 const SCRATCH_REPLAYS := "user://playthrough_replays/"
@@ -57,6 +58,7 @@ const OPTIONS := "res://scenes/options.tscn"
 const BEST_SCORES := "res://scenes/best_scores.tscn"
 const REPLAYS := "res://scenes/replays.tscn"
 const CREDITS := "res://scenes/credits.tscn"
+const CONTROLS := "res://scenes/controls.tscn"
 ## The credit the game must keep (AGENTS.md).
 const BASED_ON := "Based on 3D Fighter by Clint Christopher Canada"
 
@@ -88,6 +90,7 @@ class ErrorLog extends Logger:
 
 var gs: Node
 var settings: Node
+var input_setup: Node
 var errors := ErrorLog.new()
 var _deadline := 0
 var _reason := ""
@@ -106,6 +109,7 @@ func _initialize() -> void:
 	await process_frame
 	gs = root.get_node("GameState")
 	settings = root.get_node("Settings")
+	input_setup = root.get_node("InputSetup")
 	var settings_path: String = settings.PATH
 	var had_settings := FileAccess.file_exists(settings_path)
 	var settings_bytes := FileAccess.get_file_as_bytes(settings_path) if had_settings else PackedByteArray()
@@ -130,8 +134,10 @@ func _initialize() -> void:
 		["Training", _training],
 		["Demo", _demo],
 		["Options", _options],
+		["Controls", _controls],
 		["Best Scores", _best_scores],
 		["Replays", _replays],
+		["Replay Manage", _replay_manage],
 		["Credits", _credits],
 	]
 	var passed := 0
@@ -515,6 +521,134 @@ func _options() -> bool:
 	return await _press(options, "%BackButton")
 
 
+func _controls() -> bool:
+	var menu = await _menu()
+	if menu == null:
+		return false
+	menu.options_button.pressed.emit()
+	var options = await _wait_scene(OPTIONS, "Options")
+	if options == null:
+		return false
+	await _frames(3)
+	if not await _press(options, "ControlsButton"):
+		return false
+	var screen = await _wait_scene(CONTROLS, "Controls")
+	if screen == null:
+		return false
+	await _frames(3)
+	const ACTION := "lp"
+	const NEW_KEY := KEY_Y # unused by P1's defaults
+	var default_key: int = input_setup.default_bindings().p1[ACTION].key
+	if input_setup.bindings.p1[ACTION].key != default_key:
+		return _fail("P1 %s starts bound to %d, not the default" % [ACTION, input_setup.bindings.p1[ACTION].key])
+	# Rebind as a player: select the binding, wait out the capture grace, press the key.
+	if not await _rebind_key(screen, ACTION, NEW_KEY):
+		return false
+	if input_setup.bindings.p1[ACTION].key != NEW_KEY:
+		return _fail("rebinding P1 %s left the binding at %d" % [ACTION, input_setup.bindings.p1[ACTION].key])
+	if not _action_has_key("p1_" + ACTION, NEW_KEY) or _action_has_key("p1_" + ACTION, default_key):
+		return _fail("InputMap p1_%s does not use the new key only" % ACTION)
+	var saved := ConfigFile.new()
+	if saved.load(settings.PATH) != OK or int(saved.get_value("controls", "p1_%s_key" % ACTION, -1)) != NEW_KEY:
+		return _fail("the new P1 %s key was not saved to the settings file" % ACTION)
+	if not _has_button_text(screen, input_setup.key_name(NEW_KEY)):
+		return _fail("Controls does not show the new key %s" % input_setup.key_name(NEW_KEY))
+	# Back out and reopen: the screen shows the saved binding.
+	if not await _press_text(screen, "Back"):
+		return false
+	options = await _wait_scene(OPTIONS, "Options after Controls")
+	if options == null:
+		return false
+	await _frames(3)
+	if not await _press(options, "ControlsButton"):
+		return false
+	screen = await _wait_scene(CONTROLS, "Controls again")
+	if screen == null:
+		return false
+	await _frames(3)
+	if not _has_button_text(screen, input_setup.key_name(NEW_KEY)):
+		return _fail("reopened Controls does not show the saved key")
+	# Restore the default through the real "Reset to Defaults" button.
+	var reset: Button
+	for node in screen.find_children("*", "Button", true, false):
+		if (node as Button).text == "Reset to Defaults":
+			reset = node
+	if reset == null:
+		return _fail("no 'Reset to Defaults' button on Controls")
+	reset.pressed.emit()
+	await _frames(3)
+	if input_setup.bindings.p1[ACTION].key != default_key or not _action_has_key("p1_" + ACTION, default_key) \
+			or _action_has_key("p1_" + ACTION, NEW_KEY):
+		return _fail("Reset to Defaults did not restore P1 %s in the bindings / InputMap" % ACTION)
+	saved = ConfigFile.new()
+	if saved.load(settings.PATH) != OK or int(saved.get_value("controls", "p1_%s_key" % ACTION, -1)) != default_key:
+		return _fail("the default P1 %s key was not saved to the settings file" % ACTION)
+	print("    controls: P1 %s %s -> %s -> %s (InputMap and settings file followed)" % [ACTION,
+		input_setup.key_name(default_key), input_setup.key_name(NEW_KEY), input_setup.key_name(default_key)])
+	# Back out (the Back button, then Options' own).
+	if not await _press_text(screen, "Back"):
+		return false
+	options = await _wait_scene(OPTIONS, "Options after resetting")
+	if options == null:
+		return false
+	await _frames(3)
+	return await _press(options, "%BackButton")
+
+
+func _replay_manage() -> bool:
+	var menu = await _menu()
+	if menu == null:
+		return false
+	if not await _press(menu, "ReplaysButton"):
+		return false
+	var screen = await _wait_scene(REPLAYS, "Replays")
+	if screen == null:
+		return false
+	await _frames(3)
+	var before: int = screen.replays.size()
+	if before < 1:
+		return _fail("no replay to manage")
+	var target: Replay = screen.replays[0]
+	var path := target.path
+	if not path.begins_with(SCRATCH_REPLAYS):
+		return _fail("replay is not in the scratch folder: " + path)
+	var was_kept := target.kept()
+	# Keep / unkeep (K) persists in the file.
+	(screen.rows[0] as Button).grab_focus()
+	await _frames(2)
+	await _tap_key(KEY_K)
+	var reloaded := Replay.load_file(path)
+	if reloaded == null or reloaded.kept() == was_kept:
+		return _fail("pressing K did not toggle 'kept' in the replay file")
+	if screen.replays.size() != before or screen.replays[0].kept() != reloaded.kept():
+		return _fail("the list does not show the toggled keep state")
+	var kept_now: bool = reloaded.kept()
+	(screen.rows[0] as Button).grab_focus()
+	await _frames(2)
+	await _tap_key(KEY_K)
+	reloaded = Replay.load_file(path)
+	if reloaded == null or reloaded.kept() != was_kept:
+		return _fail("pressing K again did not restore 'kept' in the replay file")
+	# Delete (Delete, twice): the first press only arms it.
+	(screen.rows[0] as Button).grab_focus()
+	await _frames(2)
+	await _tap_key(KEY_DELETE)
+	if screen.replays.size() != before or not FileAccess.file_exists(path):
+		return _fail("the first Delete press already deleted the replay")
+	await _tap_key(KEY_DELETE)
+	await _frames(3)
+	if FileAccess.file_exists(path):
+		return _fail("replay file still on disk after confirming delete")
+	for replay: Replay in screen.replays:
+		if replay.path == path:
+			return _fail("deleted replay is still listed")
+	if screen.replays.size() != before - 1 or screen.rows.size() != before - 1 or Replay.list().size() != before - 1:
+		return _fail("after delete the list has %d / %d rows, expected %d" % [screen.replays.size(), screen.rows.size(), before - 1])
+	print("    replay manage: keep %s -> %s -> %s (saved in the file), delete needed 2 presses, %d -> %d replays" % [
+		was_kept, kept_now, was_kept, before, before - 1])
+	return await _press(screen, "BackButton")
+
+
 func _best_scores() -> bool:
 	var menu = await _menu()
 	if menu == null:
@@ -746,6 +880,62 @@ func _press(parent: Node, button_name: String) -> bool:
 	(node as BaseButton).pressed.emit()
 	await _frame()
 	return true
+
+
+## Presses the Button under `parent` that shows `text` (screens built in code have no names).
+func _press_text(parent: Node, text: String) -> bool:
+	for button in parent.find_children("*", "Button", true, false):
+		if (button as Button).text == text:
+			(button as Button).pressed.emit()
+			await _frame()
+			return true
+	return _fail("button '%s' not found in %s" % [text, parent.name])
+
+
+## True if a Button under `node` shows `text`.
+func _has_button_text(node: Node, text: String) -> bool:
+	for button in node.find_children("*", "Button", true, false):
+		if (button as Button).text == text:
+			return true
+	return false
+
+
+## Presses the binding button of `action` (keyboard column) on the Controls screen and
+## then the key, as real input (after the capture's grace period).
+func _rebind_key(screen: Node, action: String, keycode: int) -> bool:
+	var button: Button
+	for node in screen.find_children("*", "Button", true, false):
+		if node.get_meta(&"action", "") == action and node.get_meta(&"kind", "") == "key":
+			button = node
+	if button == null:
+		return _fail("no keyboard binding button for %s on Controls" % action)
+	button.pressed.emit()
+	if button.text != "...":
+		return _fail("selecting the %s binding did not start a capture" % action)
+	var start := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - start < 300:
+		await _frame()
+	await _tap_key(keycode)
+	await _frames(3)
+	return true
+
+
+func _action_has_key(action: String, keycode: int) -> bool:
+	for event in InputMap.action_get_events(action):
+		if event is InputEventKey and (event as InputEventKey).physical_keycode == keycode:
+			return true
+	return false
+
+
+## Press and release of a keyboard key, as real input events.
+func _tap_key(keycode: int) -> void:
+	for pressed in [true, false]:
+		var key := InputEventKey.new()
+		key.keycode = keycode
+		key.physical_keycode = keycode
+		key.pressed = pressed
+		Input.parse_input_event(key)
+		await _frame()
 
 
 ## Press and release of an input action, as real input events.
