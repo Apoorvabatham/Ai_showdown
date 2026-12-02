@@ -100,7 +100,7 @@ posture = {
 &"spine_03": Vector3(2, 0, 0)
 }
 intro_animation = &"fight/intro_oath"
-intro_lines = PackedStringArray("I invented this move. Now I\'m starting to worry about it.", "Let me warn you about what happens next.", "I quit my job so I could speak freely. Mostly about punching.")
+intro_lines = PackedStringArray("I invented this move. Now I\'m starting to worry about it.", "Let me warn you about what happens next.", "I quit my job so I could speak freely. Mostly about punching.", "I helped build this. Please use it responsibly.", "Backpropagation made me win. Backpropagation worries me.", "Someone should regulate this. Starting with your guard.")
 win_quotes = PackedStringArray("I console myself with the usual excuse: someone else would have done it.", "That went worse than I predicted. For you.", "Please, someone regulate me.", "I trained that neural net myself, and frankly, it terrifies me.", "Backpropagation works. Perhaps a little too well.", "I\'m deeply worried about how hard I just hit you.", "This is exactly what I quit my job to warn everyone about.")
 rival_lines = {
 "algorithm": ["I trained the first nets. You learned to optimise attention. Sigh.", "I regret nothing. Wait, actually, I regret a great deal."],

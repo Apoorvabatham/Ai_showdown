@@ -97,7 +97,7 @@ posture = {
 accessories = Array[StringName]([&"glasses"])
 intro_animation = &"fight/intro_salute"
 intro_expression = &"guard"
-intro_lines = PackedStringArray("The more you buy, the more you save.", "Let me show you our next-generation fist.", "Every fight is a data-center-scale fight.")
+intro_lines = PackedStringArray("The more you buy, the more you save.", "Let me show you our next-generation fist.", "Every fight is a data-center-scale fight.", "The leather jacket has more cores than your career.", "This fight is accelerated. Please buy more GPUs.", "I brought a data center. It also punches.")
 win_quotes = PackedStringArray("Thirty times faster than last year\'s beatdown.", "The leather jacket remains undefeated.", "Thank you, thank you. Now, about pricing...", "That knockout was accelerated by ten thousand Tensor cores.", "Don\'t worry, my next-gen fist drops at next year\'s keynote.", "You just got out-scaled by a full-stack leather jacket.", "The more punches you eat, the more compute you save.")
 rival_lines = {
 "algorithm": ["Who do you think trains you?", "Running on my hardware, losing on my hardware."],

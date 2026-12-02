@@ -112,7 +112,7 @@ posture = {
 accessories = Array[StringName]([&"thick_glasses"])
 accessory_color = Color(0.06, 0.06, 0.07, 1)
 intro_animation = &"fight/intro_wing_chun"
-intro_lines = PackedStringArray("I\'d estimate a ten to twenty-five percent chance this goes badly. For you.", "Let\'s do this carefully.", "I wrote a fifteen-thousand-word essay on why I\'ll win.")
+intro_lines = PackedStringArray("I\'d estimate a ten to twenty-five percent chance this goes badly. For you.", "Let\'s do this carefully.", "I wrote a fifteen-thousand-word essay on why I\'ll win.", "I ran a red-team eval on your guard. It did not pass.", "Let\'s scale this fight responsibly. Slowly at first.", "I have a constitution. It says you lose. Article nine.")
 win_quotes = PackedStringArray("Machines of loving grace. And one loving uppercut.", "That was a responsible scaling of force.", "I\'m sorry, I can\'t help you get up.", "I evaluated your combo and found it unsafe to continue.", "Helpful, harmless, and just a tiny bit devastating.", "Let me publish a forty-page essay on why that counter worked.", "Consider yourself constitutionally aligned with the mat.")
 rival_lines = {
 "ram": ["We left for a reason.", "Safety first. Then the knockout."],
