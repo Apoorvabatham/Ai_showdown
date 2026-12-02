@@ -78,8 +78,10 @@ func _build_server_farm() -> void:
 		we.environment = we.environment.duplicate()
 
 	_server_farm_build_floor()
+	_begin_batching()
 	_server_farm_build_racks()
 	_server_farm_build_cable_trays()
+	_flush_batches()
 	_server_farm_build_cooling()
 	_server_farm_build_consoles()
 	_server_farm_build_skyline()
@@ -1765,7 +1767,38 @@ func _cylinder(radius: float, height: float, position_: Vector3, material: Mater
 	return _instance(mesh, position_, material, self)
 
 
+## While non-null, _instance() collects opaque static meshes (material -> SurfaceTool)
+## instead of creating one node each; _flush_batches() then emits one merged mesh per
+## material. Same look, a fraction of the draw calls (the rack hall was ~800 boxes).
+var _batches = null
+
+
+func _begin_batching() -> void:
+	_batches = {}
+
+
+func _flush_batches() -> void:
+	var batches: Dictionary = _batches
+	_batches = null
+	for material: Material in batches:
+		var merged: ArrayMesh = (batches[material] as SurfaceTool).commit()
+		var mi := MeshInstance3D.new()
+		mi.mesh = merged
+		mi.material_override = material
+		# Tiny emissive LEDs and strips: their shadows are invisible, skip the pass.
+		if material is BaseMaterial3D and (material as BaseMaterial3D).emission_enabled:
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mi)
+
+
 func _instance(mesh: Mesh, position_: Vector3, material: Material, parent: Node3D) -> MeshInstance3D:
+	if _batches != null and parent == self and material != null 			and not (material is BaseMaterial3D and (material as BaseMaterial3D).transparency != BaseMaterial3D.TRANSPARENCY_DISABLED):
+		if not _batches.has(material):
+			var st := SurfaceTool.new()
+			st.begin(Mesh.PRIMITIVE_TRIANGLES)
+			_batches[material] = st
+		(_batches[material] as SurfaceTool).append_from(mesh, 0, Transform3D(Basis.IDENTITY, position_))
+		return null
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh
 	mi.material_override = material

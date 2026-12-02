@@ -53,6 +53,17 @@ func _initialize() -> void:
 		quit()
 		return
 
+	if "b3" in OS.get_cmdline_user_args(): # -- b3: Dario as P1 in a fight and on the select screen
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_DIR + "b3/"))
+		gs.mode = gs.Mode.VS_CPU
+		gs.player_character = gs.find_character(&"dario")
+		change_scene_to_file("res://scenes/character_select.tscn")
+		await _frames(120)
+		_save("b3/select_dario")
+		await _fight(["b3/fight_dario_p1", &"dario", &"ram", "res://scenes/stages/mensa.tscn", 300])
+		quit()
+		return
+
 	change_scene_to_file("res://scenes/title.tscn")
 	await _frames(20)
 	_save("title")

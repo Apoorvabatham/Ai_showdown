@@ -297,7 +297,7 @@ func _make_portrait_button(character: CharacterData) -> Button:
 	button.add_child(portrait)
 	var shade := Gradient.new()
 	shade.set_color(0, Color(0, 0, 0, 0))
-	shade.add_point(0.45, Color(0, 0, 0, 0.55))
+	shade.add_point(0.4, Color(0, 0, 0, 0.72))
 	shade.add_point(1, Color(0, 0, 0, 0.92))
 	var shade_texture := GradientTexture2D.new()
 	shade_texture.gradient = shade
@@ -309,7 +309,7 @@ func _make_portrait_button(character: CharacterData) -> Button:
 	band.stretch_mode = TextureRect.STRETCH_SCALE
 	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	band.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE, Control.PRESET_MODE_MINSIZE, PORTRAIT_INSET)
-	band.offset_top = -maxi(28, int(side * 0.4))
+	band.offset_top = -maxi(34, int(side * 0.5)) # tall enough to cover a shirt print behind the name
 	button.add_child(band)
 	var label := Label.new()
 	label.text = character.display_name
@@ -326,7 +326,7 @@ func _make_portrait_button(character: CharacterData) -> Button:
 			font_sz -= 1
 	label.add_theme_font_size_override("font_size", font_sz)
 	label.add_theme_constant_override("outline_size", 8)
-	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.95))
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE, Control.PRESET_MODE_MINSIZE, PORTRAIT_INSET)
 	label.grow_vertical = Control.GROW_DIRECTION_BEGIN
@@ -392,7 +392,7 @@ func _make_random_button() -> Button:
 	mark.add_theme_font_size_override("font_size", clampi(int(side * 0.5), 48, 110))
 	mark.add_theme_color_override("font_color", Color(1.0, 0.82, 0.3))
 	mark.add_theme_constant_override("outline_size", 10)
-	mark.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	mark.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.95))
 	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	mark.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, PORTRAIT_INSET)
 	button.add_child(mark)
@@ -402,7 +402,7 @@ func _make_random_button() -> Button:
 	var font_sz := clampi(int(side * 0.17), 16, 26)
 	label.add_theme_font_size_override("font_size", font_sz)
 	label.add_theme_constant_override("outline_size", 8)
-	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.95))
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE, Control.PRESET_MODE_MINSIZE, PORTRAIT_INSET)
 	label.grow_vertical = Control.GROW_DIRECTION_BEGIN
