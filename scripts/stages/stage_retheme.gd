@@ -694,12 +694,12 @@ func _mensa_tables() -> void:
 		for k in 4:
 			for side in [-1, 1]:
 				var sx := -1.14 + k * 0.76
-				var seat := spot + Vector3(sx, 0.02, side * 0.70)
+				var seat := spot + Vector3(sx, 0.02, side * 0.76)
 				var chair_model := "res://assets/stage_props/mensa/chair.glb" if (k % 2 == 0) else "res://assets/stage_props/mensa/chairRounded.glb"
 				# Chair GLBs have origin at (0,0,-0.2) corner, size 0.2x0.47x0.2 -> offset by half-width to center
-				var cx_off := -0.22 if side == -1 else 0.22
-				var cz_off := 0.22 if side == -1 else -0.22
-				_prop(chair_model, seat + Vector3(cx_off, 0.0, cz_off), Vector3(0, 0 if side == -1 else 180, 0), Vector3(2.2, 1.9, 2.2))
+				var cx_off := -0.225 if side == -1 else 0.225
+				var cz_off := 0.225 if side == -1 else -0.225
+				_prop(chair_model, seat + Vector3(cx_off, 0.0, cz_off), Vector3(0, 0 if side == -1 else 180, 0), Vector3(2.25, 2.15, 2.25))
 
 				# Tray and tableware resting flush on tabletop (y = 0.768)
 				var tray_pos := spot + Vector3(sx, 0.778, side * 0.24)
@@ -1593,19 +1593,25 @@ func _build_foundry() -> void:
 	var board_face := _mat(Color(0.07, 0.09, 0.11), 0.88)
 	var foundry_boards := [
 		[
-			Vector3(-5.20, 2.30, -5.95),
+			Vector3(-11.82, 2.30, -2.50),
+			90.0,
 			"CLEANROOM PROTOCOL (CLASS 1)\n• Full bunny suit mandatory\n• No leather jackets in air shower\n• 3-frame jabs only (vibration < 0.1nm)\n• Scrapped wafers deducted from bonus\n• If laser pulses: continue fighting",
 		],
 		[
 			Vector3(5.20, 2.30, -5.95),
+			0.0,
 			"FAB 4090 METRICS\n• Process: 1.8nm Hype-FinFET\n• Die Yield: 88.4% (dropping)\n• EUV Uptime: 99.98%\n• Wafer Cost: $42,000 / piece\n• Today's Scrap: 12 wafers (blame P2)",
 		],
 	]
 	for fb: Array in foundry_boards:
-		var bpos: Vector3 = fb[0]
-		_box(Vector3(3.26, 1.38, 0.03), bpos + Vector3(0.0, 0.0, -0.02), board_trim)
-		_box(Vector3(3.16, 1.28, 0.05), bpos, board_face)
-		var blbl := _label(fb[1], bpos + Vector3(-1.44, 0.0, 0.04), 0.125, Color(0.92, 0.95, 0.92), true)
+		var board_root := Node3D.new()
+		board_root.position = fb[0]
+		board_root.rotation_degrees.y = fb[1]
+		add_child(board_root)
+		_box(Vector3(3.26, 1.38, 0.03), Vector3(0.0, 0.0, -0.02), board_trim, board_root)
+		_box(Vector3(3.16, 1.28, 0.05), Vector3.ZERO, board_face, board_root)
+		var blbl := _label(fb[2], Vector3(-1.44, 0.0, 0.04), 0.125, Color(0.92, 0.95, 0.92), true)
+		blbl.reparent(board_root, false)
 		blbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		blbl.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_label("DANGER: 13.5nm EUV BEAM\nAUTHORIZED CHIP ARCHITECTS ONLY", Vector3(0.0, 2.75, -4.17), 0.115, Color(1.0, 0.45, 0.12), true)
