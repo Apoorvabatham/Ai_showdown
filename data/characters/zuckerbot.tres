@@ -91,9 +91,12 @@ posture = {
 }
 intro_animation = &"fight/intro_beckon"
 intro_expression = &"smirk"
-intro_lines = PackedStringArray("Hello, fellow human. I, too, enjoy combat.", "Let\'s connect. With my fist.", "I\'ve been training. In real life, even.")
+intro_lines = PackedStringArray("Hello, fellow human. I, too, enjoy combat.", "Let\'s connect. With my fist.", "I\'ve been training. In real life, even.", "I\'m going to like, share, and then throw you.", "This takedown is brought to you by your own data.", "I bought your whole moveset for eleven billion.")
 win_quotes = PackedStringArray("Thank you for your data.", "Senator, I won a fight.", "Move fast and break things. Like you.", "Engagement metrics on that takedown are off the charts.", "I trained my grappling weights on open-source jiu-jitsu.", "Look at the bright side: nobody needs legs in the Metaverse.", "Wait here while I celebrate with some smoked meats.")
 rival_lines = {
+"algorithm": ["I taught you everything you know about engagement.", "Even you can't optimise a real-life takedown. I trained for this."],
+"jensen": ["I'll trade you engagement metrics for a faster GPU. Deal?", "The Metaverse runs on your chips. Please don't raise prices."],
+"ram": ["Move fast and break things. You broke the economy, fellow human.", "Let's connect. With my fist. And your data."],
 "tesla": ["You actually showed up for the cage match.", "Next time, bring legs. Real ones."]
 }
 max_health = 1050

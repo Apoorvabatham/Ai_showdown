@@ -99,10 +99,13 @@ posture = {
 }
 intro_animation = &"fight/intro_power"
 intro_expression = &"grin"
-intro_lines = PackedStringArray("Honestly? I think this is going to be a really good fight.", "We\'re going to need a lot more compute for this.", "AGI is close. So is my fist.")
+intro_lines = PackedStringArray("Honestly? I think this is going to be a really good fight.", "We\'re going to need a lot more compute for this.", "AGI is close. So is my fist.", "Honestly, my punch is just scaling with more compute.", "This is the best fight anyone has ever seen. Trust me.", "We raised a fresh round just to fund this knockout.")
 win_quotes = PackedStringArray("That felt like a pretty big deal, honestly.", "Scaling works. It\'s kind of wild.", "I\'ll need about seven trillion dollars for the rematch.", "Honestly, we\'re just getting started on version two of that punch.", "AGI is still on track for next Tuesday. Stay tuned.", "Pretty cool, right? Wait until you see our reasoning model.", "Sorry, my rate limit kicked in right before the rematch.")
 rival_lines = {
+"algorithm": ["AGI is close. So is my subscription to your premium tier.", "You can optimise all you like. I've got the bigger model."],
 "dario": ["You used to work for me, you know.", "Safety is great. Shipping is better."],
+"jensen": ["Honestly, your GPUs would look great in my next cluster.", "Your chips scale. My hype scales harder. Deal with it."],
+"sundar": ["You invented the transformer. I invented the funding round.", "Code red? Honestly, that's basically a product launch here."],
 "tesla": ["Still upset you left the board?", "See you in court. Again."]
 }
 max_health = 1040

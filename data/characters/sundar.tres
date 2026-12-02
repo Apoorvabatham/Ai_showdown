@@ -99,10 +99,13 @@ accessories = Array[StringName]([&"glasses"])
 accessory_color = Color(0.08, 0.08, 0.1, 1)
 intro_animation = &"fight/intro_salute"
 intro_expression = &"guard"
-intro_lines = PackedStringArray("I\'m feeling lucky.", "We\'re an AI-first fighter now.", "Let\'s have a thoughtful, constructive fight.")
+intro_lines = PackedStringArray("I\'m feeling lucky.", "We\'re an AI-first fighter now.", "Let\'s have a thoughtful, constructive fight.", "Here are ten blue links on how to block that.", "We\'ve reorganised the company around punching.", "Your loss is now an AI-generated summary.")
 win_quotes = PackedStringArray("Did you mean: \"I lose\"?", "About one million results for \"knockout\".", "We\'ll be sunsetting your health bar.", "Your comeback has been moved to the product graveyard.", "Even our AI summary couldn\'t hallucinate a win for you.", "Thanks for the match. Please accept all cookies.", "We\'re shifting your health bar to a deprecated feature.")
 rival_lines = {
-"ram": ["We invented the transformer, you know.", "Code red: resolved."]
+"dario": ["Did you mean: 'carefully consider losing'?", "Your safety essay has been moved to the product graveyard."],
+"jensen": ["About one million results for 'cheaper chips'. None found.", "We're sunsetting your invoice. Please accept all cookies."],
+"ram": ["We invented the transformer, you know.", "Code red: resolved."],
+"tesla": ["We'll be sunsetting your launch date. Again.", "Query: 'when is the rocket ready?' No results found."]
 }
 max_health = 1030
 walk_speed = 1.9

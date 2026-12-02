@@ -97,11 +97,14 @@ posture = {
 accessories = Array[StringName]([&"glasses"])
 intro_animation = &"fight/intro_salute"
 intro_expression = &"guard"
-intro_lines = PackedStringArray("The more you buy, the more you save.", "Let me show you our next-generation fist.", "Every fight is a data-center-scale fight.")
+intro_lines = PackedStringArray("The more you buy, the more you save.", "Let me show you our next-generation fist.", "Every fight is a data-center-scale fight.", "The leather jacket has more cores than your career.", "This fight is accelerated. Please buy more GPUs.", "I brought a data center. It also punches.")
 win_quotes = PackedStringArray("Thirty times faster than last year\'s beatdown.", "The leather jacket remains undefeated.", "Thank you, thank you. Now, about pricing...", "That knockout was accelerated by ten thousand Tensor cores.", "Don\'t worry, my next-gen fist drops at next year\'s keynote.", "You just got out-scaled by a full-stack leather jacket.", "The more punches you eat, the more compute you save.")
 rival_lines = {
 "algorithm": ["Who do you think trains you?", "Running on my hardware, losing on my hardware."],
-"sundar": ["Your data centres run on my chips.", "Please, order more."]
+"ram": ["Seven trillion dollars buys a lot of Tensor cores, Ram.", "The more you hype, the more you buy. Please, order more."],
+"sundar": ["Your data centres run on my chips.", "Please, order more."],
+"tesla": ["I'll sell you a thousand GPUs for your next rocket. Cash up front.", "Thirty times faster than your rocket. The leather jacket wins."],
+"yann": ["Your world model can't predict my next-gen fist.", "Autocomplete can't block a Tensor Blast. I checked."]
 }
 max_health = 1040
 power_rating = 0.55
