@@ -115,7 +115,10 @@ intro_animation = &"fight/intro_wing_chun"
 intro_lines = PackedStringArray("I\'d estimate a ten to twenty-five percent chance this goes badly. For you.", "Let\'s do this carefully.", "I wrote a fifteen-thousand-word essay on why I\'ll win.")
 win_quotes = PackedStringArray("Machines of loving grace. And one loving uppercut.", "That was a responsible scaling of force.", "I\'m sorry, I can\'t help you get up.", "I evaluated your combo and found it unsafe to continue.", "Helpful, harmless, and just a tiny bit devastating.", "Let me publish a forty-page essay on why that counter worked.", "Consider yourself constitutionally aligned with the mat.")
 rival_lines = {
-"ram": ["We left for a reason.", "Safety first. Then the knockout."]
+"ram": ["We left for a reason.", "Safety first. Then the knockout."],
+"sundar": ["Your ten blue links are not a substitute for a safety policy.", "Let's carefully evaluate if that hit was helpful and harmless."],
+"tesla": ["Launching first and checking safety later is not a scaling strategy.", "I'd rate this fight unsafe. Roughly ninety percent chance you crash."],
+"yann": ["Yann, a world model is no excuse for an unsafe uppercut.", "We agree on the risk. We disagree on the punch."]
 }
 back_walk_speed = 1.7
 dash_speed = 6.2

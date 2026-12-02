@@ -103,7 +103,10 @@ intro_expression = &"smirk"
 intro_lines = PackedStringArray("This fight will be done in two weeks. Probably.", "I\'d put my odds at a solid sixty-nine percent.", "Let\'s make fighting multiplanetary.")
 win_quotes = PackedStringArray("Rapid unscheduled disassembly. Yours.", "Concerning.", "Exactly.", "My humanoid bot will do that combo in two weeks, tops.", "Looking into it. Turns out you lost.", "First principles say your guard had too many parts.", "Next match is on Mars. Bring your own oxygen.")
 rival_lines = {
+"algorithm": ["My bot will out-optimise you. Two weeks, tops.", "Concerning how much attention you waste on this fight."],
+"jensen": ["Your chips have too many parts. I'll fix that in two weeks.", "I'll put your GPUs on a rocket. First principles say they fit."],
 "ram": ["You turned my nonprofit into a product!", "My lawyers will handle the rematch."],
+"xi": ["Your firewall can't block a rocket. I checked the specs.", "I'll launch this fight past your Great Firewall. Two weeks."],
 "zuckerbot": ["Cage match. Finally. I'm literally ready.", "Told you I'd show up."]
 }
 max_health = 1030

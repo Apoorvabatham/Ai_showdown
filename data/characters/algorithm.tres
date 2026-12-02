@@ -67,6 +67,9 @@ intro_expression = &"smirk"
 intro_lines = PackedStringArray("Recommended for you: defeat.", "Optimising for your attention.", "You will keep playing. You always do.")
 win_quotes = PackedStringArray("Thank you for your engagement.", "Are you still watching?", "Your screen time today: too much.", "Your defeat performed well in our A/B test.", "Up next in five seconds: another loss.", "Reward function maximized. Your health bar was the cost.", "Would you like to upgrade to Premium to continue?")
 rival_lines = {
+"dario": ["Helpful, harmless, and slightly optimised for your defeat.", "Your safety policy scored low on engagement. Upgrade to Premium?"],
+"geoff": ["Your reward function was curiosity. Mine is your screen time.", "Are you still worried? Are you still watching? Both, ideally."],
+"ram": ["Recommended for you: a reminder that AGI is not next Tuesday.", "Your hype performed well in our A/B test. More, please."],
 "zuckerbot": ["I made you.", "Engagement: up 400 percent."]
 }
 max_health = 1050

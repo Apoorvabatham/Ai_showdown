@@ -111,7 +111,10 @@ intro_animation = &"fight/intro_oath"
 intro_lines = PackedStringArray("This fight has been approved in advance.", "Search results for your victory: none found.", "Harmony will be restored.")
 win_quotes = PackedStringArray("This match did not happen.", "Your defeat is trending. Officially.", "Stability maintained.", "Your entire combo has been redacted for public harmony.", "We achieved the same knockout on one-tenth the compute budget.", "Please hold while we add your defeat to the Five-Year Plan.", "Nothing to see here. Move along, citizen.")
 rival_lines = {
-"donald": ["Your tariffs do not frighten me.", "Trade war: concluded."]
+"algorithm": ["Your engagement metrics are state media. Officially approved.", "We optimise for harmony. You optimise for attention. Different."],
+"donald": ["Your tariffs do not frighten me.", "Trade war: concluded."],
+"ram": ["Your AGI rumours have been redacted for public harmony.", "Seven trillion dollars? That is not in the Five-Year Plan."],
+"tesla": ["Your launch has been approved in advance. It did not happen.", "Stability does not appreciate rockets. Remain harmonious."]
 }
 max_health = 1050
 walk_speed = 1.85

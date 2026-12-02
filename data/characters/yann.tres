@@ -104,7 +104,10 @@ intro_lines = PackedStringArray("Your fist has a weaker world model than a house
 win_quotes = PackedStringArray("Not intelligent. Just effective.", "See? No existential risk. Only you, on the floor.", "I will post a long thread on why that worked.", "Your footwork is purely autoregressive and completely hallucinated.", "Come back when you have a proper world model.", "That uppercut was deterministic, not superintelligent.", "A house cat could have blocked that. You couldn\'t.")
 rival_lines = {
 "algorithm": ["Your architecture lacks a world model.", "Autoregressive nonsense."],
-"geoff": ["Geoff, my old friend. You worry too much.", "Turing Award, round two: mine."]
+"dario": ["Dario, your constitution is longer than your left hook.", "Being careful is not the same as being right. Watch."],
+"geoff": ["Geoff, my old friend. You worry too much.", "Turing Award, round two: mine."],
+"ram": ["AGI next year? That's pure autoregressive wishful thinking.", "Your scaling law is just a very expensive house cat."],
+"tesla": ["A rocket is not a world model, but it is a very loud one.", "Your AI is just autocomplete with wheels. Nice wheels."]
 }
 max_health = 1100
 walk_speed = 1.5
