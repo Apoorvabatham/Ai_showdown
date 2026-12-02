@@ -90,7 +90,7 @@ func _ready() -> void:
 			streams.append(load(SFX_DIR + (file if file.contains(".") else file + ".ogg")))
 		_sfx[sound] = streams
 	for name: StringName in ANNOUNCER:
-		var path := ANNOUNCER_DIR + ANNOUNCER[name] + ".wav"
+		var path: String = ANNOUNCER_DIR + String(ANNOUNCER[name]) + ".wav"
 		if ResourceLoader.exists(path):
 			_announcer[name] = load(path)
 	for i in SFX_VOICES:

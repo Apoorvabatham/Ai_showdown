@@ -99,8 +99,11 @@ func _keep_on_screen() -> void:
 	var y_px := left_pt.y
 	var half_h_px := width_px * 0.15 + 12.0
 	var shift_y := 0.0
-	if y_px - half_h_px < SCREEN_MARGIN:
-		shift_y = SCREEN_MARGIN - (y_px - half_h_px)
+	# The fight HUD (health bars, names, round lamps) covers the top ~13% of the screen; a
+	# bubble up there sat on top of P1's name (QA: "Total blackout!" over "Ram Altman").
+	var top_px := maxf(SCREEN_MARGIN, screen.y * 0.135)
+	if y_px - half_h_px < top_px:
+		shift_y = top_px - (y_px - half_h_px)
 	elif y_px + half_h_px > screen.y - SCREEN_MARGIN:
 		shift_y = (screen.y - SCREEN_MARGIN) - (y_px + half_h_px)
 	world_shift -= up * (shift_y / width_px * _half_width * 2.0 * scale.x)
