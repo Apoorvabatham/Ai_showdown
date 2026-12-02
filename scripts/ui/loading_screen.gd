@@ -126,25 +126,53 @@ func _build() -> void:
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
 
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 14)
-	column.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	column.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	column.offset_left = 120
-	column.offset_right = -120
-	column.offset_bottom = -70
-	add_child(column)
 	GameState.ensure_selections()
-	var matchup := "%s  VS  %s" % [GameState.player_character.display_name.to_upper(), GameState.p2_character.display_name.to_upper()]
+	var root := VBoxContainer.new()
+	root.add_theme_constant_override("separation", 22)
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.offset_left = 90
+	root.offset_right = -90
+	root.offset_top = 50
+	root.offset_bottom = -40
+	add_child(root)
+
+	# The VS card: fighter, big VS, fighter. The portraits sit on tinted panels so the
+	# dark ones (AGI) still read.
+	var card := HBoxContainer.new()
+	card.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	card.add_theme_constant_override("separation", 30)
+	root.add_child(card)
+	card.add_child(_fighter_card(GameState.player_character, Color(0.14, 0.34, 0.62)))
+	var vs := _label("VS", 150, GOLD)
+	vs.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	vs.add_theme_constant_override("outline_size", 16)
+	UiStyle.use_display_font([vs])
+	card.add_child(vs)
+	card.add_child(_fighter_card(GameState.p2_character, Color(0.62, 0.16, 0.2)))
+
+	# Stage: thumbnail and name, with the progress bar beside it.
+	var info := HBoxContainer.new()
+	info.add_theme_constant_override("separation", 24)
+	root.add_child(info)
 	var stage_name: String = GameState.stage_name(GameState.stage_path)
-	var headline := _label(matchup, 58, Color.WHITE)
-	UiStyle.use_display_font([headline])
-	column.add_child(headline)
+	for stage: Dictionary in GameState.stages:
+		if stage.path == GameState.stage_path and ResourceLoader.exists(stage.thumb):
+			var thumb := TextureRect.new()
+			thumb.texture = load(stage.thumb)
+			thumb.custom_minimum_size = Vector2(200, 112)
+			thumb.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			thumb.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			info.add_child(thumb)
+	var stage_box := VBoxContainer.new()
+	stage_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stage_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	stage_box.add_theme_constant_override("separation", 12)
+	info.add_child(stage_box)
 	if stage_name != "":
-		column.add_child(_label(stage_name.to_upper(), 30, Color(0.85, 0.87, 0.95)))
+		stage_box.add_child(_label("STAGE: " + stage_name.to_upper(), 30, Color(0.85, 0.87, 0.95)))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 20)
-	column.add_child(row)
+	stage_box.add_child(row)
 	_bar = ProgressBar.new()
 	_bar.max_value = 1.0
 	_bar.show_percentage = false
@@ -152,7 +180,6 @@ func _build() -> void:
 	_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var back := StyleBoxFlat.new()
-	back.bg_color = Color(0, 0, 0, 0.6)
 	back.bg_color = Color(1, 1, 1, 0.1)
 	back.set_corner_radius_all(2)
 	var fill := StyleBoxFlat.new()
@@ -164,9 +191,46 @@ func _build() -> void:
 	_percent = _label("0%", 30, Color.WHITE)
 	_percent.custom_minimum_size = Vector2(90, 0)
 	row.add_child(_percent)
-	var tip := _label("TIP: " + TIPS.pick_random(), 26, Color(0.85, 0.87, 0.95))
+
+	# Tip on a backing strip, below the portraits.
+	var strip := PanelContainer.new()
+	var strip_style := StyleBoxFlat.new()
+	strip_style.bg_color = Color(0, 0, 0, 0.7)
+	strip_style.set_content_margin_all(14)
+	strip_style.set_corner_radius_all(6)
+	strip.add_theme_stylebox_override("panel", strip_style)
+	root.add_child(strip)
+	var tip := _label("TIP: " + TIPS.pick_random(), 26, Color(0.9, 0.92, 1.0))
 	tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	column.add_child(tip)
+	tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	strip.add_child(tip)
+
+
+## One side of the VS card: the portrait on a tinted panel, the name in big type below.
+func _fighter_card(character, tint: Color) -> Control:
+	var box := VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.add_theme_constant_override("separation", 10)
+	var panel := PanelContainer.new()
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var style := StyleBoxFlat.new()
+	style.bg_color = tint
+	style.set_border_width_all(4)
+	style.border_color = tint.lightened(0.45)
+	style.set_corner_radius_all(10)
+	panel.add_theme_stylebox_override("panel", style)
+	box.add_child(panel)
+	var portrait := TextureRect.new()
+	portrait.texture = character.portrait
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	panel.add_child(portrait)
+	var name_label := _label(character.display_name.to_upper(), 60, Color.WHITE)
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	UiStyle.use_display_font([name_label])
+	box.add_child(name_label)
+	return box
 
 
 func _label(text: String, size: int, color: Color) -> Label:
