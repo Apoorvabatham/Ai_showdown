@@ -46,6 +46,8 @@ static func build(look: StringName, color: Color) -> Node3D:
 			return _feed_card(color)
 		&"like_bomb":
 			return _like_bomb(color)
+		&"barrier":
+			return _barrier(color)
 	push_warning("ProjectileLooks: unknown look %s" % look)
 	return Node3D.new()
 
@@ -56,7 +58,7 @@ static func orient(look: StringName, direction: Vector3, seed_value: int) -> Bas
 	if look == &"like_bomb":
 		# Faces +Z toward the fight camera (animate keeps it facing the camera).
 		return Basis.IDENTITY
-	if look == &"paper_dragon":
+	if look == &"paper_dragon" or look == &"barrier":
 		var flat := Vector3(direction.x, 0.0, direction.z)
 		return Basis.looking_at(flat.normalized()) if flat.length_squared() > 0.001 else Basis.IDENTITY
 	if look == &"mini_rocket" or look == &"rulebook" or look == &"word_token" or look == &"net_node" or look == &"feed_card":
@@ -145,6 +147,8 @@ static func animate(node: Node3D, look: StringName, direction: Vector3, age: flo
 			var badge := node.get_node_or_null("Badge") as Node3D
 			if badge:
 				badge.scale = Vector3.ONE * (1.0 + 0.2 * absf(sin(age * 18.0)))
+		&"barrier":
+			animate_barrier(node, direction, age, -1)
 
 
 # --- Mini rocket -----------------------------------------------------------------
@@ -772,3 +776,206 @@ static func _glow(color: Color, energy: float) -> StandardMaterial3D:
 	m.emission = color
 	m.emission_energy_multiplier = energy
 	return m
+
+
+# --- Border wall (Donald's "Build the Wall" barrier) -----------------------------
+
+const BARRIER_RISE_TIME := 0.28
+const BARRIER_SINK_TICKS := 12
+
+
+## Animates the barrier wall rising from the floor on spawn and sinking back at expiry.
+## `ticks_left` < 0 skips the expiry sink (e.g. standalone preview).
+static func animate_barrier(node: Node3D, direction: Vector3, age: float, ticks_left: int) -> void:
+	node.basis = orient(&"barrier", direction, 0)
+	var y := 0.0
+	if age < BARRIER_RISE_TIME:
+		var t := clampf(age / BARRIER_RISE_TIME, 0.0, 1.0)
+		if t < 0.75:
+			var u := t / 0.75
+			y = lerpf(-2.22, 0.06, 1.0 - (1.0 - u) * (1.0 - u))
+		else:
+			var u := (t - 0.75) / 0.25
+			y = lerpf(0.06, 0.0, u * u * (3.0 - 2.0 * u))
+	elif ticks_left >= 0 and ticks_left <= BARRIER_SINK_TICKS:
+		var sink := 1.0 - clampf(float(ticks_left) / float(BARRIER_SINK_TICKS), 0.0, 1.0)
+		y = lerpf(0.0, -2.25, sink * sink)
+	node.position.y = y
+	var light := node.get_node_or_null("Light") as OmniLight3D
+	if light:
+		light.light_energy = 0.7 + 0.15 * sin(age * 6.0)
+
+
+## One-shot ground dust puff spanning the base of the rising wall.
+static func barrier_dust() -> GPUParticles3D:
+	var process := ParticleProcessMaterial.new()
+	process.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	process.emission_box_extents = Vector3(0.85, 0.06, 0.18)
+	process.direction = Vector3.UP
+	process.spread = 80.0
+	process.initial_velocity_min = 0.8
+	process.initial_velocity_max = 2.2
+	process.gravity = Vector3(0.0, -0.4, 0.0)
+	process.damping_min = 1.8
+	process.damping_max = 3.0
+	process.scale_min = 1.5
+	process.scale_max = 3.0
+	process.color = Color(0.84, 0.78, 0.70, 0.7)
+	var fade := Gradient.new()
+	fade.set_color(0, Color(1.0, 1.0, 1.0, 0.75))
+	fade.set_color(1, Color(1.0, 1.0, 1.0, 0.0))
+	var ramp := GradientTexture1D.new()
+	ramp.gradient = fade
+	process.color_ramp = ramp
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.36, 0.36)
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.blend_mode = BaseMaterial3D.BLEND_MODE_MIX
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	mat.vertex_color_use_as_albedo = true
+	mat.albedo_texture = SuperStandins.soft_dot()
+	quad.material = mat
+	var particles := GPUParticles3D.new()
+	particles.process_material = process
+	particles.draw_pass_1 = quad
+	particles.amount = 40
+	particles.lifetime = 0.95
+	particles.one_shot = true
+	particles.explosiveness = 0.9
+	particles.local_coords = false
+	particles.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return particles
+
+
+## Parody border wall segment (~1.8 m wide x 2.2 m tall x 0.3 m thick, origin at floor centre):
+## concrete plinth, staggered brick lower wall, vertical steel slats, gold trim/finials,
+## and double-sided "BUILD THE WALL" / "KEEP OUT" signs.
+static func _barrier(_color: Color) -> Node3D:
+	var root := Node3D.new()
+	root.name = "BuildTheWall"
+
+	var concrete_dark := _metal(Color(0.46, 0.44, 0.41), 0.0)
+	concrete_dark.roughness = 0.92
+	var concrete_light := _metal(Color(0.76, 0.71, 0.62), 0.0)
+	concrete_light.roughness = 0.85
+	var mortar := _metal(Color(0.72, 0.69, 0.64), 0.0)
+	mortar.roughness = 0.92
+	var brick_mats: Array[StandardMaterial3D] = []
+	for c: Color in [Color(0.66, 0.24, 0.17), Color(0.57, 0.20, 0.14), Color(0.73, 0.30, 0.20)]:
+		var bm := _metal(c, 0.0)
+		bm.roughness = 0.88
+		brick_mats.append(bm)
+	var steel_dark := _metal(Color(0.18, 0.20, 0.24), 0.75)
+	steel_dark.roughness = 0.36
+	var steel_rail := _metal(Color(0.28, 0.30, 0.35), 0.8)
+	steel_rail.roughness = 0.32
+	var gold := _metal(Color(0.98, 0.78, 0.22), 0.92)
+	gold.roughness = 0.22
+	gold.emission_enabled = true
+	gold.emission = Color(0.85, 0.58, 0.10)
+	gold.emission_energy_multiplier = 0.2
+	var hazard_yellow := _metal(Color(0.95, 0.75, 0.12), 0.1)
+	var hazard_black := _metal(Color(0.08, 0.08, 0.10), 0.1)
+	var navy_sign := _metal(Color(0.09, 0.15, 0.32), 0.1)
+	navy_sign.roughness = 0.45
+	var red_banner := _metal(Color(0.78, 0.14, 0.16), 0.05)
+	red_banner.roughness = 0.5
+
+	# Concrete foundation curb.
+	_add_shadow_box(root, Vector3(1.80, 0.12, 0.30), Vector3(0.0, 0.06, 0.0), concrete_dark)
+	_add_shadow_box(root, Vector3(1.74, 0.08, 0.27), Vector3(0.0, 0.16, 0.0), concrete_light)
+
+	# End pilasters with gold trim collars, hazard stripes, finials, and end-cap signs.
+	for side: float in [-1.0, 1.0]:
+		var px := side * 0.78
+		_add_shadow_box(root, Vector3(0.24, 1.92, 0.28), Vector3(px, 1.14, 0.0), concrete_light)
+		root.add_child(_box(Vector3(0.26, 0.055, 0.295), Vector3(px, 0.80, 0.0), gold))
+		root.add_child(_box(Vector3(0.265, 0.065, 0.30), Vector3(px, 2.08, 0.0), gold))
+		root.add_child(_box(Vector3(0.22, 0.04, 0.25), Vector3(px, 2.13, 0.0), gold))
+		root.add_child(_sphere(0.062, Vector3(px, 2.19, 0.0), gold))
+		for hi in 3:
+			var hm := hazard_yellow if hi % 2 == 0 else hazard_black
+			root.add_child(_box(Vector3(0.252, 0.07, 0.085), Vector3(px, 0.30, (hi - 1) * 0.092), hm))
+		# End-cap "KEEP OUT / BUILD THE WALL" plaque facing outward (+/-X) for the side camera.
+		root.add_child(_box(Vector3(0.012, 0.46, 0.26), Vector3(side * 0.900, 1.46, 0.0), gold))
+		root.add_child(_box(Vector3(0.016, 0.41, 0.225), Vector3(side * 0.903, 1.46, 0.0), navy_sign))
+		root.add_child(_box(Vector3(0.018, 0.085, 0.225), Vector3(side * 0.904, 1.622, 0.0), red_banner))
+		root.add_child(_barrier_label("KEEP OUT", 20, 0.0019, Color(0.98, 0.96, 0.9),
+				Color(0.18, 0.02, 0.02), Vector3(side * 0.916, 1.622, 0.0), PI * 0.5 * side, 0.0))
+		root.add_child(_barrier_label("BUILD\nTHE\nWALL", 38, 0.0021, Color(1.0, 0.92, 0.58),
+				Color(0.03, 0.05, 0.12), Vector3(side * 0.915, 1.41, 0.0), PI * 0.5 * side, -8.0))
+
+	# Lower brick masonry section (5 staggered courses on both +/-Z faces).
+	_add_shadow_box(root, Vector3(1.32, 0.57, 0.21), Vector3(0.0, 0.485, 0.0), mortar)
+	for row in 5:
+		var by := 0.260 + row * 0.105
+		if row % 2 == 0:
+			for col in 5:
+				var bx := -0.516 + col * 0.258
+				root.add_child(_box(Vector3(0.232, 0.086, 0.246), Vector3(bx, by, 0.0),
+						brick_mats[(row * 3 + col) % brick_mats.size()]))
+		else:
+			for col in 4:
+				var bx := -0.387 + col * 0.258
+				root.add_child(_box(Vector3(0.232, 0.086, 0.246), Vector3(bx, by, 0.0),
+						brick_mats[(row * 3 + col + 1) % brick_mats.size()]))
+			for end_s: float in [-1.0, 1.0]:
+				root.add_child(_box(Vector3(0.114, 0.086, 0.246), Vector3(end_s * 0.580, by, 0.0),
+						brick_mats[(row + int(end_s > 0.0)) % brick_mats.size()]))
+	# Stone + gold sill ledge above the brick section.
+	_add_shadow_box(root, Vector3(1.34, 0.055, 0.26), Vector3(0.0, 0.79, 0.0), concrete_light)
+	root.add_child(_box(Vector3(1.34, 0.024, 0.275), Vector3(0.0, 0.828, 0.0), gold))
+
+	# Upper vertical steel-slat border fence + gold anti-climb top cornice.
+	for i in 7:
+		var sx := -0.54 + 0.18 * i
+		_add_shadow_box(root, Vector3(0.078, 1.22, 0.13), Vector3(sx, 1.45, 0.0), steel_dark)
+		root.add_child(_cylinder(0.0, 0.042, 0.07, Vector3(sx, 2.20, 0.0), gold, 0.0))
+	for ry in [1.02, 1.90]:
+		root.add_child(_box(Vector3(1.32, 0.055, 0.155), Vector3(0.0, ry, 0.0), steel_rail))
+	_add_shadow_box(root, Vector3(1.34, 0.11, 0.23), Vector3(0.0, 2.11, 0.0), gold)
+
+	# Double-sided "BUILD THE WALL" executive sign framed inside the steel slats.
+	_add_shadow_box(root, Vector3(0.88, 0.42, 0.185), Vector3(0.0, 1.46, 0.0), gold)
+	root.add_child(_box(Vector3(0.81, 0.35, 0.200), Vector3(0.0, 1.46, 0.0), navy_sign))
+	root.add_child(_box(Vector3(0.81, 0.082, 0.208), Vector3(0.0, 1.594, 0.0), red_banner))
+	for side: float in [1.0, -1.0]:
+		var yaw := 0.0 if side > 0.0 else PI
+		root.add_child(_barrier_label("★ BORDER WALL ★", 20, 0.0020, Color(0.98, 0.96, 0.9),
+				Color(0.18, 0.02, 0.02), Vector3(0.0, 1.594, 0.107 * side), yaw, 0.0))
+		root.add_child(_barrier_label("BUILD\nTHE WALL", 46, 0.0028, Color(1.0, 0.92, 0.58),
+				Color(0.03, 0.05, 0.12), Vector3(0.0, 1.41, 0.105 * side), yaw, -8.0))
+
+	var light := OmniLight3D.new()
+	light.name = "Light"
+	light.light_color = Color(1.0, 0.82, 0.38)
+	light.light_energy = 0.7
+	light.omni_range = 2.4
+	light.position = Vector3(0.0, 1.6, 0.0)
+	root.add_child(light)
+	return root
+
+
+static func _add_shadow_box(parent: Node3D, size: Vector3, position: Vector3, material: Material) -> void:
+	var mesh := _box(size, position, material)
+	mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	parent.add_child(mesh)
+
+
+static func _barrier_label(text: String, font_size: int, pixel_size: float, modulate: Color,
+		outline_color: Color, position: Vector3, yaw: float, spacing: float) -> Label3D:
+	var lbl := Label3D.new()
+	lbl.text = text
+	lbl.font_size = font_size
+	lbl.pixel_size = pixel_size
+	lbl.modulate = modulate
+	lbl.outline_size = 7
+	lbl.outline_modulate = outline_color
+	lbl.line_spacing = spacing
+	lbl.position = position
+	lbl.rotation.y = yaw
+	lbl.shaded = false
+	lbl.double_sided = false
+	return lbl

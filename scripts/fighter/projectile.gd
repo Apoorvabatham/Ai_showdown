@@ -34,6 +34,7 @@ var barrier := false
 var _mesh: MeshInstance3D
 var _light: OmniLight3D
 var _trail: GPUParticles3D
+var _dust: GPUParticles3D
 var _age := 0.0
 ## A modelled shot (MoveData.projectile_look) instead of the orb.
 var _look: Node3D
@@ -114,27 +115,16 @@ func _add_trail(color: Color, size: float, amount := 40, strength := 0.9) -> voi
 	add_child(_trail)
 
 
-## Placeholder wall look until a SuperFX show dresses it: a glowing translucent slab.
+## Parody border wall (ProjectileLooks &"barrier") rising out of the floor with a dust puff.
 func _build_barrier(color: Color) -> void:
-	var material := StandardMaterial3D.new()
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	material.albedo_color = Color(color, 0.45)
-	var box := BoxMesh.new()
-	box.size = Vector3(BARRIER_HALF_WIDTH * 2.0, BARRIER_HEIGHT, radius * 2.0)
-	_mesh = MeshInstance3D.new()
-	_mesh.mesh = box
-	_mesh.material_override = material
-	_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(_mesh)
-	_light = OmniLight3D.new()
-	_light.light_color = color
-	_light.light_energy = 1.5
-	_light.omni_range = 3.0
-	_light.position.y = BARRIER_HEIGHT * 0.5
-	add_child(_light)
+	_look = ProjectileLooks.build(&"barrier", color)
+	add_child(_look)
+	ProjectileLooks.animate_barrier(_look, direction, 0.0, ticks_left)
+	_dust = ProjectileLooks.barrier_dust()
+	_dust.basis = _look.basis
+	_dust.position = Vector3(0.0, 0.05, 0.0)
+	add_child(_dust)
+	_dust.emitting = true
 	reset_physics_interpolation()
 
 
@@ -194,13 +184,12 @@ func is_threatening(target: Fighter) -> bool:
 func _process(delta: float) -> void:
 	_age += delta
 	if _look:
-		ProjectileLooks.animate(_look, move.projectile_look, direction, _age, delta)
+		if barrier:
+			ProjectileLooks.animate_barrier(_look, direction, _age, ticks_left)
+		else:
+			ProjectileLooks.animate(_look, move.projectile_look, direction, _age, delta)
 		return
-	if _mesh and barrier:
-		_mesh.position.y = BARRIER_HEIGHT * 0.5
-		_mesh.basis = Basis.looking_at(direction)
-		_light.light_energy = 1.5 + 0.3 * sin(_age * 12.0)
-	elif _mesh:
+	if _mesh:
 		var pulse := 1.0 + 0.12 * sin(_age * 30.0)
 		# Slightly stretched along its flight.
 		var up := Vector3.FORWARD if absf(direction.y) > 0.99 else Vector3.UP # sky shots fall straight down
