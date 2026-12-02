@@ -157,6 +157,16 @@ const FONT_MARKER: Font = preload("res://assets/fonts/PermanentMarker-Regular.tt
 
 ## Big billboard text that pops in (and out after `seconds`, if > 0), auto-fitted inside the viewport.
 func big_text(text: String, at: Vector3, color := Color(1.0, 0.94, 0.72), size := 1.0, seconds := 0.0, marker_font := false) -> Label3D:
+	# A new beat's headline replaces the previous beat's: a label lives `seconds` + ~0.3 s of
+	# pop/fade, so without this two giant headlines overlapped into an unreadable mess (QA,
+	# Lecture Hall). Labels made in the same moment (title + subtitle) are left alone.
+	var frame := Engine.get_process_frames()
+	for old: Dictionary in _big_texts:
+		var old_label: Label3D = old.get("label")
+		if is_instance_valid(old_label) and frame - int(old.get("frame", frame)) > 10:
+			var out := old_label.create_tween()
+			out.tween_property(old_label, "modulate:a", 0.0, 0.08)
+			out.tween_callback(old_label.queue_free)
 	var label := Label3D.new()
 	label.text = text
 	label.font = FONT_MARKER if marker_font else FONT_PUNCH
@@ -171,7 +181,7 @@ func big_text(text: String, at: Vector3, color := Color(1.0, 0.94, 0.72), size :
 	label.shaded = false
 	add_child(label)
 	label.global_position = at
-	var entry := {"label": label, "anchor": at, "raw": text, "base_pixel": base_pixel}
+	var entry := {"label": label, "anchor": at, "raw": text, "base_pixel": base_pixel, "frame": frame}
 	_big_texts.append(entry)
 	_fit_big_text(entry)
 	label.scale = Vector3.ONE * 0.2
