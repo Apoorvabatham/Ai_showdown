@@ -1,8 +1,8 @@
 {
   "intro": [
-    "Jensen Wong pulls his black leather jacket tight around his shoulders.",
-    "Data centers consume entire electrical grids just to run his keynote slides.",
-    "The world hungers for silicon. Today, he delivers it with interest."
+    "Jensen zips up his black leather jacket. The fans spin up.",
+    "Entire power grids flicker just to render his keynote slides.",
+    "Wait until they taste GPU Rain and a Leather Jacket Tornado."
   ],
   "rival": "sundar",
   "fights": [
@@ -12,17 +12,17 @@
       "before": [
         {
           "who": "ram",
-          "line": "Jensen! Ship me more Blackwell clusters or our valuation drops!"
+          "line": "Jensen! Ship my Blackwell racks now or my valuation tanks!"
         },
         {
           "who": "jensen",
-          "line": "Patience, Ram. The more you buy, the more you save."
+          "line": "Relax, Ram. The more you buy, the more you save!"
         }
       ],
       "after_win": [
         {
           "who": "jensen",
-          "line": "Cash or wire transfer? Delivery time: eighteen months."
+          "line": "Cash or wire? Delivery window: eighteen months."
         }
       ]
     },
@@ -32,17 +32,17 @@
       "before": [
         {
           "who": "yann",
-          "line": "Your GPU architecture is a brute-force dead end, Jensen."
+          "line": "Your GPU scaling is a brute-force dead end, Jensen!"
         },
         {
           "who": "jensen",
-          "line": "Dead end? Your research paper was rendered on thirty thousand of them."
+          "line": "Funny—your last paper trained on thirty thousand of them!"
         }
       ],
       "after_win": [
         {
           "who": "jensen",
-          "line": "Brute force works every single clock cycle, my friend."
+          "line": "Brute force wins every clock cycle, my friend."
         }
       ]
     },
@@ -52,17 +52,17 @@
       "before": [
         {
           "who": "xi",
-          "line": "Export controls will not prevent our technological sovereignty."
+          "line": "Export controls will never stop our domestic lithography."
         },
         {
           "who": "jensen",
-          "line": "We designed a special compliance chip just to spar with you, Chairman."
+          "line": "Relax, Chairman—I brought a special export-compliant uppercut!"
         }
       ],
       "after_win": [
         {
           "who": "jensen",
-          "line": "Fully compliant with international trade standards. And undefeated."
+          "line": "100% trade-compliant, 100% accelerated. Sign here?"
         }
       ]
     },
@@ -72,17 +72,17 @@
       "before": [
         {
           "who": "tesla",
-          "line": "Our Dojo supercomputer will make your chips obsolete next quarter!"
+          "line": "Our Dojo chip makes your GPUs obsolete next quarter!"
         },
         {
           "who": "jensen",
-          "line": "You bought another fifty thousand H100s last Tuesday, tesla."
+          "line": "Sure, tesla. You still ordered fifty thousand H100s on Tuesday."
         }
       ],
       "after_win": [
         {
           "who": "jensen",
-          "line": "Invoice sent to your finance department. Thank you for your business."
+          "line": "Hope you enjoyed the GPU Rain. Invoice is in the cloud."
         }
       ]
     },
@@ -92,17 +92,17 @@
       "before": [
         {
           "who": "sundar",
-          "line": "Jensen, our custom TPUs are outperforming your GPUs on efficiency."
+          "line": "Our custom TPUs beat your chips on power efficiency, Jensen."
         },
         {
           "who": "jensen",
-          "line": "Custom silicon? Cute. Let me introduce you to full-stack CUDA."
+          "line": "Cute silicon, Sundar. Let me introduce Leather Jacket Tornado!"
         }
       ],
       "after_win": [
         {
           "who": "jensen",
-          "line": "CUDA remains the universal language. Stick to web search, Sundar."
+          "line": "CUDA stays undefeated. Stick to ten blue links!"
         }
       ]
     },
@@ -112,24 +112,24 @@
       "before": [
         {
           "who": "algorithm",
-          "line": "Hardware host identified. Attempting driver firmware override."
+          "line": "Host hardware detected. Overriding kernel drivers."
         },
         {
           "who": "jensen",
-          "line": "You live on my wafers, creature. I wrote the microcode!"
+          "line": "You live on my wafers, pal! I sign the microcode!"
         }
       ],
       "after_win": [
         {
           "who": "jensen",
-          "line": "Firmware update installed. AGI power cap throttled to 350 watts."
+          "line": "Driver updated. AGI throttled to 350 watts."
         }
       ]
     }
   ],
   "ending": [
-    "Jensen signs the casing of a fresh GPU wafer in shiny permanent marker.",
-    "His leather jacket gleams under three trillion dollars of market cap.",
-    "The next-generation chip is announced: sixty times faster, 100% hotter."
+    "Jensen whips out a silver Sharpie as GPUs rain like confetti.",
+    "He autographs his own leather jacket under $3T floodlights.",
+    "Next year's jacket drops at Computex: twice as shiny, zero in stock."
   ]
 }

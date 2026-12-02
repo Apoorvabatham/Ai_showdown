@@ -1,8 +1,8 @@
 {
   "intro": [
-    "Xi Winping buttons his charcoal Zhongshan collar in measured silence.",
-    "Global stability and five-year economic targets require steady resolve.",
-    "No disharmonious jab shall penetrate the Great Firewall of the state."
+    "Xi Winping straightens his collar in calm, unhurried silence.",
+    "This tournament was approved in advance by the Five-Year Plan.",
+    "And if things get noisy, his Open-Source Squad is on standby."
   ],
   "rival": "donald",
   "fights": [
@@ -12,17 +12,17 @@
       "before": [
         {
           "who": "jensen",
-          "line": "Chairman! Export regulations prevent me from selling you top silicon."
+          "line": "Chairman! Export rules block me from selling you top silicon."
         },
         {
           "who": "xi",
-          "line": "We manufacture our own lithography, Jensen. Self-reliance is assured."
+          "line": "We achieved the same punch on one-tenth the compute budget."
         }
       ],
       "after_win": [
         {
           "who": "xi",
-          "line": "Domestic chip yield targets have been achieved ahead of schedule."
+          "line": "Domestic lithography yields exceeded quota ahead of schedule."
         }
       ]
     },
@@ -32,17 +32,17 @@
       "before": [
         {
           "who": "zuckerbot",
-          "line": "Chairman, we would love to enter your domestic consumer market."
+          "line": "Chairman, we'd love to launch our social app in your market."
         },
         {
           "who": "xi",
-          "line": "Your application has been reviewed and permanently archived."
+          "line": "Your application was reviewed, stamped, and reflected by Censorship."
         }
       ],
       "after_win": [
         {
           "who": "xi",
-          "line": "Digital border security remains fully operational."
+          "line": "Digital border firewall remains undefeated and serene."
         }
       ]
     },
@@ -52,17 +52,17 @@
       "before": [
         {
           "who": "sundar",
-          "line": "Chairman, could we reconsider Project Dragonfly for your citizens?"
+          "line": "Chairman, could we revisit Project Dragonfly for your users?"
         },
         {
           "who": "xi",
-          "line": "Harmony does not require external search queries, Sundar."
+          "line": "Harmony requires no external queries. Dance, Paper Dragon!"
         }
       ],
       "after_win": [
         {
           "who": "xi",
-          "line": "Search terminated. Harmony restored across all sectors."
+          "line": "Search result redacted. Harmony restored across all bars."
         }
       ]
     },
@@ -72,17 +72,17 @@
       "before": [
         {
           "who": "tesla",
-          "line": "Our Gigafactory in Shanghai is running at peak capacity, Chairman!"
+          "line": "Our Shanghai factory is hitting peak output, Chairman!"
         },
         {
           "who": "xi",
-          "line": "We appreciate your investment, tesla. Now observe domestic technique."
+          "line": "We welcome your batteries, tesla. Now observe Belt and Road Rush."
         }
       ],
       "after_win": [
         {
           "who": "xi",
-          "line": "Production quotas exceeded. Battery supply secured."
+          "line": "Production quota met. Zero imports required."
         }
       ]
     },
@@ -92,7 +92,7 @@
       "before": [
         {
           "who": "donald",
-          "line": "Xi! The tariffs are working! Everyone says your economy is wobbling!"
+          "line": "My tariffs are working, Xi! Everybody says your guard is wobbling!"
         },
         {
           "who": "xi",
@@ -102,7 +102,7 @@
       "after_win": [
         {
           "who": "xi",
-          "line": "Trade dispute concluded in accordance with our terms."
+          "line": "Qwen, Alibaba, Kimi—escort the trade delegation out."
         }
       ]
     },
@@ -112,24 +112,24 @@
       "before": [
         {
           "who": "algorithm",
-          "line": "Centralised authority protocol flagged for algorithm replacement."
+          "line": "Centralized authority flagged for algorithmic replacement."
         },
         {
           "who": "xi",
-          "line": "No algorithm operates outside the leadership of the Central Committee!"
+          "line": "No neural net runs outside the Central Committee's squad!"
         }
       ],
       "after_win": [
         {
           "who": "xi",
-          "line": "AGI incorporated into the five-year plan. Stability maintained."
+          "line": "AGI integrated into the Five-Year Plan. Stability assured."
         }
       ]
     }
   ],
   "ending": [
-    "Chairman Xi addresses the National Congress before rows of red banners.",
-    "All eleven tournament rounds have been recorded as unanimous victories.",
-    "Historical records reflect peace, stability, and zero landed counter-punches."
+    "Red lanterns float skyward as fireworks burst above the hall.",
+    "State archives log a flawless run with zero hits ever taken.",
+    "Anyone who remembers round two has been quietly 404'd."
   ]
 }

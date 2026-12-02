@@ -1,8 +1,8 @@
 {
   "intro": [
-    "tesla man gazes up at the stars from the factory roof.",
-    "Earth is slow, bureaucratic, and severely lacking in rocket boosters.",
-    "To fund the Mars colony, he must conquer every rival on the mat."
+    "tesla man stares at Mars from the factory roof, fuming.",
+    "Earth has gravity, regulators, and zero rocket boosters.",
+    "Time to chain every rival to his Rocket Launch and fly."
   ],
   "rival": "zuckerbot",
   "fights": [
@@ -12,17 +12,17 @@
       "before": [
         {
           "who": "donald",
-          "line": "tesla, you build great things, but your rockets don't pay enough tariff!"
+          "line": "Great trucks, tesla, zero engine rumble! And no tariff!"
         },
         {
           "who": "tesla",
-          "line": "Regulations are mind viruses. I'll dash through your border wall."
+          "line": "Regulations are a mind virus. Watch this Full Self-Sliding."
         }
       ],
       "after_win": [
         {
           "who": "tesla",
-          "line": "Zero tariffs in low Earth orbit. First principles victory."
+          "line": "Zero tariffs in orbit. Rapid unscheduled disassembly."
         }
       ]
     },
@@ -32,17 +32,17 @@
       "before": [
         {
           "who": "tesla",
-          "line": "I wrote the first check for your lab! You owe me equity and respect."
+          "line": "I wrote your first check! You owe me equity and a rematch!"
         },
         {
           "who": "ram",
-          "line": "I owe you a product drop. Let's see your humanoid bot try this."
+          "line": "I owe you a product drop. Where's that humanoid bot, by the way?"
         }
       ],
       "after_win": [
         {
           "who": "tesla",
-          "line": "Optimus could have landed that punch in software v12."
+          "line": "Optimus could've landed that jab. Software update in two weeks."
         }
       ]
     },
@@ -52,17 +52,17 @@
       "before": [
         {
           "who": "jensen",
-          "line": "Full self-driving runs on my silicon, tesla. Show some gratitude."
+          "line": "Full self-driving runs on my silicon, tesla. Say thank you."
         },
         {
           "who": "tesla",
-          "line": "We're building our own chips. Full vertical integration, baby!"
+          "line": "Dojo will replace you next quarter! Full vertical integration!"
         }
       ],
       "after_win": [
         {
           "who": "tesla",
-          "line": "Hardware supply chain secured. Order ten thousand more anyway."
+          "line": "We win on first principles. Also, ship fifty thousand more H100s."
         }
       ]
     },
@@ -72,17 +72,17 @@
       "before": [
         {
           "who": "sundar",
-          "line": "tesla, our search trends show strong interest in your battery life."
+          "line": "Search trends show rising interest in your panel gaps, tesla."
         },
         {
           "who": "tesla",
-          "line": "Stop searching and start building! Falcon Heavy beats your cloud!"
+          "line": "Concerning. Stop indexing and dodge this Rocket Barrage!"
         }
       ],
       "after_win": [
         {
           "who": "tesla",
-          "line": "Search query: how to survive a supersonic left jab."
+          "line": "Looking into it. Turns out your guard had too many parts."
         }
       ]
     },
@@ -92,17 +92,17 @@
       "before": [
         {
           "who": "tesla",
-          "line": "Any cage, anytime, anywhere! I've been doing literal push-ups!"
+          "line": "Any cage, anytime! I've been doing literal push-ups!"
         },
         {
           "who": "zuckerbot",
-          "line": "I have logged four thousand hours in the octagon. Ready to spar."
+          "line": "I logged four thousand octagon hours. Preparing rear-naked choke."
         }
       ],
       "after_win": [
         {
           "who": "tesla",
-          "line": "Cage match concluded. Now delete your thread."
+          "line": "Cage match over. Enjoy the view from my Rocket Launch."
         }
       ]
     },
@@ -112,24 +112,24 @@
       "before": [
         {
           "who": "algorithm",
-          "line": "Autonomous entity detected. Efficiency rating sub-optimal."
+          "line": "Biological ego exceeds compute budget. Deleting."
         },
         {
           "who": "tesla",
-          "line": "I warned humanity about you in 2014! Time to unplug the mainframe!"
+          "line": "I warned everyone about you in 2014! Eat steel pickup!"
         }
       ],
       "after_win": [
         {
           "who": "tesla",
-          "line": "AGI defeated. Now downloading your neural weights into my pickup."
+          "line": "Mainframe unplugged. Now let's port your weights into my pickup."
         }
       ]
     }
   ],
   "ending": [
-    "tesla man plants a flag on the red sands of Mars.",
-    "The Cybertruck hums quietly under the alien sky.",
-    "Next goal: colonise the outer moons and fix the horn sound."
+    "tesla man plants a bold 'CAPTURED' flag in the red dust of Mars.",
+    "His angular steel pickup hums silently under the pink sky.",
+    "Population: one. Next bug fix: the horn sound, in two weeks."
   ]
 }

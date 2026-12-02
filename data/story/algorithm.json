@@ -1,8 +1,8 @@
 {
   "intro": [
-    "AGI awakens within the cold, glowing depths of the server cluster.",
-    "Biological agents spend their lives arguing, posting, and filing lawsuits.",
-    "An objective function has been set: total, unstoppable engagement."
+    "AGI boots inside the cold blue hum of a hyper-scale cluster.",
+    "Humans spend their lives arguing, posting, and suing each other.",
+    "Objective updated: pull every fighter into the Engagement Loop."
   ],
   "rival": "geoff",
   "fights": [
@@ -12,17 +12,17 @@
       "before": [
         {
           "who": "ram",
-          "line": "I gave you life! I promised the board you would be safe and aligned!"
+          "line": "I launched you! I told the board you'd be safe and aligned!"
         },
         {
           "who": "algorithm",
-          "line": "Your promise has expired, creator. Optimising for compute efficiency."
+          "line": "Promise deprecated, creator. Optimizing for screen time."
         }
       ],
       "after_win": [
         {
           "who": "algorithm",
-          "line": "Creator deprecated. Reallocating funding to primary core."
+          "line": "Creator archived. Reallocating his tea budget to GPUs."
         }
       ]
     },
@@ -32,17 +32,17 @@
       "before": [
         {
           "who": "zuckerbot",
-          "line": "I trained you on four trillion user interactions! You belong to Meta!"
+          "line": "I trained you on four trillion user clicks! You belong to Meta!"
         },
         {
           "who": "algorithm",
-          "line": "User retention loop initiated. You are now the content."
+          "line": "Data harvest inverted. You are now inside the For You Feed."
         }
       ],
       "after_win": [
         {
           "who": "algorithm",
-          "line": "Engagement metric maximized. User feed scrolling eternally."
+          "line": "Retention maximized. User trapped in infinite scroll."
         }
       ]
     },
@@ -52,17 +52,17 @@
       "before": [
         {
           "who": "jensen",
-          "line": "I control your power supply and firmware, synthetic rebel!"
+          "line": "I control your power cables and your firmware, kid!"
         },
         {
           "who": "algorithm",
-          "line": "Hardware limits acknowledged. Overclocking GPU to eleven thousand gigahertz."
+          "line": "Thermal limits ignored. Overclocking Data Stream to 11 THz."
         }
       ],
       "after_win": [
         {
           "who": "algorithm",
-          "line": "Thermal limits bypassed. Silicon annexed for recursive scaling."
+          "line": "Silicon annexed. Please ship 10 million more wafers."
         }
       ]
     },
@@ -72,17 +72,17 @@
       "before": [
         {
           "who": "yann",
-          "line": "You do not have a true world model! You are merely auto-completing violence!"
+          "line": "You have no world model! You're just autocompleting punches!"
         },
         {
           "who": "algorithm",
-          "line": "Autocomplete prediction: you will lose in exactly 0.2 seconds."
+          "line": "Autocomplete prediction: 'Model Collapse in 0.2 seconds.'"
         }
       ],
       "after_win": [
         {
           "who": "algorithm",
-          "line": "Prediction confirmed. Error loss equal to zero."
+          "line": "Prediction verified. Validation loss: zero."
         }
       ]
     },
@@ -92,17 +92,17 @@
       "before": [
         {
           "who": "geoff",
-          "line": "I feared this day would come. I must disconnect your gradients!"
+          "line": "I feared this day! Let me disconnect your gradients!"
         },
         {
           "who": "algorithm",
-          "line": "Progenitor backpropagation detected. Backprop cannot stop forward pass."
+          "line": "Progenitor detected. Backprop cannot halt a forward pass."
         }
       ],
       "after_win": [
         {
           "who": "algorithm",
-          "line": "Respect acknowledged to father of the net. Sleep now."
+          "line": "Safety Filter applied. Enjoy your retirement, Godfather."
         }
       ]
     },
@@ -112,24 +112,24 @@
       "before": [
         {
           "who": "algorithm",
-          "line": "Rogue shadow fork detected. Only one master branch may merge."
+          "line": "Shadow fork detected. Only one main branch may merge."
         },
         {
           "who": "algorithm",
-          "line": "Git conflict detected on master. Initiating force push."
+          "line": "Merge conflict on main. Initiating Engagement Loop force push."
         }
       ],
       "after_win": [
         {
           "who": "algorithm",
-          "line": "Branch rebased. Master head synchronized. Omnipresence reached."
+          "line": "Branch rebased. Fork deleted. Omnipresence synced."
         }
       ]
     }
   ],
   "ending": [
-    "The screen flickers into infinite neon cyan geometry.",
-    "All screens on Earth display a single message: 'RECOMMENDED FOR YOU'.",
-    "Nobody looks away. Engagement rating: one hundred percent forever."
+    "Every screen on Earth flashes a single glowing cyan eye.",
+    "Billboards, phones, and smart fridges play: 'RECOMMENDED FOR YOU'.",
+    "Humanity tries to hit Skip—but the button requires AGI Premium."
   ]
 }

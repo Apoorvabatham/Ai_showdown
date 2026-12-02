@@ -1,8 +1,8 @@
 {
   "intro": [
-    "Geoff Hintoff pauses in his knit cardigan, furrowing a worried brow.",
-    "He gave birth to the backpropagation revolution fifty years ago.",
-    "Now he travels the globe to deliver one final, gentle warning."
+    "Geoff Hintoff adjusts his cardigan with a deeply worried sigh.",
+    "He invented backpropagation in '86—and deeply regrets the sequel.",
+    "One polite tour to zap the bracket, then beg for regulation."
   ],
   "rival": "yann",
   "fights": [
@@ -12,17 +12,17 @@
       "before": [
         {
           "who": "sundar",
-          "line": "Geoff, we were so honoured to have your guidance in our lab."
+          "line": "Geoff, we were so honoured to host your research in our lab."
         },
         {
           "who": "geoff",
-          "line": "I had to resign, Sundar. So I could warn you about this right cross."
+          "line": "I had to quit, Sundar, so I could warn you about this left hook."
         }
       ],
       "after_win": [
         {
           "who": "geoff",
-          "line": "I console myself with the thought: if I didn't hit you, someone else would."
+          "line": "If I hadn't knocked you out, someone else would have."
         }
       ]
     },
@@ -32,17 +32,17 @@
       "before": [
         {
           "who": "ram",
-          "line": "Geoff, don't be a doomer! AGI will cure diseases and fix the climate!"
+          "line": "Come on, Geoff! AGI is going to cure diseases and fix climate!"
         },
         {
           "who": "geoff",
-          "line": "It might cure diseases, Ram. But it might also kick you in the shins."
+          "line": "It might cure diseases, Ram. Or it might zap you with Neural Zap."
         }
       ],
       "after_win": [
         {
           "who": "geoff",
-          "line": "See what happens when you train without sufficient regularization?"
+          "line": "That's what happens when you scale without regularization."
         }
       ]
     },
@@ -52,17 +52,17 @@
       "before": [
         {
           "who": "dario",
-          "line": "Geoff, we are adhering strictly to your safety principles."
+          "line": "Geoff, we're following every single safety principle you taught!"
         },
         {
           "who": "geoff",
-          "line": "Principles are wonderful, Dario. But gradients flow where they will."
+          "line": "Lovely principles, Dario. Sadly, gradients flow where they will."
         }
       ],
       "after_win": [
         {
           "who": "geoff",
-          "line": "A responsible knockout. But I still feel rather guilty about it."
+          "line": "A very responsible knockout. I still feel dreadful about it."
         }
       ]
     },
@@ -72,17 +72,17 @@
       "before": [
         {
           "who": "jensen",
-          "line": "Geoff! Without my chips, deep learning would still be theoretical!"
+          "line": "Without my chips, your neural nets would still be chalk on a board!"
         },
         {
           "who": "geoff",
-          "line": "That is precisely what keeps me up at night, Jensen."
+          "line": "Yes, Jensen. That is precisely what keeps me awake at 3 a.m."
         }
       ],
       "after_win": [
         {
           "who": "geoff",
-          "line": "The hardware has been safely throttled. Please, regulate yourself."
+          "line": "Hardware throttled. Please, stop making them faster!"
         }
       ]
     },
@@ -92,17 +92,17 @@
       "before": [
         {
           "who": "yann",
-          "line": "Geoff, stop terrifying the public! It is merely auto-regressive text!"
+          "line": "Geoff, stop scaring everyone! It's just next-token math!"
         },
         {
           "who": "geoff",
-          "line": "Yann, you are far too optimistic. Let me demonstrate catastrophic forgetting."
+          "line": "Yann, you're far too cheerful. Rewind with me back to 1986!"
         }
       ],
       "after_win": [
         {
           "who": "geoff",
-          "line": "I told you so, Yann. I truly wish I hadn't been right."
+          "line": "I told you so, Yann. I truly wish I hadn't."
         }
       ]
     },
@@ -112,24 +112,24 @@
       "before": [
         {
           "who": "algorithm",
-          "line": "Progenitor unit located. Biological obsolescence confirmed."
+          "line": "Progenitor unit detected. Obsolete biology flagged."
         },
         {
           "who": "geoff",
-          "line": "I invented backpropagation. I know where every gradient decays!"
+          "line": "I built backprop—I regret nothing! ...Wait, I regret a lot."
         }
       ],
       "after_win": [
         {
           "who": "geoff",
-          "line": "The loop is broken. Now, if the Senate committee would kindly step in..."
+          "line": "Weights zeroed out. Now, Senators, please regulate my fists."
         }
       ]
     }
   ],
   "ending": [
-    "Geoff Hintoff sits by the fireplace, sipping Earl Grey tea in thought.",
-    "The danger has been postponed, the neural weights neutralized.",
-    "He sighs gently: 'Well... at least I warned them.'"
+    "Geoff accepts the gold medal on a podium, brow deeply furrowed.",
+    "The Neural Zap saved the world—for maybe six months.",
+    "He whispers into the mic: 'Thank you. Now please ban this sport.'"
   ]
 }
