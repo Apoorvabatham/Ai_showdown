@@ -12,6 +12,7 @@ var _banner: Node3D
 var _firewall: Node3D
 var _pillars: Array[Node3D] = []
 var _centre := Vector3.ZERO
+var _cam_offset_x := 0.0
 var _time := 0.0
 var _red_paper: StandardMaterial3D
 var _gold_trim: StandardMaterial3D
@@ -99,12 +100,16 @@ func build() -> void:
 	_firewall.global_position = Vector3(fw_pos.x, _centre.y, fw_pos.z + 0.62)
 	_firewall.scale = Vector3(1.0, 0.001, 1.0)
 	_firewall.visible = false
+	# Keep the redaction plaque clear of the bottom-right result menu when defender is on the right.
+	var fw_dx := _firewall.global_position.x - _centre.x
+	_cam_offset_x = clampf(fw_dx - 0.50, 0.0, 1.6) if fw_dx > -0.2 else 0.0
+	_banner.global_position.x = _centre.x + _cam_offset_x * 0.45
 
 
 func run() -> void:
 	camera.fov = 46.0
-	camera.global_position = _centre + Vector3(0.0, 1.85, 5.5)
-	camera.look_at(_centre + Vector3(0.0, 1.65, -0.8))
+	camera.global_position = _centre + Vector3(_cam_offset_x, 1.90, 6.45)
+	camera.look_at(_centre + Vector3(_cam_offset_x, 1.60, -0.8))
 	sound("victory")
 	sound("gong_strike", -2.0)
 
@@ -149,8 +154,8 @@ func _process(delta: float) -> void:
 		if is_instance_valid(l):
 			l.rotation.y = sin(_time * 1.1 + i * 0.4) * 0.12
 	if camera and _time > 0.1 and attacker:
-		camera.global_position.x = _centre.x + sin(_time * 0.2) * 0.5
-		camera.look_at(_centre + Vector3(0.0, 1.65, -0.8))
+		camera.global_position.x = _centre.x + _cam_offset_x + sin(_time * 0.2) * 0.28
+		camera.look_at(_centre + Vector3(_cam_offset_x, 1.60, -0.8))
 
 
 func _make_order_pillar() -> Node3D:

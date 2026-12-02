@@ -1598,8 +1598,8 @@ func _build_foundry() -> void:
 			"CLEANROOM PROTOCOL (CLASS 1)\n• Full bunny suit mandatory\n• No leather jackets in air shower\n• 3-frame jabs only (vibration < 0.1nm)\n• Scrapped wafers deducted from bonus\n• If laser pulses: continue fighting",
 		],
 		[
-			Vector3(5.20, 2.30, -5.95),
-			0.0,
+			Vector3(11.82, 2.30, -2.50),
+			-90.0,
 			"FAB 4090 METRICS\n• Process: 1.8nm Hype-FinFET\n• Die Yield: 88.4% (dropping)\n• EUV Uptime: 99.98%\n• Wafer Cost: $42,000 / piece\n• Today's Scrap: 12 wafers (blame P2)",
 		],
 	]
