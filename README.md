@@ -9,20 +9,11 @@ A parody 2-player 3D fighting game in which caricatures of AI-industry public pe
 
 ## Features
 
-- **11 fighters**: 10 AI-industry caricatures plus AGI, the final boss. Each is built on one of the original fighters' movesets (see the roster below), with its own special names, super and outfit.
-- **4 stages**: Server Farm, Mensa (a university cafeteria), Senate Hearing Room and GPU Foundry.
-- **Modes**:
-  - **Story**: a fighter-specific campaign with an intro, pre- and post-fight dialogue, a rival bout, AGI in the Senate and an ending (`scripts/story/`, `data/story/`);
-  - **Vs CPU** and **Versus** (2 local players);
-  - **1v1 Quick Match**: you against a random CPU on a random stage, one round;
-  - **Training**;
-  - **Arcade**, a ladder that ends with AGI as final boss in the Senate (pick AGI and you get its shadow instead);
-  - **Demo** (two CPU fighters).
-- Best of 3 rounds (except **1v1 Quick Match**, which is a single round).
-- **First launch:** a one-time "How to play" card shows the controls (Power, Super, block, sidestep) before the first fight; it is also always available from the pause menu (`scripts/ui/how_to_play.gd`, button in `scenes/ui/hud.tscn`).
-- **CPU difficulty** defaults to **Easy** for Vs CPU, Quick Match and Story, and can be changed in **Options**. **Arcade** ramps from Easy up to Hard over the ladder, ending with the boss on Hard (`scripts/autoload/settings.gd` `ai_difficulty`, `scripts/arcade/arcade_run.gd`).
-- The Online menu is hidden (`SHOW_ONLINE = false` in `scripts/ui/main_menu.gd`) because `online/servers.json` still points at the original game's lobby server.
-- Fighting-game systems inherited from the original engine: one-button Power specials, a super meter with cinematic supers, counter hits, throws, blocking and sidesteps, plus a deterministic 60 Hz simulation with a headless regression suite. No motion inputs are needed to play.
+- **11 fighters**: 10 AI-industry caricatures plus AGI, the final boss. Each has unique specials, supers and outfits.
+- **4 stages**: Server Farm, Mensa, Senate Hearing Room and GPU Foundry.
+- **One-button specials and cinematic supers**: Full moveset with no motion inputs required.
+- **Six game modes**: Story campaign, Vs CPU, Versus (2-player), Quick Match, Arcade ladder, and Training.
+- **Easy by default**: CPU difficulty starts on Easy; adjustable in Options. "How to play" card shows controls on first launch and from the pause menu.
 
 ## Screenshots
 

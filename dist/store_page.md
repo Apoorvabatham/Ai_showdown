@@ -4,12 +4,11 @@ Eleven AI-industry caricatures step into a 3D fighting ring to settle the AI que
 
 ## Features
 
-- **11 fighters**: 10 AI-industry caricatures plus **AGI**, the final boss. Each has its own themed specials, super and outfit.
+- **11 fighters**: 10 AI-industry caricatures plus AGI, the final boss. Each has unique specials, supers and outfits.
 - **4 stages**: Server Farm, Mensa, Senate Hearing Room and GPU Foundry.
-- **One-button Power and Super**: the Power button fires your fighter's signature special (hold a direction for the others), and a full meter unleashes a cinematic super. No motion inputs to learn.
-- **Six ways to play**: **Story** (fighter campaign with dialogue, a rival bout and AGI in the Senate), **Vs CPU**, **Versus** (2 local players), **1v1 Quick Match** (one round, random CPU and stage), **Arcade** (a ladder that ends with AGI on Hard) and **Training**.
-- **Friendly by default**: CPU difficulty starts on **Easy** for Vs CPU, Quick Match and Story, and can be changed in **Options**.
-- **A "How to play" card** shows the controls on first launch and stays available from the pause menu.
+- **One-button specials and cinematic supers**: Full moveset with no motion inputs required.
+- **Six game modes**: Story campaign, Vs CPU, Versus (2-player), Quick Match, Arcade ladder, and Training.
+- **Easy by default**: CPU difficulty starts on Easy; adjustable in Options. "How to play" card available from the pause menu.
 
 ## Controls
 
