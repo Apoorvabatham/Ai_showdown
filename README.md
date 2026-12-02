@@ -156,6 +156,8 @@ tools/     generators (roster, outfits, art, screenshots) and build_release.py
 tests/     headless simulation tests
 ```
 
+How the code fits together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ## Credits and license
 
 Based on [3D Fighter](https://github.com/clintcan/3d-fighter) by Clint Christopher Canada (MIT / CC BY 4.0). The main menu's **Credits** screen (`scripts/ui/credits_screen.gd`) shows the title, the 3D Fighter credit, the parody disclaimer and the third-party asset credits read from `assets/CREDITS.md`.
