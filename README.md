@@ -7,6 +7,8 @@ A parody 2-player 3D fighting game in which caricatures of AI-industry public pe
 > **Parody. Not affiliated with or endorsed by any real person or company.**
 > The satire targets public personas and ideas only.
 
+New to the game? Read the [Player FAQ](docs/FAQ.md).
+
 ## Features
 
 - **11 fighters**: 10 AI-industry caricatures plus AGI, the final boss. Each is built on one of the original fighters' movesets (see the roster below), with its own special names, super and outfit.
