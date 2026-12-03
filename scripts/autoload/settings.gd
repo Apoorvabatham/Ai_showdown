@@ -283,6 +283,14 @@ func apply_graphics_to_stage(stage: Node) -> void:
 			world.environment = world.environment.duplicate()
 			world.environment.volumetric_fog_enabled = false
 			world.environment.glow_enabled = false
+	# Screen-space reflections cost about 4 to 8 ms of GPU time on integrated graphics (a
+	# fixed per-pixel cost, not the step count); the reflection probe still gives the floor
+	# its reflections, only the live fighter mirror image is lost. High keeps them.
+	for node in stage.find_children("*", "WorldEnvironment", true, false):
+		var wenv := node as WorldEnvironment
+		if wenv.environment and wenv.environment.ssr_enabled:
+			wenv.environment = wenv.environment.duplicate()
+			wenv.environment.ssr_enabled = false
 	var first_shadow := true # the key light (each builder adds it first) keeps its shadow
 	for node in stage.find_children("*", "Light3D", true, false):
 		var light := node as Light3D
@@ -291,6 +299,12 @@ func apply_graphics_to_stage(stage: Node) -> void:
 				first_shadow = false
 			else:
 				light.shadow_enabled = false
+		# Each cascade of a sun / moon shadow redraws the whole scene (about 2/3 of Server
+		# Farm's draw calls with 4 splits): one map over the fight area looks the same.
+		if light is DirectionalLight3D and light.shadow_enabled:
+			var sun := light as DirectionalLight3D
+			sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+			sun.directional_shadow_max_distance = minf(sun.directional_shadow_max_distance, 11.0)
 	for node in stage.find_children("*", "GPUParticles3D", true, false):
 		var particles := node as GPUParticles3D
 		if low:
