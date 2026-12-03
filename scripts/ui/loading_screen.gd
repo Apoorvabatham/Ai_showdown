@@ -43,7 +43,7 @@ const TIPS := [
 	"Jump over low ground shockwaves instead of trying to block them.",
 	"Command grabs like You're Fired beat blocking: jump or sidestep away.",
 	"Grabbed? Press throw right back, quickly, to break it.",
-	"Gamepad 1 is Player 1 and gamepad 2 is Player 2.",
+	"One gamepad in Versus? Options has a switch: Gamepad 1 is Player 2.",
 	"Ram Altman's Add More Compute stance is just buying a bigger GPU mid-fight.",
 	"The tesla man's Rocket Dash goes up. The landing, as ever, is the tricky part.",
 	"Dario Amoday's Refusal Stance refuses your attacks on principle.",
