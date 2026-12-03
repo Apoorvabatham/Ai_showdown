@@ -2,84 +2,41 @@
 
 Player-facing notes for each release. Newest first.
 
-## Unreleased
+## 0.11.0 (unreleased)
 
 ### New
 
-- **Crowd cheers** at supers and KOs, and gasps when a fighter hits the wall.
-- **New victory quotes** for every fighter.
-- **Funny one-line descriptions** for every menu mode, shown when you highlight it.
+- **Announcer stingers & HUD flair:** New announcer calls for Round Start, Fight, K.O., Perfect, and Time Up, plus a snappier HUD flash and per-fighter round-end quips (like *"Shipped."* for Ram or *"Indexed."* for Sundar).
+- **VS loading screen:** Matches now load behind a proper VS card with fighter portraits, names, a stage thumbnail, and a tip strip.
+- **Arcade endings for every fighter:** Clearing Arcade ladder unlocks a 3D ending vignette and a 4-line parody epilogue for all 11 fighters before rolling the credits.
+- **More rival banter:** Two rounds of new pre-fight rival intro lines, plus new victory quotes for every fighter.
+- **Crowd reactions & mode blurbs:** The crowd cheers at supers and KOs, gasps at wall splats, and every menu mode now shows a funny one-line description when highlighted.
+- **One-button Power and Super:** Press Power for your fighter's signature special (hold a direction with Power for their other specials) and press Super once the SUPER meter is full. No motion inputs or cancels to memorise.
+- **How to play card:** Shows Power, Super, block, and sidestep with your own keys or gamepad buttons before your first fight and anytime from the pause menu, while staying out of attract-mode demo fights.
+- **Credits screen:** Full credits roll with a Made-by section, fighter voices, and every asset pack used, featuring slow auto-scroll with manual override.
+- **Easy is the default CPU level:** First matches start as a fair fight instead of a wall (other levels remain in Options).
+- **Zuckerbot's Like Bomb:** Signature Power move throwing blue thumbs-up projectiles, with its own prop and animation.
+- **New super sounds, props, and outfits:** Missing super sounds and props filled in, opening stings added, shoes for every fighter, and readable tops.
+- **Plain-word fight callouts:** `ESCAPED!`, `INTERRUPT!`, `TANKED IT!`, and `COMEBACK!` instead of old shorthand.
 
 ### Improved
 
-- **Jensen's leather jacket prop** is redone: glossier, with a collar, zip and sleeves.
-- **Super scenes** have bigger punchline text, and the Yann letter blocks animate.
-- **Victory scenes** are polished for Algorithm, Donald, Geoff, Jensen, Ram, Sundar,
-  Tesla, Yann and Zuckerbot.
-- **Training panels** have a darker backing, so stage signs no longer show through.
-- **More loading tips** and more crowd lines for every stage.
-- **Plain words** in some fight and training text, instead of fighting-game jargon.
+- **Auto graphics preset on first launch:** Automatically picks Low (software renderers), Medium (integrated/shared-memory GPUs), or High (dedicated GPUs) on first launch and saves it. Medium preset turns off screen-space reflections and trims moon shadows for smoother play.
+- **Server Farm performance:** Merged ~800 rack and cable-tray box nodes by material, cutting Server Farm draw calls from 4,635 to 1,041 with the same look.
+- **Donald's "Build the Wall":** Now actually looks like a wall.
+- **Fighter style & likeness polish:** Wired style clips for Jensen, Zuckerbot, and Xi; redone glossier leather jacket prop for Jensen with collar, zip, and sleeves; and readable fighter names over busy shirt prints on select tiles.
+- **Stage, super & victory framing:** Realistic lighting, dressing, and readable signs across Server Farm, Mensa, Senate Hearing Room, and GPU Foundry; cleaner framing for Jacket Tornado, Tariff Stamp, Foundry signs, Mensa crowd, and Dario/Xi victory scenes; bigger super punchline text with animated Yann letter blocks; and punched-up Story dialogue.
+- **Training without combo trials:** Combo trials are gone; Training is now a plain practice room with an input display, darker opaque panels over neon signs, hints, and frame data marked as advanced.
+- **Plain language & audio polish:** Everyday words in loading tips and move lists, normalised super sound loudness, and Options that persist properly after a restart.
+
+### Balance
+
+- **Sundar zoning tuned down:** *Ki Blast* (3-link fan) recovery increased from 27 to 31 frames, and *Algorithm Update* (teleport) recovery increased from 22 to 28 frames, making long-range spam and teleports easier to punish.
+- **Xi CPU uses *Censorship*:** CPU-controlled Xi now waits for straight projectiles and reflects them 60% of the time instead of only blocking.
 
 ### Fixed
 
-- **Long fighter names fit** on the character select tiles; "Geoff Hintoff" is no
-  longer cut off.
-
-## v0.11.0 (unreleased)
-
-### New
-
-- **One-button Power and Super.** Press Power for your fighter's signature special
-  (hold a direction with Power for their other specials) and press Super once the
-  SUPER meter is full. No motion inputs, no cancels to memorise.
-- **How to play card** before your first fight: Power, Super, block and sidestep
-  with your own keys or gamepad buttons. Open it again any time from the pause
-  menu. It stays out of the way during the attract-mode demo fights.
-- **Credits screen** with the full credits roll, including the fighter voices and
-  every asset pack used in the game.
-- **Easy is the default CPU level**, so a first match is a fair fight instead of a
-  wall. The other levels are still there in Options.
-- **Zuckerbot's Like Bomb** power move, with its own prop and animation.
-- **New super sounds and super props** for the fighters that were missing them,
-  plus opening stings.
-- **Shoes for every fighter**, and readable tops on the fighters whose outfits
-  used to blend into the background.
-- **Plain-word fight callouts**: ESCAPED!, INTERRUPT!, TANKED IT! and COMEBACK!
-  instead of the old shorthand.
-- **Character select and title screen polish**: readable names on every tile,
-  portrait colours that match the fights, and a single title row with all eleven
-  fighters and no overlaps.
-
-### Improved
-
-- **Stages look far more real**: new lighting, dressing and readable signs in the
-  Server Farm, Mensa, the Senate Hearing Room and the GPU Foundry.
-- **Super scenes** are framed better, with fewer overlaps, no clipped heads or
-  floating labels, and text that fits on screen.
-- **Combo trials have been removed.** Training is now a plain practice room with
-  an input display, hints and frame data; nothing is locked behind trial
-  challenges any more.
-- **Training and the move list** use everyday words, and the frame data is marked
-  as advanced so new players are not buried in numbers.
-- **Loading tips** are written in plain language and teach the one-button controls.
-- **Super sounds are all at the same loudness**, so no fighter's finisher blows
-  your ears off.
-- **Victory scenes** are framed and worded consistently, with no text running off
-  the screen.
-- **Options** now apply correctly after a restart, and the tests cover it.
-- **Story text** has been proofread, and the crowd lines, stage shouts and
-  archetype wording are consistent and neutral.
-
-### Fixed
-
-- **Crash when a crowd shout bubble disappeared** during a fight; bubbles are also
-  kept on screen now.
-- **A Windows-only file-name clash** in the Mensa textures that could stop the
-  stage from loading.
-- **Yann's animation** now plays the move that actually exists, and every move's
-  animation is checked so this cannot slip through again.
-- **Super scenes** no longer hit freed labels or collide with the podium, browser
-  head, rocket mount or space clouds.
-- **Stage select** keeps the Random label inside its card and the layout balanced.
-- **The build's Credits screen** lists the assets in exported builds, not just in
-  the editor.
+- **Announcer & crowd bubbles:** Fixed announcer audio path typing, kept crowd shout bubbles below the HUD, and fixed a crash when a shout bubble disappeared.
+- **Overlapping super headlines:** A new super beat's headline now fades out the previous beat's instead of stacking two giant titles.
+- **Character & stage select:** Long names like "Geoff Hintoff" fit cleanly on tiles, portrait colours match fights, the title row fits all 11 fighters without overlap, and Stage Select keeps the Random label inside its card.
+- **Super & build fixes:** Fixed Yann's missing move animation, prevented freed-label crashes and prop collisions (podium, browser head, rocket mount, space clouds), resolved a Windows-only Mensa texture filename clash, and ensured exported builds list all assets on the Credits screen.
