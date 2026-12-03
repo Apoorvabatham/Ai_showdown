@@ -78,7 +78,8 @@ var _applied_display := Vector2i(-1, -1)
 func load_settings() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(PATH) != OK:
-		graphics = _graphics_for_gpu() # first launch
+		graphics = _graphics_for_gpu() # first launch: pick by GPU and save, so it is never picked again
+		save_settings()
 		return
 	music_volume = cfg.get_value("audio", "music", music_volume)
 	sfx_volume = cfg.get_value("audio", "sfx", sfx_volume)
@@ -200,13 +201,31 @@ func render_scale(height: int) -> float:
 func _graphics_for_gpu() -> Graphics:
 	if DisplayServer.get_name() == "headless":
 		return Graphics.HIGH
-	match RenderingServer.get_video_adapter_type():
+	return graphics_for_adapter(RenderingServer.get_video_adapter_name(), RenderingServer.get_video_adapter_type())
+
+
+## The preset for a GPU (pure, so it is testable): software renderers Low, integrated
+## and shared-memory GPUs Medium, dedicated GPUs High. The adapter type wins; the name
+## decides when the driver reports "other".
+static func graphics_for_adapter(adapter_name: String, adapter_type: int) -> Graphics:
+	var n := adapter_name.to_lower()
+	for soft in ["llvmpipe", "swiftshader", "softpipe", "software", "basic render", "warp"]:
+		if n.contains(soft):
+			return Graphics.LOW
+	match adapter_type:
+		RenderingDevice.DEVICE_TYPE_CPU:
+			return Graphics.LOW
 		RenderingDevice.DEVICE_TYPE_DISCRETE_GPU:
 			return Graphics.HIGH
 		RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU, RenderingDevice.DEVICE_TYPE_VIRTUAL_GPU:
 			return Graphics.MEDIUM
-		RenderingDevice.DEVICE_TYPE_CPU:
-			return Graphics.LOW
+	# Unknown type: go by the name.
+	for igpu in ["uhd", "iris", "intel(r) hd", "radeon(tm) graphics", "radeon graphics", "vega", "adreno", "mali"]:
+		if n.contains(igpu):
+			return Graphics.MEDIUM
+	for dgpu in ["geforce", "rtx", "gtx", "quadro", "radeon rx", "radeon pro", "arc a"]:
+		if n.contains(dgpu):
+			return Graphics.HIGH
 	return Graphics.MEDIUM
 
 
@@ -264,6 +283,14 @@ func apply_graphics_to_stage(stage: Node) -> void:
 			world.environment = world.environment.duplicate()
 			world.environment.volumetric_fog_enabled = false
 			world.environment.glow_enabled = false
+	# Screen-space reflections cost about 4 to 8 ms of GPU time on integrated graphics (a
+	# fixed per-pixel cost, not the step count); the reflection probe still gives the floor
+	# its reflections, only the live fighter mirror image is lost. High keeps them.
+	for node in stage.find_children("*", "WorldEnvironment", true, false):
+		var wenv := node as WorldEnvironment
+		if wenv.environment and wenv.environment.ssr_enabled:
+			wenv.environment = wenv.environment.duplicate()
+			wenv.environment.ssr_enabled = false
 	var first_shadow := true # the key light (each builder adds it first) keeps its shadow
 	for node in stage.find_children("*", "Light3D", true, false):
 		var light := node as Light3D
@@ -272,6 +299,12 @@ func apply_graphics_to_stage(stage: Node) -> void:
 				first_shadow = false
 			else:
 				light.shadow_enabled = false
+		# Each cascade of a sun / moon shadow redraws the whole scene (about 2/3 of Server
+		# Farm's draw calls with 4 splits): one map over the fight area looks the same.
+		if light is DirectionalLight3D and light.shadow_enabled:
+			var sun := light as DirectionalLight3D
+			sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+			sun.directional_shadow_max_distance = minf(sun.directional_shadow_max_distance, 11.0)
 	for node in stage.find_children("*", "GPUParticles3D", true, false):
 		var particles := node as GPUParticles3D
 		if low:

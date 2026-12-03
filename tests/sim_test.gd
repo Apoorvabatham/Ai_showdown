@@ -2581,6 +2581,44 @@ func options_tests() -> void:
 	check("Options: auto_graphics saves and loads", settings.auto_graphics == false)
 	check("Options: swap gamepads saves and loads", settings.swap_pads == true)
 
+	# First-launch GPU preset: the mapping, and a saved preset is never overridden.
+	var G = settings.Graphics
+	check("GPU preset: Intel UHD integrated -> Medium", settings.graphics_for_adapter("Intel(R) UHD Graphics 620", RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU) == G.MEDIUM)
+	check("GPU preset: Iris by name only -> Medium", settings.graphics_for_adapter("Intel(R) Iris(R) Xe Graphics", RenderingDevice.DEVICE_TYPE_OTHER) == G.MEDIUM)
+	check("GPU preset: AMD Radeon(TM) Graphics APU -> Medium", settings.graphics_for_adapter("AMD Radeon(TM) Graphics", RenderingDevice.DEVICE_TYPE_OTHER) == G.MEDIUM)
+	check("GPU preset: GeForce discrete -> High", settings.graphics_for_adapter("NVIDIA GeForce RTX 3060", RenderingDevice.DEVICE_TYPE_DISCRETE_GPU) == G.HIGH)
+	check("GPU preset: llvmpipe -> Low", settings.graphics_for_adapter("llvmpipe (LLVM 15.0.7, 256 bits)", RenderingDevice.DEVICE_TYPE_OTHER) == G.LOW)
+	check("GPU preset: CPU adapter type -> Low", settings.graphics_for_adapter("Whatever", RenderingDevice.DEVICE_TYPE_CPU) == G.LOW)
+	check("GPU preset: unknown name and type -> Medium", settings.graphics_for_adapter("", RenderingDevice.DEVICE_TYPE_OTHER) == G.MEDIUM)
+	settings.graphics = G.LOW
+	settings.save_settings()
+	settings.graphics = G.HIGH
+	settings.load_settings()
+	check("GPU preset: a saved preset is not overridden on load", settings.graphics == G.LOW)
+	settings.graphics = G.MEDIUM
+	settings.save_settings()
+	settings.graphics = G.HIGH
+	settings.load_settings()
+	check("GPU preset: a saved Medium is kept", settings.graphics == G.MEDIUM)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_path))
+	settings.load_settings() # first launch (no file): picks by GPU and saves
+	check("GPU preset: first launch saves a preset", FileAccess.file_exists(test_path))
+	# restore the values the rest of the test expects
+	settings.music_volume = 0.35
+	settings.sfx_volume = 0.55
+	settings.voice_volume = 0.75
+	settings.ambience_volume = 0.15
+	settings.camera_mode = ActionCamera.Mode.SUBTLE
+	settings.ai_difficulty = AIController.Difficulty.HARD
+	settings.fight_intros = false
+	settings.display_mode = settings.DisplayMode.BORDERLESS
+	settings.window_size = 2
+	settings.resolution = 3
+	settings.graphics = G.MEDIUM
+	settings.auto_graphics = false
+	settings.swap_pads = true
+	settings.save_settings()
+
 	# Controls: a remap survives save / load, and reset restores the defaults.
 	setup.reset_player("p1")
 	setup.set_binding("p1", "lp", "key", KEY_O)
