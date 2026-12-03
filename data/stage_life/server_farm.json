@@ -16,7 +16,10 @@
       "Nodes deployed!",
       "Latency under 1 millisecond!",
       "GPU cluster is warm!",
-      "Batch job incoming!"
+      "Batch job incoming!",
+      "Spinning up containers!",
+      "Uptime streak at risk!",
+      "Prod deploy on Friday!"
     ],
     "big_hit": [
       "Packet drop detected!",
@@ -24,31 +27,42 @@
       "Kernel panic!",
       "Reroute that traffic!",
       "Someone unplugged the wrong rack!",
-      "That's a thermal event!"
+      "That's a thermal event!",
+      "OOM killer strikes!",
+      "Ping spiked to 9999ms!",
+      "Check the error logs!"
     ],
     "super": [
       "THROTTLING OVERLOAD!",
       "500 INTERNAL SERVER ERROR!",
       "Power surge on Row A!",
       "Spill into backup zone!",
-      "SINGULARITY INCOMING!"
+      "SINGULARITY INCOMING!",
+      "BLUE SCREEN OF PAIN!",
+      "ALL FANS AT 100%!"
     ],
     "ko": [
       "Service down!",
       "Total blackout!",
       "Rebooting nodes...",
       "Failover triggered!",
-      "That's a Sev-1 outage!"
+      "That's a Sev-1 outage!",
+      "404 Fighter Not Found!",
+      "DNS broke again!"
     ],
     "throw": [
       "Cables severed!",
       "Watch the fiber bundle!",
-      "Mind the coolant pipes!"
+      "Mind the coolant pipes!",
+      "Flung into cold storage!",
+      "Unscheduled migration!"
     ],
     "wall_hit": [
       "Rack mounting compromised!",
       "Thermal alarm triggered!",
-      "That's a bent bezel!"
+      "That's a bent bezel!",
+      "Dented the blade rack!",
+      "UPS battery alarmed!"
     ]
   },
   "events": {
