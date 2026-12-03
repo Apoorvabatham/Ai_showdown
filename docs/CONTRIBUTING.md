@@ -31,7 +31,7 @@ rule is: change the generator, re-run it, commit the output.
 | `tests/sim_test.gd` | The one test suite: engine tests plus `showdown_tests()` for the roster, stages and title. |
 | `assets/ui/` | `portraits/<id>.png`, `cutins/<id>.png` (+ `_alt`), `stages/<stage>.png` thumbnails, `logo.png`, `splash.png`, `wallpaper.png`, `icon.*`. |
 | `assets/audio/voice/fighters/` | Per-fighter shouts (`<id>_<kind>_<n>.ogg`) and `mouth.json`. |
-| `docs/` | `characters/*.md` (design notes for the original eight kits), `screenshots/`, this guide. |
+| `docs/` | `characters/*.md` (design notes for the original eight kits), `screenshots/`, `PERFORMANCE.md` (FPS tools and graphics presets), this guide. |
 
 **Two content sets.** The game runs on `data/characters/` and `GameState.STAGES`. The
 engine tests are written against the original eight fighters and eight stages, so

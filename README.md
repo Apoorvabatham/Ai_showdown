@@ -150,6 +150,7 @@ tests/     headless simulation tests
 ```
 
 How the code fits together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Measuring FPS and what the graphics presets change: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
 ## Credits and license
 
