@@ -166,7 +166,7 @@ const MOVESETS := {
 			# A fan of three small links: the low one catches crouchers.
 			ki_blast = {animation = &"style/sundar_cast", animation_impact = 0.26, startup = 13, active = 1,
 				projectile_count = 3, projectile_spread = 0.35, damage = 16, chip_damage = 3,
-				projectile_speed = 6.6, hitbox_radius = 0.20, recovery = 27},
+				projectile_speed = 6.6, hitbox_radius = 0.20, recovery = 31},
 			sweep = {animation = &"style/sundar_sweep", animation_impact = 0.26, startup = 14, active = 4, recovery = 24},
 		},
 		add = {
@@ -178,7 +178,7 @@ const MOVESETS := {
 			algorithm_update = {from = "kenji/ki_blast", set = {name = "Algorithm Update", input = "214K",
 				animation = &"fight/focus_stance", animation_impact = 0.2, animation_end = 0.0,
 				projectile_speed = 0.0, hitbox_radius = 0.0, damage = 0, chip_damage = 0, teleport = 1.0,
-				startup = 14, active = 1, recovery = 22, invuln_frames = 15, camera_intensity = 0.0}},
+				startup = 14, active = 1, recovery = 28, invuln_frames = 15, camera_intensity = 0.0}},
 			# Power move: five search bars fly in at the opponent from every side.
 			search_result = {from = "kenji/ki_blast", set = {name = "Search Result", input = "63214P",
 				projectile_origin = &"around", projectile_count = 5, projectile_interval = 4, projectile_speed = 8.8,

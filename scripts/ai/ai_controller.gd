@@ -46,6 +46,8 @@ const THROW_RANGE := 0.9
 const WAKEUP_SPACING := 1.4
 ## How far from the preferred range before the AI steers back toward it.
 const SPACING_SLACK := 0.5
+## Chance to answer a straight shot with a reflect stance (if the fighter has one).
+const REFLECT_CHANCE := 0.6
 
 ## Option weight keys: fireball, trap (a slower second projectile), teleport, rush
 ## (travelling special), dash, jump, throw, grab
@@ -186,6 +188,9 @@ var _block_dir := 4
 var _block_level: MoveData.HitLevel = MoveData.HitLevel.MID
 ## Projectile already rolled for (instance id) and whether to jump it.
 var _rolled_projectile := 0
+## Projectile the AI means to send back with a reflect stance (instance id), and the stance.
+var _reflect_projectile := 0
+var _reflect_move: MoveData
 var _moves: Dictionary = {} # input string -> MoveData, filled by attach()
 ## The attached character's personality (DEFAULT_PERSONALITY until attach()).
 var personality: Dictionary = DEFAULT_PERSONALITY
@@ -264,6 +269,7 @@ func reset() -> void:
 	_rolled_armor = ""
 	_blocking = false
 	_rolled_projectile = 0
+	_reflect_projectile = 0
 	_rolled_pressure = ""
 	_rolled_wall = ""
 	_recent_dirs.clear()
@@ -388,8 +394,25 @@ func _wants_block_projectile(fighter: Fighter) -> bool:
 	if to_me.dot(p.direction) < 0.0:
 		return false # already past
 	var id := p.get_instance_id()
+	if id == _reflect_projectile:
+		# Waiting to put up the reflect stance so it is active when the shot arrives.
+		var frames_away := (to_me.length() - p.radius - 0.4) / maxf(p.speed * Fighter.DT, 0.001)
+		if fighter.is_actionable() and frames_away <= _reflect_move.startup + 4:
+			_reflect_projectile = 0
+			_plan.clear()
+			_queue_special(_reflect_move)
+			return false
+		return true # hold back (guarding) until then
 	if id != _rolled_projectile:
 		_rolled_projectile = id
+		# A stance that sends shots back (Xi's Censorship): wait for the shot, then use it.
+		_reflect_move = _special_any(func(m: MoveData) -> bool:
+			return m.reflect_projectiles and m.projectile_speed == 0.0 and not m.super_move)
+		if _reflect_move and fighter.is_actionable() and p.speed > 0.0 and (p.move == null or p.move.projectile_origin == &"") \
+				and _rng.randf() < REFLECT_CHANCE:
+			_reflect_projectile = id
+			_blocking = false
+			return true
 		var immune := _special_any(func(m: MoveData) -> bool: return m.projectile_immune and not m.super_move)
 		if immune and to_me.length() < reach(immune) + 2.0 and fighter.is_actionable() and _rng.randf() < 0.5:
 			_blocking = false
