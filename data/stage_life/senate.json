@@ -23,7 +23,10 @@
       "Swear them in!",
       "The committee will come to order!",
       "The subcommittee is live!",
-      "Cameras are rolling!"
+      "Cameras are rolling!",
+      "Does the cloud hate rain?",
+      "C-SPAN ratings are surging!",
+      "Check their Wi-Fi bill!"
     ],
     "big_hit": [
       "Strike that from the record!",
@@ -31,31 +34,42 @@
       "That's contempt of Congress!",
       "Did the stenographer catch that?",
       "That's a line-item veto!",
-      "The whip is counting votes!"
+      "The whip is counting votes!",
+      "Motion to duck denied!",
+      "Not in my briefing binder!",
+      "Enter that into the record!"
     ],
     "super": [
       "I demand a subpoena!",
       "Order! Order in the chamber!",
       "Yield your remaining time!",
       "This is unprecedented testimony!",
-      "FILIBUSTER INCOMING!"
+      "FILIBUSTER INCOMING!",
+      "BIPARTISAN BEATDOWN!",
+      "SUBPOENA THEIR SOURCE CODE!"
     ],
     "ko": [
       "Hearing adjourned!",
       "Motion to adjourn passes!",
       "The witness has collapsed!",
       "No further questions!",
-      "The bill has died in committee!"
+      "The bill has died in committee!",
+      "Vetoed to the mat!",
+      "Quorum has left the room!"
     ],
     "throw": [
       "Unparliamentary conduct!",
       "Security, escort them out!",
-      "Point of order, the furniture!"
+      "Point of order, the furniture!",
+      "Yield the floor, literally!",
+      "Tabled with extreme force!"
     ],
     "wall_hit": [
       "Watch the mahogany railing!",
       "Direct hit on the dais!",
-      "That's coming from the discretionary fund!"
+      "That's coming from the discretionary fund!",
+      "Mind the brass gavel!",
+      "Cracked the witness box!"
     ]
   },
   "events": {
