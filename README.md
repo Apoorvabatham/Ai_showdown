@@ -120,6 +120,8 @@ godot --headless --path . -s res://tests/sim_test.gd   # exit code 1 on failure
 
 The suite runs the original engine tests on the kits plus AI Showdown checks: all 11 fighters load with moves and a super, a CPU-vs-CPU match finishes for each, the stages, and the disclaimer.
 
+[Balance doc](docs/BALANCE.md) — how CPU-vs-CPU balance is measured, target bands, and history.
+
 ## Build releases
 
 This needs the Godot 4.7.2 export templates for Windows, macOS and Linux, plus Python 3.
