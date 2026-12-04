@@ -63,6 +63,8 @@ The stages have had a realism pass (lighting, materials and props).
 
 The retheme code is `scripts/stages/stage_retheme.gd`; the scenes `scenes/stages/server_farm.tscn`, `mensa.tscn`, `senate.tscn` and `foundry.tscn` inherit the originals.
 
+See the [Stage Guide](docs/STAGES.md) for a player-facing guide to every stage, with blurbs, props, crowd types and sample shouts.
+
 ## Controls
 
 The full reference for both players — every key and gamepad button, Power + direction
