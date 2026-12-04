@@ -65,6 +65,9 @@ The retheme code is `scripts/stages/stage_retheme.gd`; the scenes `scenes/stages
 
 ## Controls
 
+The full reference for both players — every key and gamepad button, Power + direction
+specials, the Super meter and remapping — is in [docs/CONTROLS.md](docs/CONTROLS.md).
+
 | | Keyboard (P1) | Gamepad |
 |---|---|---|
 | Move / jump / crouch | W A S D | Left stick / D-pad |
