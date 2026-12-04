@@ -382,6 +382,7 @@ func _initialize() -> void:
 	await server_tests()
 	await showdown_tests()
 	await recent_feature_tests()
+	content_completeness_tests()
 	await how_to_play_tests()
 
 	if had_settings:
@@ -5462,6 +5463,10 @@ func server_tests() -> void:
 
 # --- AI Showdown -----------------------------------------------------------------------
 
+## O11: roster fighters whose story file is not written yet. They are noted, not failed,
+## like the text-limit test keeps a list of known exceptions.
+const KNOWN_MISSING_STORY := []
+
 const SHOWDOWN_IDS := [&"ram", &"tesla", &"dario", &"zuckerbot", &"jensen", &"yann", &"geoff", &"sundar",
 	&"donald", &"xi", &"algorithm"]
 
@@ -5569,6 +5574,63 @@ func recent_feature_tests() -> void:
 		if b.strip_edges() == "" or b.length() >= 130:
 			blurb_problems.append("%s: %d chars" % [st.get("name", "?"), b.length()])
 	check("Stage blurbs: all non-empty and under 130 characters", blurb_problems.is_empty(), "; ".join(blurb_problems))
+
+
+## O11: content completeness. Every fighter in the roster must have the content the game
+## actually uses: the portrait the character select screen shows, at least one victory
+## quote, a rival intro line, a story file, a super cinematic scene and a victory scene.
+## A fighter with no story today is listed in KNOWN_MISSING_STORY and noted, not failed.
+func content_completeness_tests() -> void:
+	var gs = root.get_node("GameState")
+	gs.load_roster()
+	var problems := []
+	var noted := []
+	for c: CharacterData in gs.roster:
+		var id := String(c.id)
+		# CharacterSelect._make_portrait_button shows character.portrait on the tile.
+		if c.portrait == null or c.portrait.resource_path == "" or not ResourceLoader.exists(c.portrait.resource_path):
+			problems.append("%s: no select-screen portrait" % id)
+		# FightManager/FightHud pick one of win_quotes (or the rival quote) on a win.
+		var has_win_quote := false
+		for q: String in c.win_quotes:
+			if q.strip_edges() != "":
+				has_win_quote = true
+		if not has_win_quote:
+			problems.append("%s: no victory quote" % id)
+		# FightIntro uses rival_lines[opponent][0] when the fighter has a rivalry.
+		var has_rival_intro := false
+		for rival: String in c.rival_lines:
+			var lines: Array = c.rival_lines[rival]
+			if not lines.is_empty() and str(lines[0]).strip_edges() != "":
+				has_rival_intro = true
+		if not has_rival_intro:
+			problems.append("%s: no rival intro line" % id)
+		# StoryRun.load_story_data reads data/story/<id>.json for story mode.
+		var story_ok := FileAccess.file_exists("res://data/story/%s.json" % id) and not StoryRun.load_story_data(c.id).is_empty()
+		if not story_ok:
+			if id in KNOWN_MISSING_STORY:
+				noted.append(id)
+			else:
+				problems.append("%s: no story file" % id)
+		# SuperScenePlayer loads scripts/supers/scenes/<move.cinematic>.gd for the move that
+		# opens the fighter's super cinematic (the super or its follow-up).
+		var has_cinematic := false
+		for mv: MoveData in c.moves:
+			if mv.cinematic == &"":
+				continue
+			if ResourceLoader.exists("res://scripts/supers/scenes/%s.gd" % mv.cinematic):
+				has_cinematic = true
+			else:
+				problems.append("%s: missing super scene %s" % [id, mv.cinematic])
+		if not has_cinematic:
+			problems.append("%s: no super cinematic scene" % id)
+		# VictoryScenePlayer loads scripts/supers/victory/<id>.gd when the fighter wins.
+		if not ResourceLoader.exists("res://scripts/supers/victory/%s.gd" % id):
+			problems.append("%s: no victory scene" % id)
+	for id in noted:
+		print("NOTE  %s has no story file (known missing)" % id)
+	check("Content: every fighter has a select portrait, victory quote, rival intro, story, super cinematic and victory scene",
+		not gs.roster.is_empty() and problems.is_empty(), "; ".join(problems))
 
 
 func main_menu_descriptions() -> Dictionary:
