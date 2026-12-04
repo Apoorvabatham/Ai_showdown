@@ -86,6 +86,11 @@ func _build() -> void:
 		list.add_child(_gap(4))
 	list.add_child(_gap(18))
 	list.add_child(_label(LICENSE_NOTE, 20, Color(0.6, 0.64, 0.72), HORIZONTAL_ALIGNMENT_CENTER))
+	for section: Dictionary in CreditsRoll.GAG_SECTIONS:
+		list.add_child(_gap(18))
+		list.add_child(_heading(String(section["heading"]).to_upper()))
+		for line: String in section["lines"]:
+			list.add_child(_label(line, 22, Color(0.78, 0.8, 0.86), HORIZONTAL_ALIGNMENT_CENTER))
 	list.add_child(_gap(80))
 
 	var hint := _label("↑ ↓ / wheel  scroll     Esc / B  back", 20, Color(0.6, 0.6, 0.66))

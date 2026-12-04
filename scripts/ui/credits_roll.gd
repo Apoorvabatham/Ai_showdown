@@ -39,9 +39,33 @@ const CREDITS := [
 	["Logo lettering", "Inter Display by Rasmus Andersson (SIL Open Font License)"],
 	["Made for 3D Fighter", "Ring, arena, dojo, rooftop, temple, beach, night market, the express train,\nthe Kowloon courtyard and crowds, fighter outfits,\nfight and special-move animations, portraits, key art and logo, swing,\nenergy and super sounds"],
 	["License", "Code: MIT  ·  Original assets: CC BY 4.0\nThird-party assets: CC0, except Aelia (CC-BY)"],
-	["", ""],
-	["THANKS FOR PLAYING!", ""],
 ]
+
+## Clearly-joke sections appended after the real credits (shared with CreditsScreen).
+const GAG_SECTIONS := [
+	{
+		"heading": "Special Thanks",
+		"lines": [
+			"Server Farm cooling fans, still screaming at 100%.",
+			"The Mensa staff, restocking lunch trays every round.",
+			"The Senate stenographer, transcribing every uppercut.",
+			"Our legal team: three chatbots in a trench coat.",
+			"Whichever neural weight accidentally learned to block.",
+		],
+	},
+	{
+		"heading": "Legal-ish Disclaimers",
+		"lines": [
+			"No GPUs were harmed. Several were overclocked.",
+			"Benchmarks may not reflect real-world punching.",
+			"Super side effects include orbit, tariffs, and 404s.",
+			"Frame data was peer-reviewed by a confident hallucination.",
+			"No AGI was aligned during the making of this tournament.",
+		],
+	},
+]
+
+const CLOSING := ["THANKS FOR PLAYING!", ""]
 
 var rolling := false
 
@@ -49,7 +73,12 @@ var rolling := false
 func _init() -> void:
 	add_theme_constant_override("separation", 34)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for entry in CREDITS:
+	var entries: Array = CREDITS.duplicate()
+	for section: Dictionary in GAG_SECTIONS:
+		entries.append([String(section["heading"]), "\n".join(PackedStringArray(section["lines"]))])
+	entries.append(["", ""])
+	entries.append(CLOSING)
+	for entry in entries:
 		if entry[0] == "" and entry[1] == "":
 			var gap := Control.new()
 			gap.custom_minimum_size.y = 60
