@@ -683,6 +683,51 @@ If in doubt, leave it out; maintainers may ask for lines to be changed or remove
   types are marked `binary`). Keep files reasonably small; commit generated PNGs, OGGs,
   and `.tres`, plus their `.import` files, together with the tool change that produced them.
 
+## Before you merge
+
+1. Run the release gate through `godot-q` (never plain `godot`); on the owner's laptop use
+   `C:\Users\batha\.local\bin\godot-q.cmd`.  From the repo root:
+
+   ```pwsh
+   pwsh -File tools/release_gate.ps1 -SkipCaptures
+   ```
+
+   The script runs these steps in order and only through `godot-q` (at most 2 Godot jobs
+   machine‑wide, low priority):
+
+   **1. import** – `godot --headless --path . --import` twice (the first one's missing
+   `.godot` noise is ignored).
+
+   **2. build_movesets** – `tools/build_movesets.gd` writes `data/kits/` and `data/moves/`.
+
+   **3. build_roster** – `tools/build_showdown_roster.gd` reads the kits; writes
+   `data/characters/` and `data/moves/`.
+
+   **4. data_clean** – `git status --porcelain -- data` must be empty: the committed data
+   matches its generators.
+
+   **5. sim_test** – `tests/sim_test.gd` must print `0 failure(s)`.
+
+   **6. playthrough** – `tools/playthrough_all_modes.gd` must exit 0.
+
+   **7. captures** – (skipped if `-SkipCaptures` is passed) `tools/capture_screens.gd`
+   windowed, GPUs only; new JPGs are restored if `docs/review/qa/` was clean.
+
+   If any step fails, the gate stops with `RELEASE GATE: FAIL`; only a fully green run
+   prints `RELEASE GATE: OK`.
+
+2. **Text-length tests** – crowd dialogue lines must be ≤ 32 characters and loading tips
+   must be ≤ 110 characters.  These are checked by `scores_text_length_tests()` in
+   `tests/sim_test.gd`.
+
+3. **Godot runner** – always run Godot through `C:\Users\batha\.local\bin\godot-q.cmd`
+   (same arguments as `godot`); the owner's laptop allows at most 2 concurrent Godot jobs
+   at low priority.  Never start two Godot runs in parallel.
+
+4. **Balance and performance docs** – see `docs/BALANCE.md` for frame‑data and tuning
+   values, and `docs/PERFORMANCE.md` for FPS / graphics‑preset measurements.  Both are
+   visual‑only; the fight simulation remains deterministic 60 Hz rollback.
+
 ## Before you open a PR
 
 1. Re-ran the generators you touched and committed their output.
