@@ -34,7 +34,7 @@ The output is a JSON file at `user://balance_results.json` containing stats, mat
 
 | Commit | Changes |
 |---|---|
-| `[C37] Balance pass: Sundar zoning nerf, Xi CPU reflects shots` | - Sundar Ki Blast recovery 27 → 31 (fewer free shots from range)<br>- Sundar Algorithm Update (teleport) recovery 22 → 28 (easier to punish when read)<br>- CPU: Xi's Cernese reflect stance now waits for a straight shot and reflects it 60% of the time instead of only blocking<br>- Sundar: 61% → 52% overall win rate<br>- Xi: 40% → 49% overall win rate |
-| `[C41] Balance pass: Ram rush recovery, tesla CPU guards a little more` | - Ram Funding Round Rush (236P) recovery 22 → 21 (main CPU way in; blocked gave every launcher a free uppercut)<br>- Tesla gets her own CPU personality: Rhea's Aggressive, block -0.1 → -0.05 (was eating ~75% of Dario's Constitutional Shield supers)<br>- Ram: 44% → 51% overall win rate<br>- Tesla: 46% → 52% overall win rate<br>- Donald: 45% → 43% overall win rate |
+| `[C37] Balance pass: Sundar zoning nerf, Xi CPU reflects shots` | - Sundar Ki Blast recovery 27 → 31 (fewer free shots from range)<br>- Sundar Algorithm Update (teleport) recovery 22 → 28 (easier to punish when read)<br>- CPU: Xi's Censorship reflect stance now waits for a straight shot and reflects it 60% of the time instead of only blocking<br>- Sundar: 61% → 52% overall win rate<br>- Xi: 40% → 49% overall win rate |
+| `[C41] Balance pass: Ram rush recovery, tesla CPU guards a little more` | - Ram Funding Round Rush (236P) recovery 22 → 21 (main CPU way in; every blocked rush gave the opponent a free punish)<br>- Tesla gets her own CPU personality: same as her Aggressive style, block -0.1 → -0.05 (was eating ~75% of Dario's Constitutional Shield supers)<br>- Ram: 44% → 51% overall win rate<br>- Tesla: 46% → 52% overall win rate<br>- Donald: 45% → 43% overall win rate |
 
 **Noise baseline**: 16 matches per cell ≈ ±12% swing. See the simulator args above to adjust.
