@@ -531,7 +531,7 @@ func _build_menu() -> void:
 	_toggle(grid, "Input History", show_input_history, func(on: bool) -> void:
 		show_input_history = on
 		_refresh())
-	_toggle(grid, "Attack zones", show_hitboxes, func(on: bool) -> void:
+	_toggle(grid, "Attack Zones", show_hitboxes, func(on: bool) -> void:
 		show_hitboxes = on
 		_refresh())
 	for item in [["Record Dummy (F6)", func() -> void:

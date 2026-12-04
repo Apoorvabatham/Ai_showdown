@@ -29,7 +29,7 @@ const MODE_DESCRIPTIONS := {
 	"StartButton": "Start a VS match against the AI before it automates your workday.",
 	"QuickButton": "One round, random stage, random rival—ship to production immediately.",
 	"ArcadeButton": "Climb the industry ladder until you face the boss nobody can unplug.",
-	"StoryButton": "A fighter-specific campaign with rival drama and a surprisingly dramatic ending.",
+	"StoryButton": "A fighter-specific campaign with rival beef and a surprisingly dramatic ending.",
 	"VersusButton": "Settle an argument locally on one screen—no pitch deck required.",
 	"TrainingButton": "Practice your big moves on a patient stand-in who never bills by the hour.",
 	"DemoButton": "Let two CPUs settle it on screen while you grab an artisanal coffee.",
