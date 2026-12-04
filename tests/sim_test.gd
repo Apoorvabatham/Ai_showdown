@@ -355,6 +355,7 @@ func _initialize() -> void:
 	await personality_tests()
 	await showcase_tests()
 	await loading_tests()
+	text_limit_tests()
 	await demo_tests()
 	await valka_tests()
 	await temple_tests()
@@ -2054,6 +2055,57 @@ func loading_tests() -> void:
 	check("Loading: a preloaded stage for another path isn't handed over",
 		gs.take_stage_node(gs.ROOFTOP_STAGE) == null and not is_instance_valid(stray) and gs.preloaded_stage_node == null)
 	gs.stage_path = gs.DEFAULT_STAGE
+
+
+## UI text limits: crowd shout bubbles and loading-screen tips must fit their panels.
+## The few long lines that predate this check are listed and reported, not failed, so the
+## guard catches new ones without changing content.
+const MAX_SHOUT_CHARS := 32
+const MAX_TIP_CHARS := 110
+const KNOWN_LONG_SHOUTS := [
+	"That was a high-k dielectric shock!",
+	"That's coming out of your stipend!",
+	"The committee will come to order!",
+	"Someone unplugged the wrong rack!",
+]
+
+func text_limit_tests() -> void:
+	var dir := DirAccess.open("res://data/stage_life")
+	var files := dir.get_files() if dir else PackedStringArray()
+	var json_files := 0
+	for file in files:
+		if not file.ends_with(".json"):
+			continue
+		json_files += 1
+		var path := "res://data/stage_life/" + file
+		var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
+		check("Text limits: %s parses as JSON" % file, parsed is Dictionary, path)
+		if not parsed is Dictionary:
+			continue
+		var long_lines: Array[String] = []
+		var shouts = parsed.get("shouts", {})
+		for key in shouts:
+			for line in shouts[key]:
+				if typeof(line) != TYPE_STRING:
+					long_lines.append("%s: not text (%s)" % [key, str(line)])
+				elif line.length() > MAX_SHOUT_CHARS:
+					if line in KNOWN_LONG_SHOUTS:
+						print("NOTE  %s: crowd line over %d chars (predates the check): %s" % [file, MAX_SHOUT_CHARS, line])
+					else:
+						long_lines.append("%s: %d chars: %s" % [key, line.length(), line])
+		check("Text limits: crowd shout lines in %s stay within %d characters" % [file, MAX_SHOUT_CHARS],
+			long_lines.is_empty(), "; ".join(PackedStringArray(long_lines)))
+	check("Text limits: stage-life files were checked", json_files > 0, "%d files" % json_files)
+
+	var tips: Array = load("res://scripts/ui/loading_screen.gd").get_script_constant_map().get("TIPS", [])
+	var bad_tips: Array[String] = []
+	for tip in tips:
+		if typeof(tip) != TYPE_STRING or tip.strip_edges() == "":
+			bad_tips.append("empty tip")
+		elif tip.length() > MAX_TIP_CHARS:
+			bad_tips.append("%d chars: %s" % [tip.length(), tip])
+	check("Text limits: every loading tip is non-empty and within %d characters" % MAX_TIP_CHARS,
+		not tips.is_empty() and bad_tips.is_empty(), "; ".join(PackedStringArray(bad_tips)))
 
 
 ## Demo mode: two CPU fighters on a random stage, no end, back to the menu on any key.
