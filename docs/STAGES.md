@@ -11,6 +11,6 @@ A player-facing guide to every stage in AI Showdown.
 
 ---
 
-*Link: [Player FAQ](docs/FAQ.md) • [Stage retheme code](scripts/stages/stage_retheme.gd) • [Game state data](scripts/autoload/game_state.gd)*
+*Link: [Player FAQ](FAQ.md) • [Stage retheme code](../scripts/stages/stage_retheme.gd) • [Game state data](../scripts/autoload/game_state.gd)*
 
 *Data source: `data/stage_life/<stage>.json` for actors, shouts, and events. Crowd types and shouts are cosmetic only and do not affect the deterministic fight simulation.*
