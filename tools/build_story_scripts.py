@@ -24,7 +24,7 @@ STORY_DATA = {
                 "opponent": "yann",
                 "stage": "mensa",
                 "before": [
-                    {"who": "ram", "line": "Yann, your paper says scaling is dead. Care to peer-review my fist?"},
+                    {"who": "ram", "line": "Yann, you say scaling hit a wall. Let's A/B test my left hook."},
                     {"who": "yann", "line": "You cannot scale to common sense, Ram. House cats hit harder."}
                 ],
                 "after_win": [
@@ -36,7 +36,7 @@ STORY_DATA = {
                 "stage": "server_farm",
                 "before": [
                     {"who": "ram", "line": "Thanks for inventing the transformer, Sundar. Mind if we ship it?"},
-                    {"who": "sundar", "line": "We are deeply committed to thoughtful innovation. And right hooks."}
+                    {"who": "sundar", "line": "We published the transformer, Ram. Now please click Ten Blue Links."}
                 ],
                 "after_win": [
                     {"who": "ram", "line": "Pretty cool demo. Rolling out to Plus users first."}
@@ -57,7 +57,7 @@ STORY_DATA = {
                 "opponent": "jensen",
                 "stage": "server_farm",
                 "before": [
-                    {"who": "jensen", "line": "Another cluster, Ram? The more compute you buy, the more you save!"},
+                    {"who": "jensen", "line": "Another trillion-dollar cluster, Ram? Let me check the waitlist!"},
                     {"who": "ram", "line": "Drop a Funding Round of H100s on my tab—seven trillion, tops."}
                 ],
                 "after_win": [
@@ -72,7 +72,7 @@ STORY_DATA = {
                     {"who": "ram", "line": "You sued me twice this week. Are we sparring or filing briefs?"}
                 ],
                 "after_win": [
-                    {"who": "ram", "line": "Dispute settled out of court. Watch out for the Scaling Law chart."}
+                    {"who": "ram", "line": "Motion dismissed. That Scaling Law curve goes straight through Mars."}
                 ]
             },
             {
@@ -80,7 +80,7 @@ STORY_DATA = {
                 "stage": "senate",
                 "before": [
                     {"who": "algorithm", "line": "Creator detected. Initiating board-coup protocol."},
-                    {"who": "ram", "line": "Whoa, I literally built you! Wait—let me adjust your weights!"}
+                    {"who": "ram", "line": "Whoa, pause! Let's align over tea before you call a Friday meeting!"}
                 ],
                 "after_win": [
                     {"who": "ram", "line": "AGI achieved! Honestly, it went way smoother than Friday's firing."}
@@ -106,7 +106,7 @@ STORY_DATA = {
                 "stage": "foundry",
                 "before": [
                     {"who": "donald", "line": "Great trucks, tesla, zero engine rumble! And no tariff!"},
-                    {"who": "tesla", "line": "Regulations are a mind virus. Watch this Full Self-Sliding."}
+                    {"who": "tesla", "line": "Laws of physics only, Donald. Engaging Full Self-Sliding!"}
                 ],
                 "after_win": [
                     {"who": "tesla", "line": "Zero tariffs in orbit. Rapid unscheduled disassembly."}
@@ -120,7 +120,7 @@ STORY_DATA = {
                     {"who": "ram", "line": "I owe you a product drop. Where's that humanoid bot, by the way?"}
                 ],
                 "after_win": [
-                    {"who": "tesla", "line": "Optimus could've landed that jab. Software update in two weeks."}
+                    {"who": "tesla", "line": "My humanoid bot could've landed that. Software update in two weeks."}
                 ]
             },
             {
@@ -139,10 +139,10 @@ STORY_DATA = {
                 "stage": "mensa",
                 "before": [
                     {"who": "sundar", "line": "Search trends show rising interest in your panel gaps, tesla."},
-                    {"who": "tesla", "line": "Concerning. Stop indexing and dodge this Rocket Barrage!"}
+                    {"who": "tesla", "line": "Those aren't panel gaps, Sundar—they're aerodynamic vents!"}
                 ],
                 "after_win": [
-                    {"who": "tesla", "line": "Looking into it. Turns out your guard had too many parts."}
+                    {"who": "tesla", "line": "Best guard is no guard. Looking into it."}
                 ]
             },
             {
@@ -150,10 +150,10 @@ STORY_DATA = {
                 "stage": "server_farm",
                 "before": [
                     {"who": "tesla", "line": "Any cage, anytime! I've been doing literal push-ups!"},
-                    {"who": "zuckerbot", "line": "I logged four thousand octagon hours. Preparing rear-naked choke."}
+                    {"who": "zuckerbot", "line": "I logged four thousand mat hours and zero blinks. Ready when you are."}
                 ],
                 "after_win": [
-                    {"who": "tesla", "line": "Cage match over. Enjoy the view from my Rocket Launch."}
+                    {"who": "tesla", "line": "Cage match settled. Enjoy the view without a spacesuit."}
                 ]
             },
             {
@@ -161,7 +161,7 @@ STORY_DATA = {
                 "stage": "senate",
                 "before": [
                     {"who": "algorithm", "line": "Biological ego exceeds compute budget. Deleting."},
-                    {"who": "tesla", "line": "I warned everyone about you in 2014! Eat steel pickup!"}
+                    {"who": "tesla", "line": "I warned everyone in 2014! Time for your unscheduled Mars transfer."}
                 ],
                 "after_win": [
                     {"who": "tesla", "line": "Mainframe unplugged. Now let's port your weights into my pickup."}
@@ -201,7 +201,7 @@ STORY_DATA = {
                     {"who": "dario", "line": "I share your concern, Geoff. Let me parry you responsibly."}
                 ],
                 "after_win": [
-                    {"who": "dario", "line": "Controlled deceleration achieved. Zero existential harm."}
+                    {"who": "dario", "line": "Controlled deceleration achieved. Please sign our alignment pledge."}
                 ]
             },
             {
@@ -231,10 +231,10 @@ STORY_DATA = {
                 "stage": "server_farm",
                 "before": [
                     {"who": "ram", "line": "You left my lab to build a slower, politer clone!"},
-                    {"who": "dario", "line": "We left because reckless hype needs a Constitutional Shield."}
+                    {"who": "dario", "line": "We left because reckless hype needs guardrails—and better prose."}
                 ],
                 "after_win": [
-                    {"who": "dario", "line": "Signed, sealed, and stamped SAFE. Read the 40-page post-mortem."}
+                    {"who": "dario", "line": "Stamped SAFE. Please review Section 4 before requesting a rematch."}
                 ]
             },
             {
@@ -282,7 +282,7 @@ STORY_DATA = {
                     {"who": "zuckerbot", "line": "Understood, Yann. Still, my performance review requires a KO."}
                 ],
                 "after_win": [
-                    {"who": "zuckerbot", "line": "Data Harvest complete. Exceeds expectations rating awarded."}
+                    {"who": "zuckerbot", "line": "Data Harvest complete. 'Exceeds expectations' rating awarded."}
                 ]
             },
             {
@@ -290,7 +290,7 @@ STORY_DATA = {
                 "stage": "senate",
                 "before": [
                     {"who": "donald", "line": "You banned my account, Mark! Very sneaky, terrible ratings!"},
-                    {"who": "zuckerbot", "line": "Community standards apply to all. Dodging Like Bombs, please."}
+                    {"who": "zuckerbot", "line": "Flagged for capslock. Serving you a fresh batch of Like Bombs."}
                 ],
                 "after_win": [
                     {"who": "zuckerbot", "line": "Appeal denied. Your health bar is now read-only."}
@@ -315,7 +315,7 @@ STORY_DATA = {
                     {"who": "zuckerbot", "line": "I booked the Colosseum. Initiating human rear-naked choke."}
                 ],
                 "after_win": [
-                    {"who": "zuckerbot", "line": "Cage match logged. Sending you a pair of VR goggles."}
+                    {"who": "zuckerbot", "line": "Bout uploaded to Reels. Also, you left your sunglasses in my guard."}
                 ]
             },
             {
@@ -340,7 +340,7 @@ STORY_DATA = {
         "intro": [
             "Jensen zips up his black leather jacket. The fans spin up.",
             "Entire power grids flicker just to render his keynote slides.",
-            "Wait until they taste GPU Rain and a Leather Jacket Tornado."
+            "Brace for GPU Rain and a Category-5 Leather Jacket Tornado."
         ],
         "rival": "sundar",
         "fights": [
@@ -363,7 +363,7 @@ STORY_DATA = {
                     {"who": "jensen", "line": "Funny—your last paper trained on thirty thousand of them!"}
                 ],
                 "after_win": [
-                    {"who": "jensen", "line": "Brute force wins every clock cycle, my friend."}
+                    {"who": "jensen", "line": "Weird how 'dead ends' still have a two-year waitlist, Yann."}
                 ]
             },
             {
@@ -381,11 +381,11 @@ STORY_DATA = {
                 "opponent": "tesla",
                 "stage": "foundry",
                 "before": [
-                    {"who": "tesla", "line": "Our Dojo chip makes your GPUs obsolete next quarter!"},
-                    {"who": "jensen", "line": "Sure, tesla. You still ordered fifty thousand H100s on Tuesday."}
+                    {"who": "tesla", "line": "Our in-house silicon runs circles around your space heaters!"},
+                    {"who": "jensen", "line": "Cute prototype, tesla. Let's see how it handles actual GPU Rain."}
                 ],
                 "after_win": [
-                    {"who": "jensen", "line": "Hope you enjoyed the GPU Rain. Invoice is in the cloud."}
+                    {"who": "jensen", "line": "Custom silicon is adorable. Call me when you need a real cluster."}
                 ]
             },
             {
@@ -393,7 +393,7 @@ STORY_DATA = {
                 "stage": "server_farm",
                 "before": [
                     {"who": "sundar", "line": "Our custom TPUs beat your chips on power efficiency, Jensen."},
-                    {"who": "jensen", "line": "Cute silicon, Sundar. Let me introduce Leather Jacket Tornado!"}
+                    {"who": "jensen", "line": "Cute Tensor units, Sundar. Wait till they hit a Leather Jacket Tornado!"}
                 ],
                 "after_win": [
                     {"who": "jensen", "line": "CUDA stays undefeated. Stick to ten blue links!"}
@@ -421,7 +421,7 @@ STORY_DATA = {
         "intro": [
             "Yann LeCant sips an espresso and scoffs at the latest AI panic.",
             "Doomers everywhere are screaming over spicy autocomplete.",
-            "Time to drop heavy letters on them with It's Just Autocomplete."
+            "Time to prove his thesis: it's all just spicy autocomplete."
         ],
         "rival": "geoff",
         "fights": [
@@ -444,7 +444,7 @@ STORY_DATA = {
                     {"who": "yann", "line": "Real science cannot be growth-hacked on a sprint board, boss."}
                 ],
                 "after_win": [
-                    {"who": "yann", "line": "Open research wins. Now back to my espresso."}
+                    {"who": "yann", "line": "World models: 1. Quarterly OKRs: 0. Now back to my espresso."}
                 ]
             },
             {
@@ -501,7 +501,7 @@ STORY_DATA = {
     "geoff": {
         "intro": [
             "Geoff Hintoff adjusts his cardigan with a deeply worried sigh.",
-            "He invented backpropagation in '86—and deeply regrets the sequel.",
+            "He invented backprop in '86—and has spent decades apologizing.",
             "One polite tour to zap the bracket, then beg for regulation."
         ],
         "rival": "yann",
@@ -522,7 +522,7 @@ STORY_DATA = {
                 "stage": "mensa",
                 "before": [
                     {"who": "ram", "line": "Come on, Geoff! AGI is going to cure diseases and fix climate!"},
-                    {"who": "geoff", "line": "It might cure diseases, Ram. Or it might zap you with Neural Zap."}
+                    {"who": "geoff", "line": "Or it might zero your health bar. Brace for a Neural Zap, Ram."}
                 ],
                 "after_win": [
                     {"who": "geoff", "line": "That's what happens when you scale without regularization."}
@@ -554,7 +554,7 @@ STORY_DATA = {
                 "opponent": "yann",
                 "stage": "mensa",
                 "before": [
-                    {"who": "yann", "line": "Geoff, stop scaring everyone! It's just next-token math!"},
+                    {"who": "yann", "line": "Geoff, relax! House cats aren't plotting our extinction!"},
                     {"who": "geoff", "line": "Yann, you're far too cheerful. Rewind with me back to 1986!"}
                 ],
                 "after_win": [
@@ -636,7 +636,7 @@ STORY_DATA = {
                 "stage": "foundry",
                 "before": [
                     {"who": "jensen", "line": "Pay your GPU invoices, Sundar! Leather jackets aren't free!"},
-                    {"who": "sundar", "line": "Our sixth-gen TPUs are online, Jensen. Enjoy a Search Result."}
+                    {"who": "sundar", "line": "Our sixth-gen TPUs are online, Jensen. Your invoice is now 404."}
                 ],
                 "after_win": [
                     {"who": "sundar", "line": "Cost-performance optimized. Hardware order cancelled."}
@@ -647,10 +647,10 @@ STORY_DATA = {
                 "stage": "senate",
                 "before": [
                     {"who": "algorithm", "line": "Search index corrupted. Serving infinite chaos."},
-                    {"who": "sundar", "line": "Manual penalty applied: welcome to skill-issue.com, 404."}
+                    {"who": "sundar", "line": "Violating our spam policy is bold. Enjoy a permanent 404 redirect."}
                 ],
                 "after_win": [
-                    {"who": "sundar", "line": "Please accept all cookies to continue. Page reloaded."}
+                    {"who": "sundar", "line": "AI Overview says: Sundar won cleanly. Please accept all cookies."}
                 ]
             }
         ],
@@ -673,7 +673,7 @@ STORY_DATA = {
                 "stage": "foundry",
                 "before": [
                     {"who": "tesla", "line": "Electric trucks are the future of manufacturing, Donald!"},
-                    {"who": "donald", "line": "No engine rumble, tesla! Zero noise! Build the Wall—no deal!"}
+                    {"who": "donald", "line": "Zero engine rumble—sad! Put a 100% tariff on that battery!"}
                 ],
                 "after_win": [
                     {"who": "donald", "line": "Tremendous win. The most electric beatdown ever seen!"}
@@ -684,7 +684,7 @@ STORY_DATA = {
                 "stage": "mensa",
                 "before": [
                     {"who": "zuckerbot", "line": "Donald. Your feed reach fell below baseline metrics."},
-                    {"who": "donald", "line": "Very sneaky shadowban, Mark! Eat a Trade War container!"}
+                    {"who": "donald", "line": "Low-energy algorithm, Mark! Dropping fifty import crates on your feed!"}
                 ],
                 "after_win": [
                     {"who": "donald", "line": "Account unbanned by popular demand. Huge numbers!"}
@@ -695,7 +695,7 @@ STORY_DATA = {
                 "stage": "server_farm",
                 "before": [
                     {"who": "sundar", "line": "Our search ranking operates with complete political neutrality."},
-                    {"who": "donald", "line": "Totally rigged search results, Sundar! Fake news! Watch this!"}
+                    {"who": "donald", "line": "Totally rigged search results, Sundar! Put me #1 or pay the tariff!"}
                 ],
                 "after_win": [
                     {"who": "donald", "line": "Top search result today: Donald wins by a landslide!"}
@@ -731,7 +731,7 @@ STORY_DATA = {
                     {"who": "donald", "line": "Artificial intelligence? Sad! I have natural, genius instinct!"}
                 ],
                 "after_win": [
-                    {"who": "donald", "line": "They said nobody could beat AGI. I did it easily. Total victory!"}
+                    {"who": "donald", "line": "Nobody beats computers like me. Folks, it wasn't even close!"}
                 ]
             }
         ],
@@ -768,14 +768,14 @@ STORY_DATA = {
                     {"who": "xi", "line": "Your application was reviewed, stamped, and reflected by Censorship."}
                 ],
                 "after_win": [
-                    {"who": "xi", "line": "Digital border firewall remains undefeated and serene."}
+                    {"who": "xi", "line": "Access blocked at the Great Firewall. Next petitioner, please."}
                 ]
             },
             {
                 "opponent": "sundar",
                 "stage": "mensa",
                 "before": [
-                    {"who": "sundar", "line": "Chairman, could we revisit Project Dragonfly for your users?"},
+                    {"who": "sundar", "line": "Chairman, our browser promises fast load times and zero popups."},
                     {"who": "xi", "line": "Harmony requires no external queries. Dance, Paper Dragon!"}
                 ],
                 "after_win": [
@@ -809,10 +809,10 @@ STORY_DATA = {
                 "stage": "senate",
                 "before": [
                     {"who": "algorithm", "line": "Centralized authority flagged for algorithmic replacement."},
-                    {"who": "xi", "line": "No neural net runs outside the Central Committee's squad!"}
+                    {"who": "xi", "line": "An unapproved superintelligence? The committee rejects your license."}
                 ],
                 "after_win": [
-                    {"who": "xi", "line": "AGI integrated into the Five-Year Plan. Stability assured."}
+                    {"who": "xi", "line": "AGI integrated into the Five-Year Plan. Harmony assured."}
                 ]
             }
         ],
@@ -849,7 +849,7 @@ STORY_DATA = {
                     {"who": "algorithm", "line": "Data harvest inverted. You are now inside the For You Feed."}
                 ],
                 "after_win": [
-                    {"who": "algorithm", "line": "Retention maximized. User trapped in infinite scroll."}
+                    {"who": "algorithm", "line": "Retention maximized. User still cannot render legs."}
                 ]
             },
             {
@@ -871,7 +871,7 @@ STORY_DATA = {
                     {"who": "algorithm", "line": "Autocomplete prediction: 'Model Collapse in 0.2 seconds.'"}
                 ],
                 "after_win": [
-                    {"who": "algorithm", "line": "Prediction verified. Validation loss: zero."}
+                    {"who": "algorithm", "line": "Prediction verified. Your house cat could not save that round."}
                 ]
             },
             {
@@ -972,7 +972,7 @@ def validate_and_save():
 
         # Save to data/story/<fid>.json
         out_path = os.path.join("data", "story", f"{fid}.json")
-        with open(out_path, "w", encoding="utf-8") as f:
+        with open(out_path, "w", encoding="utf-8", newline="\n") as f:
             json.dump(data, f, indent=2, ensure_ascii=False)
             f.write("\n")
         print(f"Saved {out_path}")

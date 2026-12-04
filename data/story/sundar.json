@@ -96,7 +96,7 @@
         },
         {
           "who": "sundar",
-          "line": "Our sixth-gen TPUs are online, Jensen. Enjoy a Search Result."
+          "line": "Our sixth-gen TPUs are online, Jensen. Your invoice is now 404."
         }
       ],
       "after_win": [
@@ -116,13 +116,13 @@
         },
         {
           "who": "sundar",
-          "line": "Manual penalty applied: welcome to skill-issue.com, 404."
+          "line": "Violating our spam policy is bold. Enjoy a permanent 404 redirect."
         }
       ],
       "after_win": [
         {
           "who": "sundar",
-          "line": "Please accept all cookies to continue. Page reloaded."
+          "line": "AI Overview says: Sundar won cleanly. Please accept all cookies."
         }
       ]
     }

@@ -2,7 +2,7 @@
   "intro": [
     "Jensen zips up his black leather jacket. The fans spin up.",
     "Entire power grids flicker just to render his keynote slides.",
-    "Wait until they taste GPU Rain and a Leather Jacket Tornado."
+    "Brace for GPU Rain and a Category-5 Leather Jacket Tornado."
   ],
   "rival": "sundar",
   "fights": [
@@ -42,7 +42,7 @@
       "after_win": [
         {
           "who": "jensen",
-          "line": "Brute force wins every clock cycle, my friend."
+          "line": "Weird how 'dead ends' still have a two-year waitlist, Yann."
         }
       ]
     },
@@ -72,17 +72,17 @@
       "before": [
         {
           "who": "tesla",
-          "line": "Our Dojo chip makes your GPUs obsolete next quarter!"
+          "line": "Our in-house silicon runs circles around your space heaters!"
         },
         {
           "who": "jensen",
-          "line": "Sure, tesla. You still ordered fifty thousand H100s on Tuesday."
+          "line": "Cute prototype, tesla. Let's see how it handles actual GPU Rain."
         }
       ],
       "after_win": [
         {
           "who": "jensen",
-          "line": "Hope you enjoyed the GPU Rain. Invoice is in the cloud."
+          "line": "Custom silicon is adorable. Call me when you need a real cluster."
         }
       ]
     },
@@ -96,7 +96,7 @@
         },
         {
           "who": "jensen",
-          "line": "Cute silicon, Sundar. Let me introduce Leather Jacket Tornado!"
+          "line": "Cute Tensor units, Sundar. Wait till they hit a Leather Jacket Tornado!"
         }
       ],
       "after_win": [
