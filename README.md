@@ -21,11 +21,14 @@ New to the game? Read the [Player FAQ](docs/FAQ.md).
 
 | | |
 |---|---|
-| ![Title](docs/screenshots/title.jpg) | ![Main menu](docs/screenshots/main_menu.jpg) |
-| ![Character select](docs/screenshots/character_select.jpg) | ![Stage select](docs/screenshots/stage_select.jpg) |
-| ![Server Farm](docs/screenshots/server_farm.jpg) | ![Mensa](docs/screenshots/mensa.jpg) |
-| ![Senate Hearing Room](docs/screenshots/senate.jpg) | ![Super](docs/screenshots/super.jpg) |
-| ![Geoff's super](docs/screenshots/super_geoff.jpg) | |
+| ![Title screen](docs/screenshots/title.jpg) | ![Character select](docs/screenshots/character_select.jpg) |
+| *Eleven parody personas enter; only one gets Series B.* | *Dario Amoday: counters first, cites his constitution second.* |
+| ![Stage select](docs/screenshots/stage_select.jpg) | ![VS loading card](docs/screenshots/loading_vs.jpg) |
+| *Four arenas, including a billion-dollar cleanroom laser you shouldn't lean on.* | *Jensen Wong vs. Sundar Pickai, plus Senate hearing etiquette tips.* |
+| ![Fight in Mensa](docs/screenshots/fight_mensa.jpg) | ![Leather Jacket Tornado](docs/screenshots/super_jacket_tornado.jpg) |
+| *Peer review in the campus cafeteria: Reviewer Two strikes hard.* | *The more you buy, the more you spin (0% discounts).* |
+| ![1986 Backpropagation](docs/screenshots/super_lecture_hall.jpg) | ![Tesla Man victory on Mars](docs/screenshots/victory_tesla.jpg) |
+| *Sent back to 1986 for a mandatory backpropagation refresher.* | *420x secured: first principles say the GPUs fit on the rocket.* |
 
 ## Roster
 
