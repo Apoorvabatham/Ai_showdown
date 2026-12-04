@@ -23,9 +23,16 @@ AI Showdown is a parody 2-player 3D fighting game where caricatures of AI-indust
 
 ## Screenshots
 
-| Title | Character Select (Dario) | Fight (Senate) | Super (Tariff Stamp) | Victory (Xi) |
-|---|---|---|---|---|
-| ![Title](docs/screenshots/title.jpg) | ![Character Select](docs/screenshots/character_select.jpg) | ![Fight](docs/screenshots/senate.jpg) | ![Super](docs/screenshots/super.jpg) | ![Victory](docs/screenshots/super_geoff.jpg) |
+| | |
+|---|---|
+| ![Title screen](docs/screenshots/title.jpg) | ![Character Select](docs/screenshots/character_select.jpg) |
+| *Title screen: all 11 fighters lined up to settle the future of AI.* | *Character Select: Dario Amoday's bio, stats and one-button moves.* |
+| ![Stage Select](docs/screenshots/stage_select.jpg) | ![VS Loading Card](docs/screenshots/loading_vs.jpg) |
+| *Stage Select: Server Farm, Mensa, Senate Hearing Room and GPU Foundry.* | *VS loading card: Jensen Wong vs. Sundar Pickai on Server Farm.* |
+| ![Fight in Mensa](docs/screenshots/fight_mensa.jpg) | ![Super: Leather Jacket Tornado](docs/screenshots/super_jacket_tornado.jpg) |
+| *Fight (Mensa): flying kick meets campus-cafeteria hecklers.* | *Super (Leather Jacket Tornado): 1000x faster, 0% discounts, sold out forever.* |
+| ![Super: 1986 Backpropagation](docs/screenshots/super_lecture_hall.jpg) | ![Victory on Mars](docs/screenshots/victory_tesla.jpg) |
+| *Super (1986 Backpropagation): an unskippable neural-network lecture.* | *Victory (Mars): Tesla Man plants the Occupy Mars flag (420x secured).* |
 
 ## Credits
 
