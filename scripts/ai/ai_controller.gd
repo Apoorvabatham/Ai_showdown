@@ -115,6 +115,16 @@ const PERSONALITIES := {
 }
 ## AI Showdown fighters that diverged from their kit (tools/showdown_movesets.gd).
 const SHOWDOWN_PERSONALITIES := {
+	# Rhea's rushdown with a little more guard (block -0.1 -> -0.05): at -0.1 the CPU ate
+	# almost every Constitutional Shield super a counter-fighter threw out (C41: tesla vs
+	# Dario 28/72 over 32 matches; Dario's super connected ~75% of the time).
+	&"tesla": {
+		name = "Aggressive", blurb = "sprints straight into your personal space and never reads the room", preferred_range = 0.9,
+		aggression = 0.25, block = -0.05, punish = 0.0, anti_air = -0.1,
+		rising_anti_air = 0.5, pressure = 0.75, far_punish = 0.3,
+		weights = {rush = 2.0, dash = 2.4, jump = 1.6, throw = 1.8, string = 1.5,
+			sidestep = 0.6, wait = 0.3, retreat = 0.2, approach = 1.8},
+	},
 	&"xi": {
 		name = "Fortress", blurb = "claims the middle of the stage, bounces your shots back, and escorts you to the wall", preferred_range = 1.8,
 		aggression = 0.0, block = 0.15, punish = 0.15, anti_air = 0.2,

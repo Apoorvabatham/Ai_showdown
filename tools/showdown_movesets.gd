@@ -231,6 +231,9 @@ const MOVESETS := {
 			# Super finisher: exponential Scaling Law curve off the chart.
 			hagupit_finish = {cinematic = &"scaling_law", cinematic_ticks = 270, super_fx = &"scaling_law"},
 			hagupit_max = {cinematic = &"scaling_law", cinematic_ticks = 270, super_fx = &"scaling_law"},
+			# Funding Round Rush is his way in, but blocked it handed Sundar & co. a free
+			# uppercut (C41: Ram 43% overall, 31% vs Sundar). One frame quicker to recover.
+			bagyo_rush = {recovery = 21},
 		},
 		add = {
 			# Power move: money bags rain from the sky ("Funding Round").
