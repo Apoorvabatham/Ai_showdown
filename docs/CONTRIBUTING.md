@@ -713,11 +713,11 @@ If in doubt, leave it out; maintainers may ask for lines to be changed or remove
    **7. captures** – (skipped if `-SkipCaptures` is passed) `tools/capture_screens.gd`
    windowed, GPUs only; new JPGs are restored if `docs/review/qa/` was clean.
 
-   If any step fails, the gate stops with `RELEASE GATE: FAIL`; only a fully green run
+   Every step runs and is listed with OK or FAIL; any failure ends with `RELEASE GATE: FAIL`, and only a fully green run
    prints `RELEASE GATE: OK`.
 
 2. **Text-length tests** – crowd dialogue lines must be ≤ 32 characters and loading tips
-   must be ≤ 110 characters.  These are checked by `scores_text_length_tests()` in
+   must be ≤ 110 characters.  These are checked by `text_limit_tests()` in
    `tests/sim_test.gd`.
 
 3. **Godot runner** – always run Godot through `C:\Users\batha\.local\bin\godot-q.cmd`
