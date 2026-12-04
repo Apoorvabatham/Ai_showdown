@@ -6,7 +6,7 @@ extends CanvasLayer
 
 signal closed
 
-const HINT := "Press any button to start"
+const HINT := "Press any button to continue"
 const ROW_NAMES := ["Move", "Punch / Kick", "Power", "Super", "Block", "Sidestep"]
 
 var _closed := false
@@ -57,7 +57,7 @@ func _build() -> void:
 	box.add_child(title)
 
 	var subtitle := Label.new()
-	subtitle.text = "A quick look at the controls before your first fight."
+	subtitle.text = "A quick look at the controls—no combos to memorise."
 	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	subtitle.add_theme_font_size_override("font_size", 24)
 	subtitle.add_theme_color_override("font_color", Color(0.78, 0.82, 0.9))
@@ -109,13 +109,13 @@ func _rows() -> Dictionary:
 		InputSetup.pad_name(b.lp.pad), InputSetup.pad_name(b.hp.pad),
 		InputSetup.pad_name(b.lk.pad), InputSetup.pad_name(b.hk.pad)]
 	return {
-		"Move": "%s   /   Left stick" % move,
+		"Move": "%s   /   Left Stick" % move,
 		"Punch / Kick": "%s   /   %s" % [punches, pad_punches],
-		"Power": "%s   /   %s    (add forward, back or down for other specials)" % [
+		"Power": "%s   /   %s    (add Forward, Back or Down for more Power moves)" % [
 			InputSetup.key_name(b.power.key), InputSetup.pad_name(b.power.pad)],
 		"Super": "%s   /   %s    (when the SUPER meter is full)" % [
 			InputSetup.key_name(b.super.key), InputSetup.pad_name(b.super.pad)],
-		"Block": "Hold back",
+		"Block": "Hold Back",
 		"Sidestep": "%s   /   %s" % [InputSetup.key_name(b.sidestep.key), InputSetup.pad_name(b.sidestep.pad)],
 	}
 

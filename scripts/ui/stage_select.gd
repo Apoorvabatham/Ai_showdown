@@ -40,7 +40,7 @@ func _ready() -> void:
 	row.add_theme_constant_override("separation", CARD_GAP)
 	column.add_child(row)
 	var entries: Array = GameState.stages.duplicate()
-	entries.append({path = "", name = "Random", thumb = "", blurb = "Let fate decide."})
+	entries.append({path = "", name = "Random", thumb = "", blurb = "Let the algorithm decide."})
 	# Cards shrink to fit however many stages there are (16:9 thumbnails).
 	var available := get_viewport_rect().size.x - 80.0 - CARD_GAP * (entries.size() - 1)
 	var width := minf(MAX_CARD_WIDTH, available / entries.size() - 8.0)

@@ -221,7 +221,7 @@ func _update_hint() -> void:
 	if _delete_armed >= 0 and _delete_armed == index:
 		_hint.text = "Press Delete / X again to delete this replay"
 		return
-	var keep := "Unkeep" if index >= 0 and replays[index].kept() else "Keep"
+	var keep := "unkeep" if index >= 0 and replays[index].kept() else "keep"
 	_hint.text = "Enter / A watch  ·  K / Y %s  ·  Delete / X delete  ·  Esc / B return   (the newest %d unkept replays are saved)" % [
 		keep, Replay.MAX_UNKEPT]
 

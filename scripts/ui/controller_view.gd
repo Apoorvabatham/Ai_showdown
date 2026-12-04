@@ -144,7 +144,7 @@ func _draw_callouts(font: Font) -> void:
 		draw_line(from, move_end, Color(TEXT_COLOR, 0.6), 2.0, true)
 	draw_circle(move_end, 4, TEXT_COLOR)
 	_callout_text(font, "Move / Jump / Crouch", move_end, false, TEXT_COLOR)
-	var hint := "Start: pause   ·   Back: training menu"
+	var hint := "Start: Pause   ·   Back: Training Menu"
 	var hw := font.get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x
 	draw_string(font, Vector2((SIZE.x - hw) / 2.0, SIZE.y - 14), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(0.55, 0.57, 0.63))
 

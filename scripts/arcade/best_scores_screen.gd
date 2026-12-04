@@ -65,7 +65,7 @@ func _ready() -> void:
 		line.add_child(portrait)
 		line.add_child(_cell(character.display_name.to_upper(), 26, Color.WHITE, NAME_WIDTH, HORIZONTAL_ALIGNMENT_LEFT))
 		if score == 0:
-			line.add_child(_cell("no clear yet", 22, Color(0.5, 0.52, 0.58), 190 * COLUMNS.size()))
+			line.add_child(_cell("No clear yet", 22, Color(0.5, 0.52, 0.58), 190 * COLUMNS.size()))
 		else:
 			var stages := "%d / %d" % [run.stages, GameState.roster.size()] if run.has("stages") else "—"
 			if run.get("cleared", false):

@@ -80,7 +80,7 @@ func _build() -> void:
 	list.add_child(_label(DISCLAIMER, 22, Color(0.78, 0.8, 0.86), HORIZONTAL_ALIGNMENT_CENTER))
 	list.add_child(_gap(18))
 	list.add_child(_heading("ASSET CREDITS"))
-	list.add_child(_label("What  —  Source  —  Licence", 20, Color(0.6, 0.64, 0.72), HORIZONTAL_ALIGNMENT_CENTER))
+	list.add_child(_label("What  —  Source  —  License", 20, Color(0.6, 0.64, 0.72), HORIZONTAL_ALIGNMENT_CENTER))
 	for line in asset_credit_lines():
 		list.add_child(_label(line, 20, Color(0.82, 0.84, 0.9)))
 		list.add_child(_gap(4))

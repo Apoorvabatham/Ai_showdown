@@ -84,7 +84,7 @@ func _ready() -> void:
 	reset.pressed.connect(func() -> void:
 		InputSetup.reset_player(_player)
 		Settings.save_settings()
-		_status.text = "Player %s controls reset" % _player.substr(1)
+		_status.text = "Player %s controls reset." % _player.substr(1)
 		_refresh())
 	buttons.add_child(reset)
 	var back := _button("Back", 26, Vector2(220, 56))
@@ -127,7 +127,7 @@ func _refresh() -> void:
 		if binding.has("pad"):
 			_list.add_child(_binding_button(action, "pad", InputSetup.pad_name(binding.pad)))
 		else:
-			_list.add_child(_label("D-pad / stick", 22, Color(0.5, 0.52, 0.58), HORIZONTAL_ALIGNMENT_CENTER))
+			_list.add_child(_label("D-Pad / Stick", 22, Color(0.5, 0.52, 0.58), HORIZONTAL_ALIGNMENT_CENTER))
 		if action == focused_action:
 			var target: Button = key if focused_kind == "key" else _list.get_child(_list.get_child_count() - 1) as Button
 			if target:
