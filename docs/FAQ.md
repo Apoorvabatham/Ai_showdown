@@ -4,6 +4,10 @@ Short answers to the questions players ask most. For the full guide, see the
 [player's manual](../dist/manual.html) or the controls table in the
 [README](../README.md#controls).
 
+## Having issues?
+
+See the [Troubleshooting guide](../TROUBLESHOOTING.md).
+
 ## How do I play?
 
 Pick a mode from the main menu and start fighting: lower your opponent's health bar
