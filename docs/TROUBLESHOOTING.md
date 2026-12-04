@@ -81,7 +81,7 @@ Settings are persisted to `user://settings.cfg` alongside the graphics and displ
 
 If you find a bug, please report it on the GitHub Issues page:
 
-<https://github.com/clintcan/3d-fighter/issues>
+<https://github.com/Apoorvabatham/Ai_showdown/issues>
 
 The project is a fork of [clintcan/3d-fighter](https://github.com/clintcan/3d-fighter). Include the game version (`0.10.3`, shown in the title screen or via `project.godot`), your operating system, graphics renderer, and steps to reproduce.
 
