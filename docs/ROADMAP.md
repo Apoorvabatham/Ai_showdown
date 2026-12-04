@@ -1,11 +1,19 @@
 # AI Showdown: roadmap (season 2)
 
-The design for the next big round of work: unique movesets, supers that do what their names
-say, living and realistic stages, a real AGI boss, and Story mode. The **task board** that splits
-this work between agents is [TASKS.md](TASKS.md). Read [HANDOFF.md](HANDOFF.md) first for setup,
-traps and the likeness rules.
+The big round of work — unique movesets, supers that do what their names say, living and
+realistic stages, a real AGI boss, and Story mode — is **built and merged**; each section below
+carries its status. The **task board** that split this work between agents is
+[TASKS.md](TASKS.md). Read [HANDOFF.md](HANDOFF.md) first for setup, traps and the likeness
+rules.
 
 AI Showdown is a **fun parody project** with no deadline. Quality beats speed.
+
+## Next
+
+1. **0.11.0 release build** — cut the release build, then smoke and determinism check.
+2. **Final balance check (Donald)** — one last `tools/balance_sim.gd` pass, Donald first.
+3. **Final screenshot QA** — fresh captures of every screen, stage and scene.
+4. **Xi likeness round 2** — waiting on owner approval of `docs/review/likeness/xi_round2.png`.
 
 ## 0. Principles
 
@@ -20,11 +28,16 @@ AI Showdown is a **fun parody project** with no deadline. Quality beats speed.
 4. **The likeness pass is a must.** Fighter looks are approved one by one by the owner
    (HANDOFF §2–§3). Gameplay work never touches looks.
 5. **One owner per file** (see TASKS.md §2), so agents can work in parallel without conflicts.
+6. **Just power and super.** Combos, cancels and combo trials were dropped on purpose (owner,
+   2026): a fighter has a Power move and a Super, and no combo system. See "Ideas / not planned".
 
 ## 1. Unique movesets
 
-Today 11 fighters run on 8 kits, and four pairs play the same. Every fighter gets an identity.
-The engine features each design needs are listed in §1.3.
+**Status: done.** Every fighter now has its own identity. The per-fighter moveset system (C1) and
+the engine features in §1.3 (C2) are in; Sundar, Donald, Xi and the AGI boss have their own kits
+(C3–C6); and fighting-style animation clips are wired in for the styled fighters (O6). The 11
+fighters no longer fall into four identical pairs. The engine features each design needs are
+listed in §1.3.
 
 ### 1.1 Who plays how
 
@@ -63,7 +76,7 @@ Inputs: 236 = quarter-circle forward, 214 = quarter-circle back, 623 = dragon pu
 - Super **Shower of Tariffs**: tariff papers rain across the screen (multi-hit, chip).
 
 **Mark Zuckerbot (Fast grappler).** HP 1000, fast walk.
-- 214K **Move Fast**: low-profile dash that can cancel into a grab.
+- 214K **Move Fast**: low-profile dash that sets up a grab.
 - 623P **Pivot to Video**: spinning lariat.
 - 63214P **Data Harvest Slam**: command grab that **steals 25% super meter**.
 - Super **Metaverse Trap**: grab that pulls the opponent into a VR world (cinematic).
@@ -97,13 +110,16 @@ New `MoveData` fields (all simulation, all in saved state):
 | Meter drain | `drain_meter` | Zuckerbot |
 | Super FX id | `super_fx` (StringName) | every super (cosmetic hook, §2) |
 
-Per-fighter moves: today `tools/build_showdown_roster.gd` copies the kit and only renames.
-New: **`tools/showdown_movesets.gd`** holds per-fighter overrides (`replace`, `add`, `remove`,
-field tweaks, stats) so a fighter can diverge from its kit. CPU personality
-(`AIController.PERSONALITIES`), showcase routines get per-fighter entries
-that fall back to the kit.
+Per-fighter moves: **done.** `tools/build_showdown_roster.gd` used to copy the kit and only
+rename; now **`tools/showdown_movesets.gd`** holds per-fighter overrides (`replace`, `add`,
+`remove`, field tweaks, stats) so a fighter can diverge from its kit. CPU personality
+(`AIController.PERSONALITIES`) and the showcase routines get per-fighter entries that fall back
+to the kit.
 
 ## 2. Power moves, super scenes and victory scenes (owner-approved structure)
+
+**Status: done.** Power moves, super scenes and victory scenes are built and merged for all 11
+fighters, with props (O2/O7), set dressing (G8/G9) and polish rounds.
 
 Every fighter gets (owner decision, Nov 2026):
 1. **Their own fighting style**: different punches, kicks and movement (new animations, §6).
@@ -146,6 +162,10 @@ How it is built (Claude, C7–C8):
 
 ## 3. Living, realistic stages
 
+**Status: done.** The stage-life framework (C9), crowd content and voices (G4/G6), stage sounds
+(G5), NPC models and shoes (O3/O8), and the realism and lighting passes (G2/G3/G10/G12) are all
+merged.
+
 Every stage gets **people who react** and **events**, plus a realism pass (lighting, materials,
 real props).
 
@@ -154,7 +174,7 @@ real props).
 - `StageActor`: an NPC on the real fighter body with an outfit and the UAL clips
   (`Sitting_Idle`, `Sitting_Talking`, `Idle_Talking`, `Yes`, `Idle_No`, `Dance`, `Interact`...).
 - `StageCrowd`: places actors from stage markers and drives reactions from fight signals
-  (hit, big combo, wall splat, super, KO, round start/end).
+  (hit, big hit, wall splat, super, KO, round start/end).
 - `ShoutBubble`: speech bubbles (Label3D) with per-stage lines, plus crowd sounds.
 - `StageEvent`: scripted moments (gavel bang, food fight, camera-flash burst, spark shower).
 - Budget: ~10–20 animated actors per stage, cheap instanced crowd further back.
@@ -166,12 +186,15 @@ real props).
 | **Mensa** | Students at tables (eat, chat, stand and cheer, bang trays), a cook behind the counter, a cashier | Trays and food fly on a KO, students stand on tables during supers | Real tables/trays/food models, tiled PBR floor, warm fluorescent lighting, window light |
 | **Senate Hearing Room** | Committee chair with gavel, senators on the dais, a stenographer, press with cameras, gallery audience | "Order! Order!" + gavel on KO and big hits, camera-flash bursts on supers, senators stand up | Wood panelling, carpet, flags, nameplates, microphones, chandelier light |
 | **GPU Foundry** | Bunny-suit technicians, an engineer at a console | Welding/laser sparks, robot arms move wafers, alarms on supers, AGV carts | Glossy cleanroom floor, yellow litho lighting, real machinery models, haze |
-| **Server Farm** | Sysadmins with laptops, a drone | Sparks on wall hits, rack LEDs pulse with combos, steam vents, cooling leak on KO | Blinking racks, night skyline, rain/fog option, cable trays |
+| **Server Farm** | Sysadmins with laptops, a drone | Sparks on wall hits, rack LEDs pulse with hits, steam vents, cooling leak on KO | Blinking racks, night skyline, rain/fog option, cable trays |
 
 Shouts are **speech bubbles and spoken voice lines** (offline TTS, task G6), plus crowd
 sounds.
 
 ## 4. AGI, the final boss
+
+**Status: done.** The own kit (C6) and the three phases with rollback-safe mimicry (C10) are
+merged.
 
 - **Own kit** "trained on everyone": a projectile (from kenji), a command grab (valka), a
   reversal (lian), armour (aelia), a teleport (Sundar's), plus its super Engagement Loop.
@@ -184,6 +207,8 @@ sounds.
 
 ## 5. Modes
 
+**Status: done.** Story mode (C11) and 1v1 Quick Match (C12) are merged.
+
 - **Story mode.** Per fighter: an intro, 5 fights with pre-fight banter, a rival fight, AGI,
   an ending. Presentation: dialogue boxes with the existing portraits and cut-ins over the
   VS screen style (cheap, looks good). Script data in `data/story/<id>.json` (schema in
@@ -193,6 +218,9 @@ sounds.
 
 ## 6. Animations
 
+**Status: done for the styled fighters.** Per-fighter style clips (O6) are wired in for tesla,
+Donald, Sundar, Jensen, Zuckerbot and Xi; the rest reuse the shared fight library.
+
 - We have ~70 **unused** clips in `assets/animations/UAL1_Standard.glb` and `UAL2_Standard.glb`
   (Shield_Dash, Spell_Simple_Shoot, OverhandThrow, Sword_Heavy_Combo, Slide, NinjaJump,
   Idle_TalkingPhone, Dance, Yes / No, Sitting_*...).
@@ -201,9 +229,10 @@ sounds.
 - New per-fighter clips (fighting styles, power moves, super poses): **OpenCode**, in their
   own library `style/` (TASKS.md §3.6); Claude wires them into moves. NPC clips come straight
   from UAL.
-- More CC0 packs (Quaternius) may be added; Mixamo needs a manual download by the owner.
 
 ## 7. Order of work
+
+**Status: all steps done and merged.** Kept here as the record of the order the work landed in.
 
 1. Collaboration docs + per-fighter moveset system (C1, C2).
 2. Sundar → Donald → Xi → AGI movesets (C3–C6), one at a time, owner tests each.
@@ -211,3 +240,14 @@ sounds.
    time (C8), each design approved by the owner first; props from OpenCode (O2).
 4. Stage-life framework (C9); NPC models (O3); stage realism and dressing (G2–G4).
 5. AGI boss phases (C10). Story mode (C11 + G1).
+
+## 8. Ideas / not planned
+
+Dropped or parked on purpose; not on the way to 0.11.0.
+
+- **Combos, cancels and combo trials — not planned.** The game is "just power and super": one
+  Power move and one Super per fighter, no combo system (owner decision, 2026). Training is a
+  plain practice room with an input display, not a trial ladder.
+- **More CC0 animation packs (Quaternius), Mixamo clips.** May be added later; Mixamo needs a
+  manual download by the owner.
+- **Further likeness passes** beyond Xi round 2 (waiting on owner approval) are on request only.
