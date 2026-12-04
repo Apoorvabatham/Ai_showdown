@@ -2,7 +2,7 @@
   "intro": [
     "Yann LeCant sips an espresso and scoffs at the latest AI panic.",
     "Doomers everywhere are screaming over spicy autocomplete.",
-    "Time to drop heavy letters on them with It's Just Autocomplete."
+    "Time to prove his thesis: it's all just spicy autocomplete."
   ],
   "rival": "geoff",
   "fights": [
@@ -42,7 +42,7 @@
       "after_win": [
         {
           "who": "yann",
-          "line": "Open research wins. Now back to my espresso."
+          "line": "World models: 1. Quarterly OKRs: 0. Now back to my espresso."
         }
       ]
     },

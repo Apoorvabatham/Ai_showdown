@@ -42,7 +42,7 @@
       "after_win": [
         {
           "who": "xi",
-          "line": "Digital border firewall remains undefeated and serene."
+          "line": "Access blocked at the Great Firewall. Next petitioner, please."
         }
       ]
     },
@@ -52,7 +52,7 @@
       "before": [
         {
           "who": "sundar",
-          "line": "Chairman, could we revisit Project Dragonfly for your users?"
+          "line": "Chairman, our browser promises fast load times and zero popups."
         },
         {
           "who": "xi",
@@ -116,13 +116,13 @@
         },
         {
           "who": "xi",
-          "line": "No neural net runs outside the Central Committee's squad!"
+          "line": "An unapproved superintelligence? The committee rejects your license."
         }
       ],
       "after_win": [
         {
           "who": "xi",
-          "line": "AGI integrated into the Five-Year Plan. Stability assured."
+          "line": "AGI integrated into the Five-Year Plan. Harmony assured."
         }
       ]
     }

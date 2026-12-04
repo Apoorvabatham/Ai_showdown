@@ -1,7 +1,7 @@
 {
   "intro": [
     "Geoff Hintoff adjusts his cardigan with a deeply worried sigh.",
-    "He invented backpropagation in '86—and deeply regrets the sequel.",
+    "He invented backprop in '86—and has spent decades apologizing.",
     "One polite tour to zap the bracket, then beg for regulation."
   ],
   "rival": "yann",
@@ -36,7 +36,7 @@
         },
         {
           "who": "geoff",
-          "line": "It might cure diseases, Ram. Or it might zap you with Neural Zap."
+          "line": "Or it might zero your health bar. Brace for a Neural Zap, Ram."
         }
       ],
       "after_win": [
@@ -92,7 +92,7 @@
       "before": [
         {
           "who": "yann",
-          "line": "Geoff, stop scaring everyone! It's just next-token math!"
+          "line": "Geoff, relax! House cats aren't plotting our extinction!"
         },
         {
           "who": "geoff",

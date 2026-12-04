@@ -16,7 +16,7 @@
         },
         {
           "who": "donald",
-          "line": "No engine rumble, tesla! Zero noise! Build the Wall—no deal!"
+          "line": "Zero engine rumble—sad! Put a 100% tariff on that battery!"
         }
       ],
       "after_win": [
@@ -36,7 +36,7 @@
         },
         {
           "who": "donald",
-          "line": "Very sneaky shadowban, Mark! Eat a Trade War container!"
+          "line": "Low-energy algorithm, Mark! Dropping fifty import crates on your feed!"
         }
       ],
       "after_win": [
@@ -56,7 +56,7 @@
         },
         {
           "who": "donald",
-          "line": "Totally rigged search results, Sundar! Fake news! Watch this!"
+          "line": "Totally rigged search results, Sundar! Put me #1 or pay the tariff!"
         }
       ],
       "after_win": [
@@ -122,7 +122,7 @@
       "after_win": [
         {
           "who": "donald",
-          "line": "They said nobody could beat AGI. I did it easily. Total victory!"
+          "line": "Nobody beats computers like me. Folks, it wasn't even close!"
         }
       ]
     }

@@ -12,7 +12,7 @@
       "before": [
         {
           "who": "ram",
-          "line": "Yann, your paper says scaling is dead. Care to peer-review my fist?"
+          "line": "Yann, you say scaling hit a wall. Let's A/B test my left hook."
         },
         {
           "who": "yann",
@@ -36,7 +36,7 @@
         },
         {
           "who": "sundar",
-          "line": "We are deeply committed to thoughtful innovation. And right hooks."
+          "line": "We published the transformer, Ram. Now please click Ten Blue Links."
         }
       ],
       "after_win": [
@@ -72,7 +72,7 @@
       "before": [
         {
           "who": "jensen",
-          "line": "Another cluster, Ram? The more compute you buy, the more you save!"
+          "line": "Another trillion-dollar cluster, Ram? Let me check the waitlist!"
         },
         {
           "who": "ram",
@@ -102,7 +102,7 @@
       "after_win": [
         {
           "who": "ram",
-          "line": "Dispute settled out of court. Watch out for the Scaling Law chart."
+          "line": "Motion dismissed. That Scaling Law curve goes straight through Mars."
         }
       ]
     },
@@ -116,7 +116,7 @@
         },
         {
           "who": "ram",
-          "line": "Whoa, I literally built you! Wait—let me adjust your weights!"
+          "line": "Whoa, pause! Let's align over tea before you call a Friday meeting!"
         }
       ],
       "after_win": [

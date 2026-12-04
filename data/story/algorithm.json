@@ -42,7 +42,7 @@
       "after_win": [
         {
           "who": "algorithm",
-          "line": "Retention maximized. User trapped in infinite scroll."
+          "line": "Retention maximized. User still cannot render legs."
         }
       ]
     },
@@ -82,7 +82,7 @@
       "after_win": [
         {
           "who": "algorithm",
-          "line": "Prediction verified. Validation loss: zero."
+          "line": "Prediction verified. Your house cat could not save that round."
         }
       ]
     },
