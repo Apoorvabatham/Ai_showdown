@@ -7,7 +7,7 @@ A parody 2-player 3D fighting game in which caricatures of AI-industry public pe
 > **Parody. Not affiliated with or endorsed by any real person or company.**
 > The satire targets public personas and ideas only.
 
-New to the game? Read the [Player FAQ](docs/FAQ.md), the [Fighter Guide](docs/FIGHTERS.md) and the [Game Modes guide](docs/MODES.md).
+New to the game? Read the [Player FAQ](docs/FAQ.md), the [Fighter Guide](docs/FIGHTERS.md) and the [Game Modes guide](docs/MODES.md). Having issues? See the [Troubleshooting guide](docs/TROUBLESHOOTING.md).
 
 ## Features
 
