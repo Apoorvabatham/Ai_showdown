@@ -116,8 +116,7 @@ Third-party assets are CC0, except the "Aelia" character model (CC-BY, credited 
 | Super move and victory sounds (Tesla, Donald, Jensen, Zuckerbot, Sundar, Xi) | `assets/audio/supers/` | Generated for this project (`tools/build_audio_assets.py`) | — | CC0 1.0 (project original) |
 | Missing super-scene sounds & opening stings (Dario, Yann, Geoff, Ram, AGI) | `assets/audio/supers/` | Made by us (`tools/make_super_sounds.py`) | — | CC0 1.0 (project original) |
 | Announcer stingers (round start, fight, K.O., perfect, time up) | `assets/audio/announcer/` | Synthesized for this project (`tools/make_announcer_sfx.py`) | — | CC0 1.0 (project original) |
-| Inter / Inter Display fonts (Medium, SemiBold, Bold, Display ExtraBold, Display Black Italic) | `assets/fonts/Inter*.otf` | Rasmus Andersson | https://rsms.me/inter/ | SIL Open Font License 1.1 |
-| Permanent Marker font | `assets/fonts/PermanentMarker-Regular.ttf` | Font Diner / Google Fonts | https://fonts.google.com/specimen/Permanent+Marker | Apache 2.0 |
+
 
 | Fighter super voice lines | `assets/audio/voice/fighters/*_super_1.ogg` | Made by us with Google Gemini TTS (owner, Nov 2026) | — | ours |
 Notes:
