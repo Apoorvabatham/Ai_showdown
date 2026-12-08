@@ -255,7 +255,9 @@ func _on_peer_connected() -> void:
 	Net.local_pick = -1
 	Net.remote_pick = -1
 	GameState.mode = GameState.Mode.ONLINE
-	get_tree().create_timer(1.2).timeout.connect(func() -> void:
+	var tween := create_tween()
+	tween.tween_interval(1.2)
+	tween.tween_callback(func() -> void:
 		if Net.is_active():
 			get_tree().change_scene_to_file(CHARACTER_SELECT_SCENE))
 
@@ -401,11 +403,15 @@ func _match_text(r: Dictionary) -> String:
 
 
 func _clear_rows() -> void:
+	var focus := get_viewport().gui_get_focus_owner()
+	var refocus := focus != null and _list.is_ancestor_of(focus)
 	for id: String in _rows:
 		(_rows[id] as Control).queue_free()
 	_rows.clear()
 	_list_empty.visible = true
 	_list_empty.text = "Connect to a server to see its rooms." if not Net.is_server_open() else "..."
+	if refocus:
+		_connect_button.grab_focus()
 
 
 # --- Layout ----------------------------------------------------------------------
@@ -420,8 +426,11 @@ func _update_controls() -> void:
 	_create_button.disabled = not free
 	_join_code_button.disabled = not free
 	_watch_code_button.disabled = not free
+	var focus := get_viewport().gui_get_focus_owner()
 	for row: HBoxContainer in _rows.values():
 		row.visible = free
+	if not free and focus != null and _list.is_ancestor_of(focus):
+		_back_button.grab_focus()
 	match Net.room_role:
 		"pending":
 			_back_button.text = "Cancel"
