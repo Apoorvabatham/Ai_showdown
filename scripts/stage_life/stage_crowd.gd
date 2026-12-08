@@ -275,6 +275,7 @@ func _play_voice(key: String, index: int, actor: StageActor) -> void:
 		return
 	var player := AudioStreamPlayer3D.new()
 	player.stream = stream
+	player.bus = &"Ambience"
 	player.volume_db = VOICE_DB
 	player.unit_size = 8.0
 	actor.add_child(player)

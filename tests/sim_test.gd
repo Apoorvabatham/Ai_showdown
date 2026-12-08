@@ -2713,6 +2713,59 @@ func options_tests() -> void:
 	settings.load_settings()
 	check("Options screen: a slider change is applied and saved", is_equal_approx(settings.music_volume, 0.25),
 		str(settings.music_volume))
+
+	# Audio: sliders apply to the right buses, persist, mute cleanly, and stage audio stays off Master.
+	var audio = root.get_node("Audio")
+	var bus_checks := [
+		[screen.music_slider, "Music", 0.4, "music_volume"],
+		[screen.sfx_slider, "SFX", 0.6, "sfx_volume"],
+		[screen.voice_slider, "Voice", 0.5, "voice_volume"],
+		[screen.ambience_slider, "Ambience", 0.2, "ambience_volume"],
+	]
+	for item in bus_checks:
+		item[0].value = item[2]
+		var idx: int = AudioServer.get_bus_index(item[1])
+		check("Audio: %s slider sets %s bus" % [item[3], item[1]],
+			not AudioServer.is_bus_mute(idx) and is_equal_approx(AudioServer.get_bus_volume_db(idx), linear_to_db(item[2])))
+	settings.music_volume = 0.0; settings.sfx_volume = 0.0; settings.voice_volume = 0.0; settings.ambience_volume = 0.0
+	settings.load_settings()
+	check("Audio: all 4 volume sliders persist",
+		is_equal_approx(settings.music_volume, 0.0) == false
+		and is_equal_approx(settings.music_volume, 0.4) and is_equal_approx(settings.sfx_volume, 0.6)
+		and is_equal_approx(settings.voice_volume, 0.5) and is_equal_approx(settings.ambience_volume, 0.2))
+	for item in bus_checks:
+		item[0].value = 0.0
+		var idx: int = AudioServer.get_bus_index(item[1])
+		check("Audio: %s bus mutes at 0" % item[1], AudioServer.is_bus_mute(idx))
+	var train_scene := (load("res://scenes/stages/train.tscn") as PackedScene).instantiate()
+	root.add_child(train_scene)
+	var train_sound := train_scene.get_node_or_null("PassingTrain/Sound") as AudioStreamPlayer3D
+	check("Audio: PassingTrain/Sound uses Ambience bus (not Master)", train_sound != null and train_sound.bus == &"Ambience")
+	train_scene.queue_free()
+	var gavel_events := StageEvents.new()
+	gavel_events.crowd = StageCrowd.new()
+	gavel_events.crowd.stage_name = "senate"
+	root.add_child(gavel_events)
+	gavel_events.run(&"gavel")
+	var gavel_players := gavel_events.find_children("*", "AudioStreamPlayer", true, false)
+	check("Audio: StageEvents gavel uses Ambience bus (not Master)",
+		gavel_players.size() == 1 and (gavel_players[0] as AudioStreamPlayer).bus == &"Ambience")
+	gavel_events.crowd.free()
+	gavel_events.queue_free()
+	audio.music(&"rooftop")
+	var rooftop_loop: Dictionary = audio._music_loops.get(&"rooftop", {})
+	var rooftop_stream := audio._music[audio._active_music].stream as AudioStreamOggVorbis
+	check("Audio: rooftop music enables loop and trims trailing fade-out/silence",
+		rooftop_stream != null and rooftop_stream.loop
+		and rooftop_loop.get("end", 0.0) < rooftop_stream.get_length() - 0.5
+		and rooftop_loop.get("fade", 0.0) > 0.0)
+	await create_timer(0.1).timeout
+	audio.music(&"menu")
+	await create_timer(audio.MUSIC_FADE + 0.2).timeout
+	check("Audio: rapid track switch does not stop the new track",
+		audio._music_name == &"menu" and audio._music[audio._active_music].playing
+		and not audio._music[1 - audio._active_music].playing)
+
 	screen.graphics_option.item_selected.emit(settings.Graphics.LOW)
 	check("Options screen: picking a preset turns auto_graphics off", settings.auto_graphics == false)
 	settings.load_settings()
@@ -2736,6 +2789,10 @@ func options_tests() -> void:
 	setup.bindings = saved_bindings
 	setup.apply(settings.swap_pads)
 	settings.apply_graphics(root)
+	audio.set_bus_volume("Music", settings.music_volume)
+	audio.set_bus_volume("SFX", settings.sfx_volume)
+	audio.set_bus_volume("Voice", settings.voice_volume)
+	audio.set_bus_volume("Ambience", settings.ambience_volume)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_path))
 
 
