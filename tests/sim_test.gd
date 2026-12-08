@@ -5698,6 +5698,47 @@ func showdown_tests() -> void:
 		str(random_ids.keys()))
 	cs.queue_free()
 	await process_frame
+	# t-select: Versus cursor bounds, random picks for both players, and mirror match alt colour.
+	var prev_mode: int = gs.mode
+	var prev_p1: CharacterData = gs.player_character
+	var prev_p2: CharacterData = gs.p2_character
+	gs.mode = gs.Mode.VERSUS
+	await _open_scene("res://scenes/character_select.tscn")
+	var vs_cs := current_scene
+	var vs_count: int = vs_cs.roster_box.get_child_count()
+	var cursor_valid := true
+	for step_val in [-10, -vs_cs.roster_box.columns, -1, 1, vs_cs.roster_box.columns, 10]:
+		vs_cs._move_cursor(step_val, vs_count)
+		if vs_cs._cursor < 0 or vs_cs._cursor >= vs_count:
+			cursor_valid = false
+	check("t-select: Versus cursor never lands on an invalid slot", cursor_valid and vs_count == gs.roster.size() + 1)
+	vs_cs._confirm_versus(vs_cs._random_index) # P1 picks Random
+	var p1_from_random: int = vs_cs._p1_pick
+	var p1_random_ok: bool = p1_from_random >= 0 and p1_from_random < gs.roster.size() and gs.roster[p1_from_random].archetype != "Boss"
+	var mirror_badge_ok: bool = vs_cs._badges[p1_from_random].visible and vs_cs._badges[p1_from_random].text == "P1 · P2 ALT"
+	var mirror_preview_ok: bool = vs_cs._focused_model != null and vs_cs._focused_model._look_alt and vs_cs.archetype_label.text.contains("ALT")
+	vs_cs._move_cursor(1, vs_count) # P2 steps off P1's pick
+	var p1_kept_badge_ok: bool = vs_cs._badges[p1_from_random].visible and vs_cs._badges[p1_from_random].text == "P1"
+	var p2_cursor_badge_ok: bool = vs_cs._badges[vs_cs._cursor].visible and vs_cs._badges[vs_cs._cursor].text == "P2"
+	check("t-select: P1 Random resolves and mirror match shows P1/P2 ALT badges + alt preview",
+		p1_random_ok and vs_cs._picking == 1 and mirror_badge_ok and mirror_preview_ok and p1_kept_badge_ok and p2_cursor_badge_ok)
+	vs_cs._confirm_versus(vs_cs._random_index) # P2 picks Random
+	await process_frame; await process_frame
+	check("t-select: P2 Random resolves to a valid non-Boss fighter and advances to stage select",
+		current_scene.scene_file_path == "res://scenes/stage_select.tscn"
+		and gs.player_character == gs.roster[p1_from_random]
+		and gs.p2_character != null and gs.roster.has(gs.p2_character) and gs.p2_character.archetype != "Boss")
+	# Mirror pick in Versus sets player_character == p2_character cleanly.
+	await _open_scene("res://scenes/character_select.tscn")
+	vs_cs = current_scene
+	vs_cs._confirm_versus(0)
+	vs_cs._confirm_versus(0)
+	await process_frame; await process_frame
+	check("t-select: both players picking the same fighter preserves mirror selection",
+		gs.player_character == gs.roster[0] and gs.p2_character == gs.roster[0])
+	gs.mode = prev_mode
+	gs.player_character = prev_p1
+	gs.p2_character = prev_p2
 	# Every move's animation must name a real clip in the fighter animation libraries
 	# (FighterModel.show_clip warns and shows the T-pose otherwise).
 	var missing := []

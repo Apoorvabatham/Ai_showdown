@@ -37,7 +37,9 @@ const PLAYER_COLORS := [Color(0.35, 0.6, 1.0), Color(1.0, 0.4, 0.35)]
 
 var _turntable: Node3D
 var _models := {} # CharacterData -> FighterModel
+var _alt_models := {} # CharacterData -> FighterModel (built lazily for mirror-match previews)
 var _focused: CharacterData
+var _focused_model: FighterModel
 var _showcase: FighterShowcase
 var _effects: Node3D # showcase effects, outside the turning turntable
 # Versus mode state
@@ -46,10 +48,12 @@ var _picking := 0 # 0 = P1 choosing, 1 = P2 choosing
 var _cursor := 0
 var _p1_pick := -1
 var _styles: Array = [] # per button: [normal, focused]
+var _badges: Array[Label] = [] # per button: visible P1/P2 marker
 ## Grid index of the "?" Random tile (one past the last roster fighter), or -1 if absent.
 var _random_index := -1
 # Training: true once the player's fighter is chosen and the dummy is being picked
 var _picking_dummy := false
+var _leaving := false
 
 
 func _ready() -> void:
@@ -83,7 +87,7 @@ func _ready() -> void:
 	_versus = GameState.mode == GameState.Mode.VERSUS
 	if roster_box.get_child_count() == 0:
 		return
-	var start := maxi(GameState.roster.find(GameState.player_character), 0)
+	var start := clampi(GameState.roster.find(GameState.player_character), 0, roster_box.get_child_count() - 1)
 	if _versus:
 		for button in roster_box.get_children():
 			(button as Button).focus_mode = Control.FOCUS_NONE # no shared UI navigation
@@ -123,19 +127,29 @@ func _unhandled_input(event: InputEvent) -> void:
 			Audio.sfx(&"ui_back", -4.0)
 			_picking_dummy = false
 			title_label.text = "SELECT YOUR FIGHTER"
+			_refresh_training_badges()
+			if _focused:
+				_show_details(_focused)
 			get_viewport().set_input_as_handled()
 		else:
 			_back_to_menu()
 
 
 func _back_to_menu() -> void:
+	if _leaving:
+		return
+	_leaving = true
 	Audio.sfx(&"ui_back", -4.0)
 	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
 
 
 func _versus_input(event: InputEvent) -> void:
+	if _leaving:
+		return
 	var prefix := "p%d_" % (_picking + 1)
 	var count := roster_box.get_child_count()
+	if count <= 0:
+		return
 	if event.is_action_pressed(prefix + "up"):
 		_move_cursor(-roster_box.columns, count)
 	elif event.is_action_pressed(prefix + "down"):
@@ -146,20 +160,13 @@ func _versus_input(event: InputEvent) -> void:
 		_move_cursor(1, count)
 	elif event.is_action_pressed(prefix + "lp"):
 		_confirm_versus(_cursor)
-	elif event.is_action_pressed(prefix + "hp"):
+	elif event.is_action_pressed(prefix + "hp") or event.is_action_pressed("ui_cancel"):
 		if _picking == 1:
 			_picking = 0 # P2 backs out: P1 chooses again
-			_cursor = _p1_pick
+			_cursor = clampi(_p1_pick, 0, count - 1)
 			_p1_pick = -1
 			Audio.sfx(&"ui_back", -4.0)
 			_refresh_versus()
-		else:
-			_back_to_menu()
-	elif event.is_action_pressed("ui_cancel"):
-		if _picking_dummy:
-			Audio.sfx(&"ui_back", -4.0)
-			_picking_dummy = false
-			title_label.text = "SELECT YOUR FIGHTER"
 			get_viewport().set_input_as_handled()
 		else:
 			_back_to_menu()
@@ -177,47 +184,71 @@ func _columns() -> int:
 
 
 func _move_cursor(step: int, count: int) -> void:
+	if count <= 0:
+		return
 	_cursor = wrapi(_cursor + step, 0, count)
 	Audio.sfx(&"ui_focus", -6.0)
 	_refresh_versus()
 
 
 func _confirm_versus(index: int) -> void:
-	Audio.sfx(&"ui_accept", -4.0)
+	if _leaving:
+		return
 	# The "?" tile resolves to a concrete roster fighter before it is locked in.
 	if index == _random_index:
-		index = GameState.roster.find(_random_roster_fighter())
+		var picked := _random_roster_fighter()
+		if picked == null:
+			return
+		index = GameState.roster.find(picked)
+	if index < 0 or index >= GameState.roster.size():
+		return
+	Audio.sfx(&"ui_accept", -4.0)
 	if _picking == 0:
 		_p1_pick = index
 		_picking = 1
 		_cursor = index # P2 starts on the same fighter; mirror matches are allowed
 		_refresh_versus()
 		return
-	GameState.player_character = GameState.roster[_p1_pick]
+	_leaving = true
+	GameState.player_character = GameState.roster[clampi(_p1_pick, 0, GameState.roster.size() - 1)]
 	GameState.p2_character = GameState.roster[index]
 	get_tree().change_scene_to_file(STAGE_SELECT_SCENE)
 
 
 ## Title, hint, cursor highlight and P1's locked pick for the player currently choosing.
 func _refresh_versus() -> void:
+	var count := roster_box.get_child_count()
+	if count <= 0:
+		return
+	_cursor = clampi(_cursor, 0, count - 1)
 	var player := _picking + 1
 	($Margin/VBox/Title as Label).text = "PLAYER %d  -  SELECT YOUR FIGHTER" % player
 	($Margin/VBox/Hint as Label).text = "PLAYER %d:  %s  ·  Light Punch to select  ·  Heavy Punch to go back" % [
 		player, ("WASD or stick" if player == 1 else "Arrows or stick") if roster_box.columns > 1
 			else ("W / S or stick" if player == 1 else "Up / Down arrows or stick")]
-	for i in roster_box.get_child_count():
+	for i in count:
 		var button := roster_box.get_child(i) as Button
-		var style: StyleBoxFlat = (_styles[i][1] if i == _cursor else _styles[i][0]).duplicate()
-		if i == _cursor:
+		var is_cursor := (i == _cursor)
+		var is_p1 := (_picking == 1 and i == _p1_pick)
+		var style: StyleBoxFlat = (_styles[i][1] if (is_cursor or is_p1) else _styles[i][0]).duplicate()
+		if is_cursor:
 			style.border_color = PLAYER_COLORS[_picking]
+			style.shadow_color = Color(PLAYER_COLORS[_picking], 0.55)
+		elif is_p1:
+			style.border_color = PLAYER_COLORS[0]
+			style.shadow_color = Color(PLAYER_COLORS[0], 0.45)
 		button.add_theme_stylebox_override("normal", style)
 		button.add_theme_stylebox_override("hover", style)
-		if i == _random_index:
-			button.text = RANDOM_LABEL + ("   P1" if i == _p1_pick else "")
+		var badge := _badges[i]
+		if is_p1 and is_cursor:
+			_set_badge(badge, "P1 · P2 ALT", PLAYER_COLORS[1])
+		elif is_p1:
+			_set_badge(badge, "P1", PLAYER_COLORS[0])
+		elif is_cursor:
+			_set_badge(badge, "P1" if _picking == 0 else "P2", PLAYER_COLORS[_picking])
 		else:
-			var character: CharacterData = GameState.roster[i]
-			button.text = character.display_name + ("   P1" if i == _p1_pick else "")
-	if _cursor == _random_index:
+			badge.visible = false
+	if _cursor == _random_index or _cursor >= GameState.roster.size():
 		_show_random_details()
 	else:
 		_show_details(GameState.roster[_cursor])
@@ -371,6 +402,7 @@ func _make_portrait_button(character: CharacterData) -> Button:
 			_confirm_versus(GameState.roster.find(character))
 		else:
 			_select(character))
+	_add_tile_badge(button, side)
 	return button
 
 
@@ -447,7 +479,46 @@ func _make_random_button() -> Button:
 			_confirm_versus(_random_index)
 		else:
 			_select_random())
+	_add_tile_badge(button, side)
 	return button
+
+
+## Adds a top-left player marker badge (P1 / P2 / P1 · P2 ALT) over a roster tile.
+func _add_tile_badge(button: Button, side: float) -> void:
+	var badge := Label.new()
+	badge.visible = false
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge.add_theme_font_size_override("font_size", clampi(int(side * 0.10), 12, 18))
+	badge.add_theme_color_override("font_color", Color.WHITE)
+	badge.add_theme_constant_override("outline_size", 4)
+	badge.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.95))
+	var bg := StyleBoxFlat.new()
+	bg.set_corner_radius_all(6)
+	bg.content_margin_left = 7
+	bg.content_margin_right = 7
+	bg.content_margin_top = 2
+	bg.content_margin_bottom = 2
+	badge.add_theme_stylebox_override("normal", bg)
+	badge.position = Vector2(PORTRAIT_INSET + 4, PORTRAIT_INSET + 4)
+	button.add_child(badge)
+	_badges.append(badge)
+
+
+func _set_badge(badge: Label, text: String, color: Color) -> void:
+	badge.text = text
+	var bg := (badge.get_theme_stylebox("normal") as StyleBoxFlat).duplicate() as StyleBoxFlat
+	bg.bg_color = Color(color.darkened(0.25), 0.92)
+	badge.add_theme_stylebox_override("normal", bg)
+	badge.visible = true
+
+
+func _refresh_training_badges() -> void:
+	var p1_idx := GameState.roster.find(GameState.player_character) if _picking_dummy else -1
+	for i in _badges.size():
+		if i == p1_idx:
+			_set_badge(_badges[i], "P1", PLAYER_COLORS[0])
+		else:
+			_badges[i].visible = false
 
 
 ## A random roster fighter for the "?" tile. Bosses (AGI, archetype "Boss") are left out
@@ -460,8 +531,11 @@ func _random_roster_fighter() -> CharacterData:
 
 
 func _select_random() -> void:
+	var picked := _random_roster_fighter()
+	if picked == null:
+		return
 	Audio.sfx(&"ui_accept", -4.0)
-	_select(_random_roster_fighter())
+	_select(picked)
 
 
 ## Info panel for the "?" tile: no fighter shown, just "???" and a hint.
@@ -479,19 +553,46 @@ func _show_random_details() -> void:
 
 
 func _hide_focused_model() -> void:
-	if _focused:
-		(_models[_focused] as FighterModel).visible = false
+	if _focused_model:
+		_focused_model.visible = false
+		_focused_model = null
+
+
+func _is_mirror_preview(character: CharacterData) -> bool:
+	if character == null:
+		return false
+	if _versus:
+		return _picking == 1 and _p1_pick >= 0 and _p1_pick < GameState.roster.size() and GameState.roster[_p1_pick] == character
+	if GameState.mode == GameState.Mode.TRAINING:
+		return _picking_dummy and GameState.player_character == character
+	if GameState.is_online() and not Net.is_host():
+		return Net.remote_pick >= 0 and Net.remote_pick < GameState.roster.size() and GameState.roster[Net.remote_pick] == character
+	return false
+
+
+func _preview_model(character: CharacterData, alt: bool) -> FighterModel:
+	if not alt:
+		return _models[character] as FighterModel
+	if not _alt_models.has(character):
+		var alt_model := FighterModel.new()
+		_turntable.add_child(alt_model)
+		alt_model.build(character, true)
+		alt_model.visible = false
+		_alt_models[character] = alt_model
+	return _alt_models[character] as FighterModel
 
 
 func _show_details(character: CharacterData) -> void:
 	_hide_focused_model()
 	_focused = character
-	var model := _models[character] as FighterModel
+	var mirror := _is_mirror_preview(character)
+	var model := _preview_model(character, mirror)
+	_focused_model = model
 	model.visible = true
 	_showcase = FighterShowcase.new(model, character, _turntable, _effects)
 
 	name_label.text = character.display_name.to_upper()
-	archetype_label.text = character.archetype
+	archetype_label.text = "%s  ·  %s" % [character.archetype, "P2 ALT COLOUR" if _versus else "ALT COLOUR"] if mirror else character.archetype
 	var style: Dictionary = character.lookup(AIController.SHOWDOWN_PERSONALITIES,
 		character.lookup(AIController.PERSONALITIES, AIController.DEFAULT_PERSONALITY))
 	description_label.text = "%s
@@ -539,9 +640,13 @@ func _refresh_online() -> void:
 		get_tree().change_scene_to_file(STAGE_SELECT_SCENE)
 	else:
 		title_label.text = "%s IS CHOOSING THE STAGE..." % opponent.to_upper()
+	if _focused and not Net.is_host() and (_focused_model == null or _focused_model._look_alt != _is_mirror_preview(_focused)):
+		_show_details(_focused)
 
 
 func _select(character: CharacterData) -> void:
+	if _leaving or character == null:
+		return
 	if GameState.is_online():
 		Audio.sfx(&"ui_accept", -4.0)
 		Net.pick(GameState.roster.find(character))
@@ -551,18 +656,25 @@ func _select(character: CharacterData) -> void:
 			GameState.player_character = character
 			_picking_dummy = true
 			title_label.text = "SELECT TRAINING DUMMY"
+			_refresh_training_badges()
+			if _focused:
+				_show_details(_focused)
 			return
+		_leaving = true
 		GameState.p2_character = character
 		get_tree().change_scene_to_file(STAGE_SELECT_SCENE)
 		return
 	if GameState.mode == GameState.Mode.ARCADE:
+		_leaving = true
 		GameState.start_arcade(character)
 		get_tree().change_scene_to_file(VS_SCENE)
 		return
 	if GameState.mode == GameState.Mode.STORY:
+		_leaving = true
 		GameState.start_story(character)
 		get_tree().change_scene_to_file(STORY_SCENE)
 		return
+	_leaving = true
 	GameState.player_character = character
 	GameState.p2_character = GameState.pick_random_cpu()
 	if GameState.mode == GameState.Mode.QUICK: # 1v1 quick match: random stage, straight in
