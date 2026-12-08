@@ -21,6 +21,7 @@ var _refill_ticks := {}
 var _time := 0.0
 var _leaving := false
 var _caption: Label
+var _layer: CanvasLayer
 
 
 func setup(fight_manager: Node) -> void:
@@ -29,7 +30,8 @@ func setup(fight_manager: Node) -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 5
 	add_child(layer)
-	_caption = Label.new()
+	_layer = layer
+	layer.add_child(_caption)
 	_caption.text = "DEMO  ·  Press any button"
 	_caption.add_theme_font_size_override("font_size", 30)
 	_caption.add_theme_color_override("font_color", Color(1.0, 0.85, 0.35))
@@ -67,6 +69,9 @@ func stop() -> void:
 	var game_state := _game_state()
 	game_state.mode = game_state.Mode.VS_CPU
 	get_tree().paused = false
+	# Clean up the demo layer before leaving
+	if _layer != null:
+		_layer.queue_free()
 	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
 
 
