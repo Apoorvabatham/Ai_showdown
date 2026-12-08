@@ -23,7 +23,7 @@ Knockback ×1.1, hitstop +1, weight 1.15.
 |---|---|---|
 | 6HP | Shoulder Tackle | Lunging shoulder charge. |
 | 6LK | Knee Lift | Clinch and knee to the chest. Launches. |
-| 63214P | Valkyrie Slam | Command grab (150 damage, 0.95 m range): unblockable and can't be teched, but a whiff is very punishable. |
+| 63214P | Valkyrie Slam | Command grab (135 damage, 0.95 m range): unblockable and can't be teched, but a whiff is very punishable. |
 | 623P | Spinning Lariat | Three spinning hits that pass through fireballs; the last one launches. |
 | 236236P | Thunder Valkyrie (super) | Super command grab (240 damage, 1.15 m range), invincible start, finished with a gold shockwave slam. |
 
