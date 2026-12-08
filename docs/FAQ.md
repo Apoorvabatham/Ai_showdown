@@ -6,7 +6,7 @@ Short answers to the questions players ask most. For the full guide, see the
 
 ## Having issues?
 
-See the [Troubleshooting guide](../TROUBLESHOOTING.md).
+See the [Troubleshooting guide](TROUBLESHOOTING.md).
 
 ## How do I play?
 

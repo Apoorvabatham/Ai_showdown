@@ -17,7 +17,7 @@ The game offers three graphics presets, configured in `scripts/autoload/settings
 | Feature | Low | Medium | High |
 |---|---|---|---|
 | **Resolution scale** | 75% of window cap | 85% of window cap | 100% (native) cap |
-| **MSAA** | FXAA | 2× MSAA | 4× MSAA |
+| **MSAA** | disabled | 2× MSAA | 4× MSAA |
 | **Screen-space AA** | FXAA | Off | Off |
 | **Glow** | Off | On | On |
 | **Volumetric fog** | Off | On | On |
@@ -46,7 +46,7 @@ If the game runs slowly:
 2. The largest FPS gains come from:
    - Moving from **High** to **Medium** (FXAA instead of MSAA, 85% resolution)
    - Moving from **Medium** to **Low** (FXAA, 75% resolution, no glow/fog/probes/ambient particles)
-3. See [`docs/PERFORMANCE.md`](PERFORMANCE.md) for per-stage frame time measurements and A/B probes that isolate the impact of each feature (SSR, shadows, glow, particles, etc.).
+3. See [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) for per-stage frame time measurements and A/B probes that isolate the impact of each feature (SSR, shadows, glow, particles, etc.).
 
 Settings are saved in `user://settings.cfg`. On Windows, the full path is:
 
