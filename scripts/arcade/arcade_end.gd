@@ -16,6 +16,7 @@ var _credits: CreditsRoll
 var _credits_hint: Label
 var _time := 0.0
 var _record_label: Label
+var _leaving := false
 
 
 func _ready() -> void:
@@ -161,9 +162,13 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _leaving:
+		return
 	if event.is_action_pressed("ui_accept"):
-		get_viewport().set_input_as_handled()
-		_continue()
+		var focused := get_viewport().gui_get_focus_owner()
+		if focused == null or not focused.is_visible_in_tree():
+			get_viewport().set_input_as_handled()
+			_continue()
 	elif event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		Audio.sfx(&"ui_back", -4.0)
@@ -178,7 +183,12 @@ func _continue() -> void:
 
 
 func _start_credits() -> void:
+	if _leaving or _credits != null:
+		return
 	_results.visible = false
+	var focused := get_viewport().gui_get_focus_owner()
+	if focused and _results.is_ancestor_of(focused):
+		focused.release_focus()
 	_credits = CreditsRoll.new()
 	add_child(_credits)
 	_credits.start()
@@ -192,6 +202,9 @@ func _start_credits() -> void:
 
 
 func _finish() -> void:
+	if _leaving:
+		return
+	_leaving = true
 	GameState.arcade = null
 	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
 

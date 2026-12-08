@@ -12,6 +12,7 @@ const ROW_WIDTH := 1420.0
 const COLUMNS := ["SCORE", "STAGES", "TIME", "CONTINUES", "PERFECTS"]
 
 var _rows: Array[Control] = []
+var _leaving := false
 
 
 func _ready() -> void:
@@ -90,12 +91,22 @@ func _ready() -> void:
 
 
 func _back() -> void:
+	if _leaving:
+		return
+	_leaving = true
 	Audio.sfx(&"ui_back", -4.0)
 	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel"):
+	if _leaving:
+		return
+	if event.is_action_pressed("ui_accept"):
+		var focused := get_viewport().gui_get_focus_owner()
+		if focused == null or not focused.is_visible_in_tree():
+			get_viewport().set_input_as_handled()
+			_back()
+	elif event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_back()
 
