@@ -121,7 +121,12 @@ func _rows() -> Dictionary:
 
 
 func _input(event: InputEvent) -> void:
-	if _closed or not _armed:
+	if _closed:
+		return
+	var is_nav_or_pad := event is InputEventKey or event is InputEventJoypadButton or event is InputEventJoypadMotion or event is InputEventAction
+	if not _armed:
+		if is_nav_or_pad:
+			get_viewport().set_input_as_handled()
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		close()
@@ -131,6 +136,10 @@ func _input(event: InputEvent) -> void:
 		close()
 	elif event is InputEventScreenTouch and event.pressed:
 		close()
+	elif event is InputEventAction and event.pressed:
+		close()
+	elif event is InputEventJoypadMotion:
+		get_viewport().set_input_as_handled()
 
 
 ## Dismisses the card. Safe to call more than once (a button and a test may both).

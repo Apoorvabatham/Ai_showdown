@@ -170,9 +170,25 @@ func _start_capture(action: String, kind: String, button: Button) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if _capture.is_empty() or Time.get_ticks_msec() - int(_capture.started) < CAPTURE_GRACE_MS:
+	if _capture.is_empty():
+		return
+	var is_nav_or_pad := event is InputEventKey or event is InputEventJoypadButton or event is InputEventJoypadMotion or event is InputEventAction
+	if Time.get_ticks_msec() - int(_capture.started) < CAPTURE_GRACE_MS:
+		if is_nav_or_pad:
+			get_viewport().set_input_as_handled()
+		return
+	if event is InputEventJoypadMotion:
+		var motion := event as InputEventJoypadMotion
+		get_viewport().set_input_as_handled()
+		if _capture.kind == "pad" and motion.axis in [JOY_AXIS_TRIGGER_LEFT, JOY_AXIS_TRIGGER_RIGHT] and motion.axis_value > 0.6:
+			finish_capture(100 + motion.axis)
+		return
+	if event is InputEventAction:
+		get_viewport().set_input_as_handled()
 		return
 	if not event.is_pressed() or event.is_echo():
+		if is_nav_or_pad:
+			get_viewport().set_input_as_handled()
 		return
 	var kind: String = _capture.kind
 	var code := -1
@@ -189,10 +205,6 @@ func _input(event: InputEvent) -> void:
 			cancel = true
 		elif kind == "pad" and pad_button in InputSetup.BINDABLE_PAD:
 			code = pad_button
-	elif event is InputEventJoypadMotion and kind == "pad":
-		var motion := event as InputEventJoypadMotion
-		if motion.axis in [JOY_AXIS_TRIGGER_LEFT, JOY_AXIS_TRIGGER_RIGHT] and motion.axis_value > 0.6:
-			code = 100 + motion.axis
 	else:
 		return
 	get_viewport().set_input_as_handled()

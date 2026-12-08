@@ -451,6 +451,9 @@ func _update_controls() -> void:
 				_list_empty.text = "Watching a match..."
 			_:
 				_list_empty.text = "Connect to a server to see its rooms."
+	var focus := get_viewport().gui_get_focus_owner()
+	if focus == null or not focus.is_visible_in_tree() or (focus is BaseButton and (focus as BaseButton).disabled):
+		_back_button.grab_focus()
 
 
 func _build() -> void:
