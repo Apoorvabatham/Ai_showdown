@@ -34,8 +34,10 @@ var _continue_button: Button
 
 func _ready() -> void:
 	GameState.ensure_selections()
-	if GameState.story == null:
+	if GameState.story == null or GameState.story.cleared:
 		GameState.start_story(GameState.player_character)
+	else:
+		GameState.mode = GameState.Mode.STORY
 	_story = GameState.story
 	UiStyle.use_glass(get_node_or_null("DialoguePanel"), 8.0)
 	UiStyle.versus_look(self, get_node_or_null("LeftSide/LeftPortrait"), get_node_or_null("RightSide/RightPortrait"))
@@ -264,13 +266,16 @@ func _finish_story() -> void:
 	if _is_transitioning:
 		return
 	_is_transitioning = true
+	GameState.story = null
 	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept"):
-		get_viewport().set_input_as_handled()
-		advance_line()
+		var focused := get_viewport().gui_get_focus_owner()
+		if focused == null or not focused.is_visible_in_tree():
+			get_viewport().set_input_as_handled()
+			advance_line()
 	elif event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		skip()
