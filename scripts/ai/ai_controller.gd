@@ -432,7 +432,7 @@ func _wants_block_projectile(fighter: Fighter) -> bool:
 		_blocking = _rng.randf() < minf(block_chance + 0.2, 0.95)
 		if not _blocking and to_me.length() > PROJECTILE_JUMP_RANGE * 0.7 and _rng.randf() < anti_air_chance:
 			_plan.clear()
-			_plan.append_array([[9, 0, 5], [5, 0, 30]]) # jump over it
+			_plan.append_array([[8, 0, 5], [5, 0, 30]]) # jump straight up over it
 	return _blocking and p.is_threatening(fighter)
 
 
@@ -497,8 +497,8 @@ func _react(fighter: Fighter, seen: Dictionary, dist: float) -> void:
 		Fighter.State.JUMP:
 			var approaching: bool = (seen.velocity as Vector3).dot(fighter.position - seen.position) > 0.0
 			var reversal := _reversal_move()
-			if reversal and approaching and dist < 1.8 and (seen.velocity as Vector3).y < 0.0 					and _rng.randf() < anti_air_chance * 0.3 * personality.get("reversal", 0.0):
-				_queue_special(reversal) # catch the jump-in
+			if reversal and approaching and dist < 1.8 and (seen.velocity as Vector3).y > 0.0 					and _rng.randf() < anti_air_chance * 0.3 * personality.get("reversal", 0.0):
+				_queue_special(reversal) # catch the jump-in on the way up
 			elif approaching and dist < 2.0 and _rng.randf() < anti_air_chance * 0.15:
 				var rising := _special_with(func(m: MoveData) -> bool: return (m.rise > 0.0 or m.projectile_immune) and not m.super_move)
 				if rising and _rng.randf() < personality.rising_anti_air:
@@ -556,7 +556,7 @@ func _decide(fighter: Fighter, seen: Dictionary, dist: float) -> void:
 			# Power up while they're down (from a safe distance), or close in for wake-up
 			# pressure without walking into them.
 			var down_stance := _stance(fighter)
-			if down_stance and seen.state == Fighter.State.KNOCKDOWN and dist > CLOSE_RANGE \
+			if down_stance and seen.state == Fighter.State.KNOCKDOWN and dist > STANCE_MIN_DISTANCE \
 					and _rng.randf() < 0.35 * _w("stance"):
 				_queue_special(down_stance)
 			elif dist > WAKEUP_SPACING:
