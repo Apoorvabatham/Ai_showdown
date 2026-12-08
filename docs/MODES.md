@@ -30,7 +30,7 @@ screen. One round to win.
 each a bit tougher than the last, then the final boss—AGI, on Hard, with a full Super
 meter every round (pick AGI yourself and you fight your own shadow instead). Every
 stage comes up before any repeats, and the boss waits on the Senate floor. Score comes
-from damage, time left, health left, perfects and stage clears; a Continue replays the
+from damage, time left, life bonus (up to 5,000 for full health), perfects and stage clears; a Continue replays the
 stage from its starting score. Clear the ladder for the ending and the credits, and set
 a best score on the **Best Scores** screen.
 **Tip:** Bank a Continue for the boss; the shadow fights like your worst stand-up set.
@@ -39,10 +39,7 @@ a best score on the **Best Scores** screen.
 
 > "A fighter-specific campaign with rival drama and a surprisingly dramatic ending."
 
-**Players:** 1. **How it works:** Each fighter has their own campaign: an intro, a run
-of fights (six in the shipped stories) with pre-fight and post-win dialogue, a rival
-match, an AGI finale and an ending. Progress saves as you go, and a loss lets you Retry
-the fight.
+**Players:** 1. **How it works:** Each fighter has their own campaign: an intro, six fights with pre-fight and post-win dialogue (the fifth is the rival match, the sixth the AGI finale), and an ending. Progress saves as you go, and a loss lets you Retry the fight.
 **Tip:** Read the dialogue—your rival's arc is the only place the game explains itself.
 
 ## Versus (2 Players)
