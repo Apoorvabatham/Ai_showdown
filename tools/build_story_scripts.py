@@ -142,7 +142,7 @@ STORY_DATA = {
                     {"who": "tesla", "line": "Those aren't panel gaps, Sundar—they're aerodynamic vents!"}
                 ],
                 "after_win": [
-                    {"who": "tesla", "line": "Best guard is no guard. Looking into it."}
+                    {"who": "tesla", "line": "Best guard is no guard. Dojo shields engaged."}
                 ]
             },
             {
@@ -304,7 +304,7 @@ STORY_DATA = {
                     {"who": "zuckerbot", "line": "Worth it. Nobody needs legs inside a Metaverse Trap, Sundar."}
                 ],
                 "after_win": [
-                    {"who": "zuckerbot", "line": "Session time up 17%. Please accept my friend request."}
+                    {"who": "zuckerbot", "line": "Session time up 17%. Friend request: pending. Like to unlock?"}
                 ]
             },
             {
@@ -352,7 +352,7 @@ STORY_DATA = {
                     {"who": "jensen", "line": "Relax, Ram. The more you buy, the more you save!"}
                 ],
                 "after_win": [
-                    {"who": "jensen", "line": "Cash or wire? Delivery window: eighteen months."}
+                    {"who": "jensen", "line": "Cash or wire? Blackwell racks on eighteen-month backorder."}
                 ]
             },
             {
@@ -374,7 +374,7 @@ STORY_DATA = {
                     {"who": "jensen", "line": "Relax, Chairman—I brought a special export-compliant uppercut!"}
                 ],
                 "after_win": [
-                    {"who": "jensen", "line": "100% trade-compliant, 100% accelerated. Sign here?"}
+                    {"who": "jensen", "line": "100% trade-compliant, 100% accelerated. Sign a waiver."}
                 ]
             },
             {
@@ -385,7 +385,7 @@ STORY_DATA = {
                     {"who": "jensen", "line": "Cute prototype, tesla. Let's see how it handles actual GPU Rain."}
                 ],
                 "after_win": [
-                    {"who": "jensen", "line": "Custom silicon is adorable. Call me when you need a real cluster."}
+                    {"who": "jensen", "line": "Custom silicon? I laugh in nanoseconds. Need a whole datacenter?"}
                 ]
             },
             {
@@ -466,7 +466,7 @@ STORY_DATA = {
                     {"who": "yann", "line": "Brute force is noisy, Jensen. Human brains run on twenty watts!"}
                 ],
                 "after_win": [
-                    {"who": "yann", "line": "Twenty watts of pure physics. Zero Word Tokens wasted."}
+                    {"who": "yann", "line": "Twenty watts of pure physics. My brain runs on espresso, not H100s."}
                 ]
             },
             {
@@ -536,7 +536,7 @@ STORY_DATA = {
                     {"who": "geoff", "line": "Lovely principles, Dario. Sadly, gradients flow where they will."}
                 ],
                 "after_win": [
-                    {"who": "geoff", "line": "A very responsible knockout. I still feel dreadful about it."}
+                    {"who": "geoff", "line": "A responsible knockout. Regularization saved the day. Mostly."}
                 ]
             },
             {
@@ -576,7 +576,7 @@ STORY_DATA = {
         "ending": [
             "Geoff accepts the gold medal on a podium, brow deeply furrowed.",
             "The Neural Zap saved the world—for maybe six months.",
-            "He whispers into the mic: 'Thank you. Now please ban this sport.'"
+            "He whispers into the mic: 'Thank you. Next: Neural Zap the sport.'"
         ]
     },
     "sundar": {
@@ -617,7 +617,7 @@ STORY_DATA = {
                     {"who": "sundar", "line": "Code Red resolved, Ram. I'm Feeling Lucky today."}
                 ],
                 "after_win": [
-                    {"who": "sundar", "line": "Did you mean: 'Sundar wins in straight sets'?"}
+                    {"who": "sundar", "line": "Did you mean: 'Sundar serves a 6-0 bagel? Match point.'"}
                 ]
             },
             {
@@ -790,7 +790,7 @@ STORY_DATA = {
                     {"who": "xi", "line": "We welcome your batteries, tesla. Now observe Belt and Road Rush."}
                 ],
                 "after_win": [
-                    {"who": "xi", "line": "Production quota met. Zero imports required."}
+                    {"who": "xi", "line": "Production quota met. Self-sufficiency: verified. Tariffs swagger."}
                 ]
             },
             {
