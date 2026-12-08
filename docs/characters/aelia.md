@@ -32,7 +32,7 @@ Base moves are one frame slower (the jabs stay at 4), with ×1.1 knockback.
 |---|---|---|
 | 6HP | Gauntlet Drive | Armoured straight with a step (14 startup). Big push: splats near a wall. |
 | 6LK | Spur Rake | Quick low kick with the spurs. Cancels into Shield Rush. |
-| 236P | Shield Rush | Armoured shoulder charge (14 startup, travels 6 m/s). −16 on block. |
+| 236P | Shield Rush | Armoured shoulder charge (14 startup, travels 6 m/s). −3 on block. |
 | 623P | Rising Gauntlet | Rising uppercut that launches. Armoured, not invincible: beats a single meaty hit, loses to a throw or a second hit. |
 | 214P | Hammerfall | Slow two-fisted overhead with a shockwave. Armoured, knocks down. |
 | 236236P | Emerald Oath (super) | Five gauntlet punches while advancing, then the Hammerfall with a shockwave. |
@@ -60,7 +60,7 @@ Lian 42%. Armour covers the startup only (through the active frames as well was 
 strong), with Rising Gauntlet +22 landing frames. Before v0.10.0 she walked at 1.7 with a
 24-frame Shield Rush recovery: that was 41% with Jin beating her 79/21 (he out-poked her
 slow walk) and Brutus 71/29, so she now walks at 1.85 and Shield Rush recovers in 21
-(−16 on block). Her first tuning used numbers from a run that was accidentally on Easy
+(−3 on block). Her first tuning used numbers from a run that was accidentally on Easy
 (the sim reads the difficulty as a number).
 
 ## Animations
