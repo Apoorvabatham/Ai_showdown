@@ -58,10 +58,6 @@ static func create(player_character: CharacterData) -> StoryRun:
 	run.story_data = load_story_data(player_character.id)
 	run.rival_id = str(run.story_data.get("rival", ""))
 	
-	# Load saved progress if available
-	run.fight_index = get_progress(String(player_character.id))
-	run.cleared = is_story_cleared(String(player_character.id))
-	
 	for line in run.story_data.get("intro", []):
 		run.intro_lines.append(str(line))
 	for line in run.story_data.get("ending", []):
@@ -72,11 +68,9 @@ static func create(player_character: CharacterData) -> StoryRun:
 		if f is Dictionary:
 			run.fights.append(f)
 	
-	# If progress was not saved, start from the beginning
-	if run.fight_index < 0: run.fight_index = 0
-	if run.fight_index > run.fights.size(): run.fight_index = 0
-	
+	run.fight_index = 0
 	run.dialogue_index = 0
+	run.cleared = false
 	run.state = State.INTRO
 	return run
 
