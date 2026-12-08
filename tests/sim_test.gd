@@ -2960,6 +2960,23 @@ func _press_action(action: StringName) -> void:
 	await process_frame
 
 
+## Sends one gamepad button press+release through the real input pipeline.
+func _press_joy_button(button: JoyButton) -> void:
+	var down := InputEventJoypadButton.new()
+	down.device = 0
+	down.button_index = button
+	down.pressed = true
+	Input.parse_input_event(down)
+	Input.flush_buffered_events()
+	await process_frame
+	await process_frame
+	var up := down.duplicate()
+	up.pressed = false
+	Input.parse_input_event(up)
+	Input.flush_buffered_events()
+	await process_frame
+
+
 ## Sends the UI cancel action (Esc / pad B) through the real input pipeline.
 func _cancel_pressed() -> void:
 	await _press_action(&"ui_cancel")
@@ -2987,6 +3004,12 @@ func menu_back_tests() -> void:
 	check("Menus: the main menu opens with keyboard/pad focus", _focus_owner() != null)
 	await _cancel_pressed()
 	check("Menus: Esc on the main menu doesn't quit or change screen", current_scene == main)
+	await _press_joy_button(JOY_BUTTON_A)
+	check("Menus: Gamepad A confirms focused button on the main menu",
+		current_scene.scene_file_path == "res://scenes/character_select.tscn")
+	await _press_joy_button(JOY_BUTTON_B)
+	check("Menus: Gamepad B goes back from character select to the main menu",
+		current_scene.scene_file_path == "res://scenes/main_menu.tscn")
 
 	await _open_scene("res://scenes/options.tscn")
 	check("Menus: Options opens with focus", _focus_owner() != null)
@@ -3052,13 +3075,27 @@ func menu_back_tests() -> void:
 
 	await _open_scene("res://scenes/online_menu.tscn")
 	check("Menus: the online menu opens with focus", _focus_owner() != null)
-	await _cancel_pressed()
-	check("Menus: Esc on the online menu returns to the main menu", current_scene.scene_file_path == "res://scenes/main_menu.tscn")
+	current_scene._name_edit.grab_focus()
+	await process_frame
+	await _press_joy_button(JOY_BUTTON_B)
+	check("Menus: Esc / B on the online menu returns to the main menu even from a LineEdit",
+		current_scene.scene_file_path == "res://scenes/main_menu.tscn")
 
 	await _open_scene("res://scenes/server_lobby.tscn")
 	check("Menus: the internet lobby opens with focus", _focus_owner() != null)
-	await _cancel_pressed()
-	check("Menus: Esc on the internet lobby returns to the online menu", current_scene.scene_file_path == "res://scenes/online_menu.tscn")
+	current_scene._create_button.disabled = false
+	current_scene._create_button.grab_focus()
+	await process_frame
+	current_scene._update_controls()
+	await process_frame
+	var lobby_focus := _focus_owner()
+	check("Menus: internet lobby moves focus off a newly-disabled button",
+		lobby_focus != null and not (lobby_focus is BaseButton and lobby_focus.disabled))
+	current_scene._name_edit.grab_focus()
+	await process_frame
+	await _press_joy_button(JOY_BUTTON_B)
+	check("Menus: Esc / B on the internet lobby returns to the online menu even from a LineEdit",
+		current_scene.scene_file_path == "res://scenes/online_menu.tscn")
 	await _cancel_pressed() # clean up back to the main menu
 
 	# Pause menu: Esc / B closes Controls panel first, then closes the pause menu back to the fight.
@@ -3071,7 +3108,9 @@ func menu_back_tests() -> void:
 	fight.set_physics_process(false)
 	fight.hud.show_pause()
 	await process_frame
-	check("Menus: the pause menu opens with focus", _focus_owner() != null)
+	var htp_btn := fight.hud.get_node_or_null("%HowToPlayButton") as Button
+	check("Menus: the pause menu opens with focus and keeps How to play",
+		_focus_owner() != null and htp_btn != null and htp_btn.visible and htp_btn.focus_mode != Control.FOCUS_NONE)
 	fight.hud.get_node("%MoveListButton").button_pressed = true
 	await process_frame
 	await _cancel_pressed()
