@@ -35,8 +35,11 @@ func _ready() -> void:
 
 	var box := VBoxContainer.new()
 	box.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	box.anchor_top = 0.36
+	box.anchor_bottom = 0.36
 	box.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	box.offset_top = 28 # at the top: the fighters' feet and the splash's disclaimer are below
+	box.grow_vertical = Control.GROW_DIRECTION_BOTH
+	# In the open night sky between the tagline and the fighters (logo sits at the top).
 	box.add_theme_constant_override("separation", 5)
 	box.modulate.a = 0.0
 	add_child(box)
