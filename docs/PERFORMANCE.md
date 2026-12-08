@@ -57,13 +57,13 @@ keeps every row in the same fight phase, so rows are comparable.
 | `stage=<name>` | `server_farm` | Stage scene name (`scenes/stages/<name>.tscn`). |
 | `graphics=low\|medium\|high` | `medium` | Preset to measure under. |
 | `seconds=<float>` | `3` | Measure time per row. |
-| `only=a,b` | (all rows) | Ordered subset of rows; repeats allowed. |
+| `only=a,b` | (all rows) | Ordered subset of rows; repeats allowed (quote `"only=..."` when a name has spaces or `>`). |
 | `shots=<abs dir>` | (none) | Also save a JPG of every row into this directory. |
 
 Example — measure just the two rows that mattered for Server Farm:
 
 ```bat
-godot-q.cmd --path . -s res://tools/perf_ab.gd -- stage=server_farm graphics=medium seconds=3 only=ssr off,shadows off
+godot-q.cmd --path . -s res://tools/perf_ab.gd -- stage=server_farm graphics=medium seconds=3 "only=ssr off,shadows off"
 ```
 
 Rows (default order): `baseline`, `fog off`, `ssr off`, `glow off`, `sky->color`,
