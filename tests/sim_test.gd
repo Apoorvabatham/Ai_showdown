@@ -816,6 +816,18 @@ func training_tests() -> void:
 		tm._status.text.contains("Back") and tm._status.text.contains("L3")
 		and tm._input_display.lamps.any(func(l: Array) -> bool: return l[0] == InputBuffer.POWER and l[1] == "LB"))
 	tm._set_using_pad(false)
+
+	# Recording follows the dummy's live input (the player drives it), not the still P1.
+	tm.reset_positions(); step(2)
+	tm.start_recording()
+	hold(6, 3)
+	check("Training: recording shows the live input it records",
+		(tm.history[0][0] & 0xF) != InputBuffer.NEUTRAL, "history %s" % str(tm.history[0]))
+	# The pause menu's Restart must stop the recording and hand P1 its controller back.
+	m.hud.restart_pressed.emit()
+	step(1)
+	check("Training: pause-menu restart stops recording and returns control",
+		not tm.recording and p1.controller == ctl, "recording %s" % tm.recording)
 	gs.mode = gs.Mode.VS_CPU
 
 

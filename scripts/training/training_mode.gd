@@ -82,12 +82,22 @@ func setup(fight_manager: Node) -> void:
 	_build_ui()
 	manager.ticked.connect(_on_tick)
 	manager.hit_landed.connect(_on_hit_landed)
+	if manager.hud and not manager.hud.restart_pressed.is_connected(_on_restart):
+		manager.hud.restart_pressed.connect(_on_restart)
 	_refresh()
 
 
 func _exit_tree() -> void:
 	if Input.joy_connection_changed.is_connected(_on_joy_connection_changed):
 		Input.joy_connection_changed.disconnect(_on_joy_connection_changed)
+	if _menu and _menu.visible:
+		# Leaving training with the menu open must not leave the next scene paused.
+		var tree := get_tree() if is_inside_tree() else (Engine.get_main_loop() as SceneTree)
+		if tree:
+			tree.paused = false
+	for action: String in ACTIONS:
+		if InputMap.has_action(action):
+			InputMap.erase_action(action) # these keys are training-only; do not leak them
 
 
 # --- Simulation hooks ------------------------------------------------------------
@@ -162,7 +172,9 @@ func _track_combo() -> void:
 
 
 func _track_history() -> void:
-	var packed := player.input.current()
+	# While recording, P1's controls drive the dummy, so show the dummy's live input.
+	var watched: Fighter = dummy if recording else player
+	var packed := watched.input.current()
 	if not history.is_empty() and history[0][0] == packed:
 		history[0][1] = mini(history[0][1] + 1, 99)
 	else:
@@ -171,7 +183,7 @@ func _track_history() -> void:
 			history.pop_back()
 	if show_input_history:
 		_history_label.text = format_history()
-		_input_display.packed = player.input.current()
+		_input_display.packed = packed
 		_input_display.queue_redraw()
 
 
@@ -227,6 +239,15 @@ func toggle_playback() -> void:
 func reset_positions() -> void:
 	stop_recording()
 	manager.start_match()
+	_pending = {}
+	dummy_controller.restart_playback()
+	_refresh()
+
+
+## The pause menu's Restart calls start_match() without going through reset_positions():
+## stop a running recording and drop the half-measured attack so P1 gets its controller back.
+func _on_restart() -> void:
+	stop_recording()
 	_pending = {}
 	dummy_controller.restart_playback()
 	_refresh()
