@@ -59,7 +59,7 @@ set of keys while its bindings are still the defaults:
   specials (see below).
 - **Super** — the cinematic super, only when the Super meter is full.
 - **Pause** — `Esc` or gamepad `Start` opens the pause menu and the move list. In Training,
-  gamepad `Back` (or `Tab`) opens the training menu.
+  gamepad `Back` opens the training menu.
 
 ## Power + direction: the other specials
 
@@ -74,7 +74,7 @@ The Power button covers a fighter's whole special set, in this order:
 
 "Forward" and "back" are relative to your fighter (toward / away from the opponent), so
 the same button works on either side of the screen. There are no quarter-circle or other
-motion inputs to learn; the classic motion inputs still work, but you never need them.
+motion inputs to learn.
 
 ## The Super meter
 
@@ -100,7 +100,7 @@ Notes:
 
 - Movement on gamepad is always the D-pad or left stick and is not remapped; only the
   action buttons (Light/Heavy Punch and Kick, Sidestep, Power, Super) can be rebound.
-- The analog triggers can be bound too; they count as pressed past half way.
+- The analog triggers can be bound too; they trigger when fully pressed.
 - `Esc` is reserved and cannot be bound (it pauses and cancels menus). Gamepad `Start`
   and `Back` stay reserved for pause and the training menu.
 
