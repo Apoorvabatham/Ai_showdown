@@ -79,6 +79,7 @@ func _gavel() -> void:
 		if stream:
 			var player := AudioStreamPlayer.new()
 			player.stream = stream
+			player.bus = &"Ambience"
 			player.volume_db = -4.0
 			add_child(player)
 			player.finished.connect(player.queue_free)
