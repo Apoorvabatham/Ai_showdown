@@ -2498,6 +2498,22 @@ func scores_credits_tests() -> void:
 	check("Credits screen: lists the asset credits read from assets/CREDITS.md",
 		shown.contains("Quaternius") and shown.contains("Kenney") and shown.contains("CC0")
 		and shown.contains("—"))
+	check("Credits screen: includes the joke sections at the end",
+		shown.contains("SPECIAL THANKS") and shown.contains("LEGAL-ISH DISCLAIMERS")
+		and shown.contains("No GPUs were harmed. Several were overclocked.")
+		and shown.contains("Benchmarks may not reflect real-world punching."))
+
+	var roll := CreditsRoll.new()
+	var roll_texts: Array = roll.find_children("*", "Label", true, false).map(
+		func(n: Node) -> String: return (n as Label).text)
+	var roll_shown := "\n".join(PackedStringArray(roll_texts))
+	check("Credits roll: keeps real credits and adds joke sections before closing line",
+		roll_shown.contains("Clint Christopher Canada")
+		and roll_shown.contains("Special Thanks")
+		and roll_shown.contains("Legal-ish Disclaimers")
+		and roll_shown.contains("No GPUs were harmed. Several were overclocked.")
+		and roll_texts.size() > 0 and roll_texts[-1] == "THANKS FOR PLAYING!")
+	roll.free()
 	var back := InputEventAction.new()
 	back.action = "ui_cancel"
 	back.pressed = true
