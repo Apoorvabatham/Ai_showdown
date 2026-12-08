@@ -15,19 +15,19 @@
       "EUV laser warming up!",
       "Vibration limits active!",
       "Silicon clash initiated!",
-      "Wafer batch is aligned!",
-      "Cleanroom is go!",
+      "No sneezing in the fab!",
+      "Who brought pocket lint?!",
       "Bunny suits zipped tight!",
-      "More GPUs, more power!",
+      "No safety glasses? Bold!",
       "Zero dust, max frames!"
     ],
     "big_hit": [
       "Defect density spike!",
       "There goes the 2nm yield!",
       "Keep dust off the wafer!",
-      "That was a high-k dielectric shock!",
-      "That's a process corner case!",
-      "EUV mirror misaligned!",
+      "High-k dielectric shock!",
+      "Etched right into the die!",
+      "Broke a million-dollar lens!",
       "Ray-traced right in the jaw!",
       "Clock speeds plummeting!",
       "Dropped a transistor!"
@@ -37,7 +37,7 @@
       "13.5nm OVERDRIVE!",
       "Laser pulse maximum!",
       "Evacuate the cleanroom!",
-      "LITHOGRAPHY OVERDRIVE!",
+      "BILLION-TRANSISTOR SMASH!",
       "OVERCLOCKED TO MELTDOWN!",
       "TENSOR CORE IGNITION!"
     ],
@@ -46,23 +46,23 @@
       "Thermal shutdown!",
       "Batch failed inspection!",
       "RMA granted!",
-      "Yield just hit zero!",
+      "Ship it as a budget tier!",
       "Bricked on arrival!",
       "Silicon lottery lost!"
     ],
     "throw": [
       "Particle contamination!",
       "Watch the load port!",
-      "Mind the photoresist!",
-      "Mind the wafer cassette!",
+      "Tossed across the air shower!",
+      "Pick-and-place gone wrong!",
       "Yeeted past the airlock!"
     ],
     "wall_hit": [
       "Calibrate the steppers!",
       "Robotic arm jarred!",
-      "Stepper calibration lost!",
+      "Bounced off the HEPA filter!",
       "Scratched the photomask!",
-      "Alarm on fab bay three!"
+      "Cleanroom seal breached!"
     ]
   },
   "events": {

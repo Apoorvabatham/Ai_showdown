@@ -21,12 +21,12 @@
       "Hearing is now in session!",
       "Order in the hearing!",
       "Swear them in!",
-      "The committee will come to order!",
-      "The subcommittee is live!",
-      "Cameras are rolling!",
+      "Committee will come to order!",
+      "Did you bring your lawyers?",
+      "No pleading the Fifth!",
       "Does the cloud hate rain?",
       "C-SPAN ratings are surging!",
-      "Check their Wi-Fi bill!"
+      "Is the AI in the room now?"
     ],
     "big_hit": [
       "Strike that from the record!",
@@ -34,10 +34,10 @@
       "That's contempt of Congress!",
       "Did the stenographer catch that?",
       "That's a line-item veto!",
-      "The whip is counting votes!",
+      "My constituent felt that!",
       "Motion to duck denied!",
       "Not in my briefing binder!",
-      "Enter that into the record!"
+      "Lobbyists are taking notes!"
     ],
     "super": [
       "I demand a subpoena!",
@@ -46,7 +46,7 @@
       "This is unprecedented testimony!",
       "FILIBUSTER INCOMING!",
       "BIPARTISAN BEATDOWN!",
-      "SUBPOENA THEIR SOURCE CODE!"
+      "EXECUTIVE PRIVILEGE DENIED!"
     ],
     "ko": [
       "Hearing adjourned!",
@@ -60,7 +60,7 @@
     "throw": [
       "Unparliamentary conduct!",
       "Security, escort them out!",
-      "Point of order: chairs!",
+      "I reclaim my personal space!",
       "Yield the floor, literally!",
       "Tabled with extreme force!"
     ],
@@ -68,7 +68,7 @@
       "Watch the mahogany railing!",
       "Direct hit on the dais!",
       "Bill it to the taxpayer!",
-      "Mind the brass gavel!",
+      "Whoa, that's historic oak!",
       "Cracked the witness box!"
     ]
   },
