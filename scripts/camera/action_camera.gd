@@ -86,6 +86,8 @@ var normal_time_scale := 1.0:
 
 var manager: Node
 var mode: Mode = Mode.FULL
+var near := 0.1
+var aspect_override := 0.0
 ## When > 0, used instead of the viewport's aspect ratio for frame fitting (headless tests).
 var aspect_override := 0.0
 ## 0..1, raised by hits and decaying over time.
