@@ -90,7 +90,6 @@ func _ready() -> void:
 		_cursor = start
 		_refresh_versus()
 	else:
-		_wire_roster_neighbors(cols)
 		(roster_box.get_child(start) as Button).grab_focus()
 	if GameState.is_online():
 		_add_security_badge()
@@ -130,65 +129,40 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _back_to_menu() -> void:
-	get_viewport().set_input_as_handled()
 	Audio.sfx(&"ui_back", -4.0)
 	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
-
-
-func _back_versus() -> void:
-	if _picking == 1:
-		_picking = 0 # P2 backs out: P1 chooses again
-		_cursor = _p1_pick
-		_p1_pick = -1
-		Audio.sfx(&"ui_back", -4.0)
-		_refresh_versus()
-	else:
-		_back_to_menu()
 
 
 func _versus_input(event: InputEvent) -> void:
 	var prefix := "p%d_" % (_picking + 1)
 	var count := roster_box.get_child_count()
 	if event.is_action_pressed(prefix + "up"):
-		get_viewport().set_input_as_handled()
 		_move_cursor(-roster_box.columns, count)
 	elif event.is_action_pressed(prefix + "down"):
-		get_viewport().set_input_as_handled()
 		_move_cursor(roster_box.columns, count)
 	elif roster_box.columns > 1 and event.is_action_pressed(prefix + "left"):
-		get_viewport().set_input_as_handled()
 		_move_cursor(-1, count)
 	elif roster_box.columns > 1 and event.is_action_pressed(prefix + "right"):
-		get_viewport().set_input_as_handled()
 		_move_cursor(1, count)
 	elif event.is_action_pressed(prefix + "lp"):
-		get_viewport().set_input_as_handled()
 		_confirm_versus(_cursor)
-	elif event.is_action_pressed(prefix + "hp") or event.is_action_pressed("ui_cancel"):
-		get_viewport().set_input_as_handled()
-		_back_versus()
-
-
-## Explicit 4-way grid focus neighbors so focus scale tweens never skew spatial lookup.
-func _wire_roster_neighbors(cols: int) -> void:
-	var count := roster_box.get_child_count()
-	for i in count:
-		var tile := roster_box.get_child(i) as Control
-		var col := i % cols
-		var row_start := i - col
-		var row_end := mini(row_start + cols - 1, count - 1)
-		var prev_col := i - 1 if i > row_start else row_end
-		var next_col := i + 1 if i < row_end else row_start
-		var up := i - cols
-		if up < 0:
-			up = col
-			while up + cols < count:
-				up += cols
-		var down := i + cols if i + cols < count else col
-		tile.focus_neighbor_left = roster_box.get_child(prev_col).get_path()
-		tile.focus_neighbor_right = roster_box.get_child(next_col).get_path()
-		tile.focus_neighbor_top = roster_box.get_child(up).get_path()
-		tile.focus_neighbor_bottom = roster_box.get_child(down).get_path()
+	elif event.is_action_pressed(prefix + "hp"):
+		if _picking == 1:
+			_picking = 0 # P2 backs out: P1 chooses again
+			_cursor = _p1_pick
+			_p1_pick = -1
+			Audio.sfx(&"ui_back", -4.0)
+			_refresh_versus()
+		else:
+			_back_to_menu()
+	elif event.is_action_pressed("ui_cancel"):
+		if _picking_dummy:
+			Audio.sfx(&"ui_back", -4.0)
+			_picking_dummy = false
+			title_label.text = "SELECT YOUR FIGHTER"
+			get_viewport().set_input_as_handled()
+		else:
+			_back_to_menu()
 
 
 ## Tiles in the grid: the roster plus the Random tile.

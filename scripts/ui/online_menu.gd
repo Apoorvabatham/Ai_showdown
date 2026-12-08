@@ -234,9 +234,8 @@ func _set_busy(busy: bool) -> void:
 	_name_edit.editable = not busy
 	_back_button.text = "Cancel" if busy else "Back"
 	if busy:
-		for button: Button in _lan_rows.values():
-			button.disabled = true
 		_lan_empty.text = "Not searching while you host or join."
+	if busy:
 		_back_button.grab_focus()
 
 

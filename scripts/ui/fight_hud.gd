@@ -887,8 +887,6 @@ func show_pause() -> void:
 
 func hide_pause() -> void:
 	pause_menu.visible = false
-	%MoveListButton.button_pressed = false
-	move_list_panel.visible = false
 	get_tree().paused = false
 
 
