@@ -708,7 +708,10 @@ func _queue_string() -> void:
 	if super_move and _fighter and _fighter.meter >= Fighter.MAX_METER and (_fighter.boss_phase >= 3 or _rng.randf() < 0.4):
 		_queue_special(super_move, false)
 		return
-	var finisher := _special_with(func(m: MoveData) -> bool: return not m.super_move and m.projectile_speed == 0.0 and m.rise == 0.0)
+	# Not a command grab: the jab leaves them in hitstun or blockstun, where grabs whiff
+	# (C43: Donald's 40-frame You're Fired whiffed this way and was punished every time).
+	var finisher := _special_with(func(m: MoveData) -> bool:
+		return not m.super_move and not m.command_grab and m.projectile_speed == 0.0 and m.rise == 0.0)
 	if finisher and _rng.randf() < 0.3:
 		_queue_special(finisher, false)
 	else:
@@ -727,7 +730,7 @@ func _queue_special(move: MoveData, recover := true) -> void:
 
 
 ## First attacking special (motion input) of this character matching `test`, or null.
-## Stances (power-up, reversal) and moves without a hitbox aren't attacks.
+## Stances (power-up, reversal), barriers and moves without a hitbox aren't attacks.
 func _special_with(test: Callable) -> MoveData:
 	for move: MoveData in _moves.values():
 		if move.is_special() and _is_attack(move) and test.call(move):
@@ -744,7 +747,9 @@ func _special_any(test: Callable) -> MoveData:
 
 
 static func _is_attack(move: MoveData) -> bool:
-	return move.focus_gain == 0 and not move.reversal 			and (move.hitbox_radius > 0.0 or move.projectile_speed > 0.0 or move.command_grab)
+	# A barrier (Donald's Build the Wall) has a hitbox but deals no damage: as a "ground
+	# special" the CPU put it up at point blank and ate the 44 frames (C43).
+	return move.focus_gain == 0 and not move.reversal and not move.barrier 			and (move.hitbox_radius > 0.0 or move.projectile_speed > 0.0 or move.command_grab)
 
 
 ## True if the opponent has a reversal stance (looked up once per opponent).
