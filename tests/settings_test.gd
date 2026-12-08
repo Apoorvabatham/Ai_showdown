@@ -6,6 +6,7 @@
 extends SceneTree
 
 const TEST_PATH := "user://settings_test.cfg"
+const CORRUPT_PATH := "user://settings_corrupt_test.cfg"
 
 var fails := 0
 var errors := ScriptErrorCounter.new()
@@ -170,6 +171,47 @@ func first_launch_tests() -> void:
 	remove_file(TEST_PATH)
 	s.free()
 
+## Corrupt or missing settings files must not crash; they must fall back to defaults.
+func corrupt_file_tests() -> void:
+	# 1. Corrupt settings file (invalid content)
+	var s = fresh_settings()
+	s.PATH = CORRUPT_PATH
+	remove_file(CORRUPT_PATH)
+	var f = FileAccess.open(CORRUPT_PATH, FileAccess.WRITE)
+	f.store_string("this is not a valid config file\n[section]\nkey = value without quotes\ninvalid")
+	f.close()
+	
+	s.load_settings()
+	check("Corrupt file: falls back to default music volume", is_equal_approx(s.music_volume, 0.7), str(s.music_volume))
+	check("Corrupt file: falls back to default graphics preset", s.graphics == s.Graphics.HIGH, str(s.graphics))
+	check("Corrupt file: does not crash (no script errors)", errors.count == 0, "%d, first: %s" % [errors.count, errors.first])
+	s.free()
+	
+	# 2. Empty settings file
+	s = fresh_settings()
+	s.PATH = CORRUPT_PATH
+	remove_file(CORRUPT_PATH)
+	f = FileAccess.open(CORRUPT_PATH, FileAccess.WRITE)
+	f.close()
+	
+	s.load_settings()
+	check("Empty file: falls back to default music volume", is_equal_approx(s.music_volume, 0.7), str(s.music_volume))
+	check("Empty file: falls back to default graphics preset", s.graphics == s.Graphics.HIGH, str(s.graphics))
+	s.free()
+	
+	# 3. Settings file path is a directory (edge case)
+	s = fresh_settings()
+	s.PATH = CORRUPT_PATH
+	remove_file(CORRUPT_PATH)
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(CORRUPT_PATH))
+	
+	s.load_settings()
+	check("Directory as file: falls back to default music volume", is_equal_approx(s.music_volume, 0.7), str(s.music_volume))
+	check("Directory as file: falls back to default graphics preset", s.graphics == s.Graphics.HIGH, str(s.graphics))
+	s.free()
+	
+	remove_file(CORRUPT_PATH)
+
 func _initialize() -> void:
 	OS.add_logger(errors)
 	await process_frame
@@ -185,11 +227,14 @@ func _initialize() -> void:
 	defaults_tests()
 	save_reload_tests()
 	first_launch_tests()
+	corrupt_file_tests()
 
 	# Loading a settings file also loads its bindings: put the player's back.
 	setup.bindings = saved_bindings
 	setup.apply(saved_swap)
 	restore_file(real_path, had_settings, settings_bytes)
+	# Ensure corrupt test file is cleaned up.
+	remove_file(CORRUPT_PATH)
 
 	check("the player's settings file is left as it was",
 		(not had_settings and not FileAccess.file_exists(real_path))
