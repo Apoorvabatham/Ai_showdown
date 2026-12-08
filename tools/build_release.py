@@ -187,6 +187,9 @@ def build_windows(version: str) -> str:
         z.write(exe, "AIShowdown/AIShowdown.exe")
         z.write(os.path.join(DIST, "README.txt"), "AIShowdown/README.txt")
         z.write(os.path.join(DIST, "manual.html"), "AIShowdown/manual.html")
+        # Include licensing and credits files
+        z.write(os.path.join(ROOT, "LICENSE"), "AIShowdown/LICENSE")
+        z.write(os.path.join(ROOT, "assets", "CREDITS.md"), "AIShowdown/assets/CREDITS.md")
     print(f"wrote {os.path.relpath(out, ROOT)} ({os.path.getsize(out) // (1024 * 1024)} MB)")
     return out
 
@@ -200,6 +203,15 @@ def build_macos(version: str, sign: bool, notarize: bool) -> str:
         shutil.copy(unsigned, out)
         print(f"wrote {os.path.relpath(out, ROOT)} (UNSIGNED: Gatekeeper will block it on other Macs)")
         return out
+    # Include licensing and credits files in the signed build
+    # (copy unsigned first, then add the license/credits files)
+    tmp = unsigned + ".tmp"
+    shutil.copy(unsigned, tmp)
+    with zipfile.ZipFile(tmp, "a", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        z.write(os.path.join(ROOT, "LICENSE"), "AIShowdown/LICENSE")
+        z.write(os.path.join(ROOT, "assets", "CREDITS.md"), "AIShowdown/assets/CREDITS.md")
+    os.remove(out) if os.path.exists(out) else None
+    shutil.move(tmp, out)
     args = [sys.executable, os.path.join(ROOT, "tools", "macos_sign_notarize.py"), unsigned, out]
     if notarize:
         args.append("--notarize")
@@ -231,6 +243,9 @@ def build_linux(version: str) -> str:
         tar.add(binary, arcname="AIShowdown/AIShowdown.x86_64", filter=owned_by_root(0o755))
         tar.add(os.path.join(DIST, "README-Linux.txt"), arcname="AIShowdown/README.txt", filter=owned_by_root(0o644))
         tar.add(os.path.join(DIST, "manual.html"), arcname="AIShowdown/manual.html", filter=owned_by_root(0o644))
+        # Include licensing and credits files
+        tar.add(os.path.join(ROOT, "LICENSE"), arcname="AIShowdown/LICENSE", filter=owned_by_root(0o644))
+        tar.add(os.path.join(ROOT, "assets", "CREDITS.md"), arcname="AIShowdown/assets/CREDITS.md", filter=owned_by_root(0o644))
     print(f"wrote {os.path.relpath(out, ROOT)} ({os.path.getsize(out) // (1024 * 1024)} MB)")
     smoke_linux(out)
     return out
