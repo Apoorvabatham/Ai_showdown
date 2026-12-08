@@ -1,5 +1,5 @@
-AI Showdown  -  v0.10.3  (Linux)
-==================================
+AI Showdown  -  v0.11.0  (Linux)
+================================
 
 Parody. Not affiliated with or endorsed by any real person or company.
 

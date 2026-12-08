@@ -1,5 +1,5 @@
-AI Showdown  -  v0.10.3  (macOS)
-==================================
+AI Showdown  -  v0.11.0  (macOS)
+================================
 
 Parody. Not affiliated with or endorsed by any real person or company.
 

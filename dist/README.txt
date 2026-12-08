@@ -1,5 +1,5 @@
-AI Showdown  -  v0.10.3  (Windows)
-====================================
+AI Showdown  -  v0.11.0  (Windows)
+==================================
 
 Parody. Not affiliated with or endorsed by any real person or company.
 
