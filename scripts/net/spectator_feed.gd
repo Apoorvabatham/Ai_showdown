@@ -132,10 +132,10 @@ static func decode(bytes: PackedByteArray) -> Dictionary:
 	return {}
 
 
-## Direction 1-9 in bits 0-3, buttons in bits 4-8, nothing else.
+## Direction 1-9 in bits 0-3, buttons in bits 4-10, nothing else.
 static func valid_input(word: int) -> bool:
 	var dir := word & 0xF
-	return dir >= 1 and dir <= 9 and word & ~0x1FF == 0
+	return dir >= 1 and dir <= 9 and word & ~0x7FF == 0
 
 
 ## At most MAX_STRING bytes of UTF-8, cut on a character boundary.

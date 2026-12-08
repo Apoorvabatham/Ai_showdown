@@ -40,7 +40,8 @@ func setup(fight_manager: Node) -> void:
 	manager.set_physics_process(false)
 	session = RollbackSession.new(manager, Net.local_index, Net.input_delay, GameState.match_seed)
 	session.desynced.connect(_on_desynced)
-	Net.peer.input_received.connect(session.receive_packet)
+	if Net.peer:
+		Net.peer.input_received.connect(session.receive_packet)
 	Net.left.connect(_on_left)
 	Net.rematch_changed.connect(_on_rematch_changed)
 	_rng.seed = GameState.match_seed + Net.local_index

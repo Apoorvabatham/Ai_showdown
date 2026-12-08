@@ -4810,7 +4810,7 @@ func security_tests() -> void:
 	session.receive_packet(_rb_packet(9, 0, 0, 0, 61, 1, 1, []))
 	check("checksums for impossible ticks are ignored", session._remote_checksums.is_empty())
 	session.receive_packet(_rb_packet(9, 0, 0, 127, 0, 0, 1, [0xFFFF]))
-	check("garbage inputs are reduced to a real direction and buttons", session._inputs[1].get(1) == InputBuffer.pack(5, 0x1F)
+	check("garbage inputs are reduced to a real direction and buttons", session._inputs[1].get(1) == InputBuffer.pack(5, 0x7F)
 		and session.remote_advantage == RollbackSession.MAX_ADVANTAGE, "%s" % session._inputs[1].get(1))
 	fight.queue_free()
 
@@ -5191,7 +5191,10 @@ func server_tests() -> void:
 	check("feed MATCH_START round trip (long names cut, names cleaned)", start.get("match_id") == 0xDEADBEEF and start.stage == 4
 		and start.p1_id == "jin" and start.p2_id == "valka" and start.p1_name == "龍".repeat(21).left(24) and start.p2_name == "Lufi",
 		"%s / %s" % [start.get("p1_name"), start.get("p2_name")])
-	var bad_bits := SpectatorFeed.inputs(1, 0, PackedInt32Array([0x205]), PackedInt32Array([5]))
+	var buttons_word := InputBuffer.pack(5, InputBuffer.POWER | InputBuffer.SUPER)
+	var with_buttons := SpectatorFeed.decode(SpectatorFeed.inputs(1, 0, PackedInt32Array([buttons_word]), PackedInt32Array([5])))
+	check("feed keeps Power and Super inputs", with_buttons.get("p1") == PackedInt32Array([buttons_word]))
+	var bad_bits := SpectatorFeed.inputs(1, 0, PackedInt32Array([0x805]), PackedInt32Array([5]))
 	var no_dir := SpectatorFeed.inputs(1, 0, PackedInt32Array([0x10]), PackedInt32Array([5]))
 	check("feed decoding refuses bad input words, sizes and versions", SpectatorFeed.decode(bad_bits).is_empty()
 		and SpectatorFeed.decode(no_dir).is_empty() and SpectatorFeed.decode(vector.slice(0, vector.size() - 1)).is_empty()

@@ -269,13 +269,13 @@ func receive_packet(bytes: PackedByteArray) -> void:
 
 ## Records a confirmed remote input. Public so tests can bypass packets. Ticks outside
 ## the plausible window are ignored, and the input is reduced to a real direction plus the
-## five buttons.
+## buttons (LP, HP, LK, HK, sidestep, Power, Super).
 func add_remote_input(tick: int, input: int) -> void:
 	var remote_inputs: Dictionary = _inputs[remote_player]
 	if remote_inputs.has(tick) or tick <= _remote_confirmed - HISTORY or tick > frame + MAX_LEAD:
 		return
 	var dir := input & 0xF
-	var clean := (input & (0x1F << InputBuffer.BUTTON_SHIFT)) | (dir if dir >= 1 and dir <= 9 else InputBuffer.NEUTRAL)
+	var clean := (input & (0x7F << InputBuffer.BUTTON_SHIFT)) | (dir if dir >= 1 and dir <= 9 else InputBuffer.NEUTRAL)
 	remote_inputs[tick] = clean
 	if _predicted.has(tick):
 		if _predicted[tick] != clean:
