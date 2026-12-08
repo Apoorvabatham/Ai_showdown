@@ -159,7 +159,8 @@ func _row(replay: Replay, index: int) -> Button:
 
 static func result_text(replay: Replay) -> String:
 	var meta := replay.meta
-	var wins: Array = meta.get("wins", [0, 0])
+	var wins_value: Variant = meta.get("wins")
+	var wins: Array = wins_value if wins_value is Array else []
 	var score := "%d–%d" % [int(wins[0]), int(wins[1])] if wins.size() == 2 else ""
 	match int(meta.get("result", SpectatorFeed.Result.ABORTED)):
 		SpectatorFeed.Result.P1_WON:

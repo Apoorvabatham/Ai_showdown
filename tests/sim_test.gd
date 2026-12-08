@@ -2781,7 +2781,7 @@ func how_to_play_tests() -> void:
 	# Later it lives in the pause menu.
 	var hud = fight.hud
 	var button := hud.get_node_or_null("%HowToPlayButton") as Button
-	check("How to play: the pause menu has the entry", button != null and button.text == "How to play")
+	check("How to play: the pause menu has the entry", button != null and button.text == "How to Play")
 	if button:
 		button.pressed.emit()
 	var later = hud.get_node_or_null("HowToPlay")
