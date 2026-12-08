@@ -126,6 +126,8 @@ func _draw_callouts(font: Font) -> void:
 			labels[code] = []
 		(labels[code] as Array).append(InputSetup.ACTION_NAMES[action])
 	for code: int in labels:
+		if not ROUTES.has(code):
+			continue
 		var route: Array = ROUTES[code]
 		var right: bool = route[2]
 		var lane: float = route[1]
