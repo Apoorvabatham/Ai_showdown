@@ -19,7 +19,12 @@
       "No rollbacks in this fight!",
       "Two fighters, zero backups!",
       "Uptime streak at risk!",
-      "Prod deploy on Friday!"
+      "Prod deploy on Friday!",
+      "Server savior!",
+      "Cache calamity!",
+      "Router roulette!",
+      "Firewall fiasco!",
+      "Bandwidth bottleneck!",
     ],
     "big_hit": [
       "Packet drop detected!",
