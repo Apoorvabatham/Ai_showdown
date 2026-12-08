@@ -9,11 +9,12 @@ GDScript; the entry point is `scenes/title.tscn`.
 
 | Path | What lives there |
 |---|---|
-| `scripts/fighter/` | `Fighter`, input, controllers, projectiles, model, move data |
+| `scripts/fighter/` | `Fighter`, input, controllers, projectile, model, move data |
 | `scripts/fight_manager.gd` | the fight scene root and the 60 Hz simulation loop |
 | `scripts/ai/` | the CPU opponent and the training dummy |
 | `scripts/supers/` | super cinematics, victory scenes, projectile looks |
-| `scripts/stages/` | stage base class, ambience, rethemes, stage-life extras |
+| `scripts/stages/` | stage base class, ambience, rethemes |
+| `scripts/stage_life/` | crowd actors, shouts, events |
 | `scripts/ui/` | menus, character/stage select, HUD, options, credits |
 | `scripts/autoload/` | global singletons (see below) |
 | `scripts/net/`, `scripts/replay/` | rollback netcode, spectator feed, replays |
