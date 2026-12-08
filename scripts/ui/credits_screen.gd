@@ -45,8 +45,8 @@ func _build() -> void:
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	for side in ["left", "right"]:
 		margin.add_theme_constant_override("margin_" + side, 60)
-	margin.add_theme_constant_override("margin_top", 48)
-	margin.add_theme_constant_override("margin_bottom", 120)
+	margin.add_theme_constant_override("margin_top", 36)
+	margin.add_theme_constant_override("margin_bottom", 104)
 	add_child(margin)
 	_scroll = ScrollContainer.new()
 	_scroll.name = "Scroll"
@@ -58,27 +58,27 @@ func _build() -> void:
 	var list := VBoxContainer.new()
 	list.name = "Credits"
 	list.custom_minimum_size.x = COLUMN_WIDTH
-	list.add_theme_constant_override("separation", 12)
+	list.add_theme_constant_override("separation", 10)
 	center.add_child(list)
 
 	var title := _label(TITLE, 84, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
 	title.name = "Title"
 	UiStyle.use_display_font([title])
 	list.add_child(title)
-	list.add_child(_gap(8))
+	list.add_child(_gap(6))
 	list.add_child(_heading("MADE BY"))
 	for entry: Array in MADE_BY:
 		var row := _label("%s   ·   %s" % [entry[0], entry[1]], 28, Color(0.9, 0.92, 0.97), HORIZONTAL_ALIGNMENT_CENTER)
 		list.add_child(row)
 	list.add_child(_label(VOICES_NOTE, 24, UiStyle.ACCENT, HORIZONTAL_ALIGNMENT_CENTER))
-	list.add_child(_gap(18))
+	list.add_child(_gap(14))
 	list.add_child(_heading("BASED ON"))
 	list.add_child(_label(BASED_ON, 26, UiStyle.ACCENT, HORIZONTAL_ALIGNMENT_CENTER))
 	list.add_child(_label(ENGINE_NOTE, 26, Color(0.9, 0.92, 0.97), HORIZONTAL_ALIGNMENT_CENTER))
-	list.add_child(_gap(18))
+	list.add_child(_gap(14))
 	list.add_child(_heading("PARODY"))
 	list.add_child(_label(DISCLAIMER, 22, Color(0.78, 0.8, 0.86), HORIZONTAL_ALIGNMENT_CENTER))
-	list.add_child(_gap(18))
+	list.add_child(_gap(14))
 	list.add_child(_heading("ASSET CREDITS"))
 	list.add_child(_label("What  —  Source  —  License", 20, Color(0.6, 0.64, 0.72), HORIZONTAL_ALIGNMENT_CENTER))
 	for line in asset_credit_lines():
