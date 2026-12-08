@@ -115,11 +115,16 @@ func seek(tick: int) -> void:
 		if not advance():
 			break
 	manager.resimulating = false
+	if diverged:
+		return # the "out of sync" message and result menu stay (a jump crossed the bad tick)
 	_after_jump()
 	_update_bar()
 
 
 func restart() -> void:
+	diverged = false
+	paused = false
+	_step_once = false
 	seek(0)
 
 
@@ -168,6 +173,11 @@ func _diverge(mine: int, recorded: int) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		# The pause menu and the result menu live in the HUD: never open them hidden.
+		if hud_hidden:
+			set_hud_hidden(false)
+		return # the fight manager opens/closes the pause menu
 	if get_tree().paused:
 		return
 	var handled := true
