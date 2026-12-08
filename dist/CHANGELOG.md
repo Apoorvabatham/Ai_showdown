@@ -18,9 +18,15 @@ Player-facing notes for each release. Newest first.
 - **Zuckerbot's Like Bomb:** Signature Power move throwing blue thumbs-up projectiles, with its own prop and animation.
 - **New super sounds, props, and outfits:** Missing super sounds and props filled in, opening stings added, shoes for every fighter, and readable tops.
 - **Plain-word fight callouts:** `ESCAPED!`, `INTERRUPT!`, `TANKED IT!`, and `COMEBACK!` instead of old shorthand.
+- **Random fighter button:** Character select now has a Random tile that picks a fighter for you.
+- **Story mode:** A fighter-specific campaign with rival drama, save persistence, and a unique ending for each character.
+- **Alt-outfit render option:** Launch with `--alt` to preview every fighter's alternate outfit.
 
 ### Improved
 
+- **Modern UI redesign:** Synthwave theme with skewed neon buttons, animated VS screen split, grid backdrops, arcade display font, and glossy HUD bars across all menus.
+- **Title key art:** New one-row key art with all 11 fighters, no overlaps, plus updated splash and wallpaper.
+- **Stage spectators face the fight:** Crowd NPCs in Server Farm, Mensa, Senate, and Foundry now turn to watch the action.
 - **Auto graphics preset on first launch:** Automatically picks Low (software renderers), Medium (integrated/shared-memory GPUs), or High (dedicated GPUs) on first launch and saves it. Medium preset turns off screen-space reflections and trims moon shadows for smoother play.
 - **Server Farm performance:** Merged ~800 rack and cable-tray box nodes by material, cutting Server Farm draw calls from 4,635 to 1,041 with the same look.
 - **Donald's "Build the Wall":** Now actually looks like a wall.
@@ -28,9 +34,11 @@ Player-facing notes for each release. Newest first.
 - **Stage, super & victory framing:** Realistic lighting, dressing, and readable signs across Server Farm, Mensa, Senate Hearing Room, and GPU Foundry; cleaner framing for Jacket Tornado, Tariff Stamp, Foundry signs, Mensa crowd, and Dario/Xi victory scenes; bigger super punchline text with animated Yann letter blocks; and punched-up Story dialogue.
 - **Training without combo trials:** Combo trials are gone; Training is now a plain practice room with an input display, darker opaque panels over neon signs, hints, and frame data marked as advanced.
 - **Plain language & audio polish:** Everyday words in loading tips and move lists, normalised super sound loudness, and Options that persist properly after a restart.
+- **Consistent menu Back and focus:** Every screen now has a predictable Back button and proper focus handling, tested across all modes.
 
 ### Balance
 
+- **Full roster balance pass:** Geoff, Jensen, and the rest of the roster tuned into a 40–60% win-rate range across matchups.
 - **Sundar zoning tuned down:** *Ki Blast* (3-link fan) recovery increased from 27 to 31 frames, and *Algorithm Update* (teleport) recovery increased from 22 to 28 frames, making long-range spam and teleports easier to punish.
 - **Xi CPU uses *Censorship*:** CPU-controlled Xi now waits for straight projectiles and reflects them 60% of the time instead of only blocking.
 
