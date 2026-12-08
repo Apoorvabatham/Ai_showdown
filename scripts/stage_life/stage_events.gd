@@ -25,6 +25,11 @@ func run(event: StringName, at := Vector3.INF) -> bool:
 		&"sparks", &"spark_shower": _sparks(at)
 		&"steam_burst": _steam(at)
 		&"alarm": _alarm(at)
+		&"round_start": _round_start()
+		&"super": _super_event()
+		&"ko": _ko_event()
+		&"throw": _throw_event()
+		&"wall_hit": _wall_hit_event()
 		_:
 			return false
 	runs += 1
@@ -184,3 +189,96 @@ func _alarm(at: Vector3) -> void:
 		tween.tween_property(light, "light_energy", 5.0, 0.3)
 		tween.tween_property(light, "light_energy", 0.4, 0.3)
 	tween.tween_callback(light.queue_free)
+
+func _round_start() -> void:
+	var at := Vector3.INF
+	if crowd:
+		at = _spots()[_rng.randi() % _spots().size()]
+	_alarm(at)
+
+func _super_event() -> void:
+	var spots := _spots("press")
+	if spots.is_empty():
+		spots = _spots()
+	for i in 5:
+		var spot := spots[_rng.randi() % spots.size()] + Vector3(_rng.randf_range(-0.3, 0.3), 0.1, 0.4)
+		var timer := get_tree().create_timer(i * _rng.randf_range(0.06, 0.16))
+		timer.timeout.connect(func() -> void: _flash_super(spot))
+
+func _flash_super(spot: Vector3) -> void:
+	if not is_inside_tree():
+		return
+	var light := OmniLight3D.new()
+	light.light_color = Color(1.0, 0.9, 0.4)
+	light.light_energy = 8.0
+	light.omni_range = 6.0
+	light.shadow_enabled = false
+	light.position = spot
+	add_child(light)
+	var tween := create_tween()
+	tween.tween_property(light, "light_energy", 0.0, 0.2)
+	tween.tween_callback(light.queue_free)
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.1
+	mesh.height = 0.2
+	mesh.material = _unshaded(Color(1.0, 0.8, 0.3))
+	var particles := _particles(spot, 20, 1.0, mesh, Color(1.0, 0.8, 0.35), Vector2(1.0, 3.0), Vector3(0, -8.0, 0), 50.0)
+	get_tree().create_timer(1.5).timeout.connect(particles.queue_free)
+
+func _ko_event() -> void:
+	var at := Vector3.INF
+	if crowd:
+		at = _spots()[_rng.randi() % _spots().size()]
+	if at != Vector3.INF:
+		_atom_ko(at)
+
+func _atom_ko(at: Vector3) -> void:
+	var light := OmniLight3D.new()
+	light.light_color = Color(1.0, 0.5, 0.0)
+	light.omni_range = 8.0
+	light.light_energy = 0.0
+	light.shadow_enabled = false
+	light.position = at
+	add_child(light)
+	var tween := create_tween()
+	tween.tween_property(light, "light_energy", 6.0, 0.2)
+	tween.tween_property(light, "light_energy", 0.5, 0.2)
+	tween.tween_callback(light.queue_free)
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.15
+	mesh.height = 0.3
+	mesh.material = _unshaded(Color(1.0, 0.7, 0.3))
+	var particles := _particles(mesh.position, 30, 1.5, mesh, Color(1.0, 0.8, 0.4), Vector2(2.0, 4.0), Vector3(0, -8.0, 0), 60.0)
+	get_tree().create_timer(2.0).timeout.connect(particles.queue_free)
+
+func _throw_event() -> void:
+	var from := _spots()
+	for i in 4:
+		var mesh := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = Vector3.ONE * 0.1
+		mesh.mesh = box
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color.from_hsv(_rng.randf(), 0.5, 0.8)
+		mesh.material_override = mat
+		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var start := from[_rng.randi() % from.size()] - Vector3(0, 0.5, 0)
+		var end := Vector3(_rng.randf_range(-5.0, 5.0), 0.0, _rng.randf_range(-4.0, -2.0))
+		var apex := _rng.randf_range(1.0, 2.0)
+		mesh.position = start
+		add_child(mesh)
+		var tween := create_tween()
+		tween.tween_interval(i * 0.1)
+		var fly := func(t: float) -> void:
+			var p := start.lerp(end, t)
+			p.y += sin(t * PI) * apex
+			mesh.position = p
+			mesh.rotation += Vector3(0.3, 0.2, 0.1) * 0.05
+		tween.tween_method(fly, 0.0, 1.0, _rng.randf_range(0.8, 1.2))
+		tween.tween_callback(mesh.queue_free)
+
+func _wall_hit_event() -> void:
+	var at := Vector3.INF
+	if crowd:
+		at = _spots()[_rng.randi() % _spots().size()] + Vector3(0, 0.5, 0)
+	_steam(at)
