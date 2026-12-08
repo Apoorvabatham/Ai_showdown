@@ -200,7 +200,9 @@ const MOVESETS := {
 		stats = {archetype = "Armoured Powerhouse"},
 		tweak = {
 			# Executive Order: the lariat soaks up a hit while it spins up.
-			spinning_lariat = {armor_hits = 1, damage = 40},
+			# Recovery 20 -> 26: once the CPU used it as its jab-string finisher (C43 AI fix)
+			# a blocked spin was nearly free, and Xi's Fortress lost 4/24 to it.
+			spinning_lariat = {armor_hits = 1, damage = 40, recovery = 26},
 			# Trade War Tackle: an armoured charge.
 			shoulder_tackle = {armor_hits = 1, damage = 84, animation = &"style/donald_shove", animation_impact = 0.32, startup = 18, active = 4, recovery = 20},
 			# Big wind-up haymaker.
