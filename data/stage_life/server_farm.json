@@ -15,9 +15,9 @@
       "High traffic incoming!",
       "Nodes deployed!",
       "Latency under 1 millisecond!",
-      "GPU cluster is warm!",
-      "Batch job incoming!",
-      "Spinning up containers!",
+      "Who needs a staging server?",
+      "No rollbacks in this fight!",
+      "Two fighters, zero backups!",
       "Uptime streak at risk!",
       "Prod deploy on Friday!"
     ],
@@ -26,18 +26,18 @@
       "Cooling line ruptured!",
       "Kernel panic!",
       "Reroute that traffic!",
-      "Someone unplugged the wrong rack!",
-      "That's a thermal event!",
+      "Wrong rack unplugged!",
+      "Five nines? Down to zero!",
       "OOM killer strikes!",
       "Ping spiked to 9999ms!",
-      "Check the error logs!"
+      "Stack overflow in the jaw!"
     ],
     "super": [
       "THROTTLING OVERLOAD!",
       "500 INTERNAL SERVER ERROR!",
       "Power surge on Row A!",
       "Spill into backup zone!",
-      "SINGULARITY INCOMING!",
+      "DDoS AT POINT BLANK!",
       "BLUE SCREEN OF PAIN!",
       "ALL FANS AT 100%!"
     ],
@@ -53,7 +53,7 @@
     "throw": [
       "Cables severed!",
       "Watch the fiber bundle!",
-      "Mind the coolant pipes!",
+      "Tossed straight into /dev/null!",
       "Flung into cold storage!",
       "Unscheduled migration!"
     ],
@@ -61,8 +61,8 @@
       "Rack mounting compromised!",
       "Thermal alarm triggered!",
       "That's a bent bezel!",
-      "Dented the blade rack!",
-      "UPS battery alarmed!"
+      "Slammed into the patch panel!",
+      "That shook the raised floor!"
     ]
   },
   "events": {

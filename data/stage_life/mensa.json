@@ -20,8 +20,8 @@
       "Clear the cafeteria!",
       "Two entering, one gets dessert!",
       "Fight for the last schnitzel!",
-      "The algorithm says eat first!",
-      "Pop quiz at the counter!",
+      "No laptops at the lunch table!",
+      "Order number 42: FIGHT!",
       "Free pizza in the hall!",
       "Espresso shots kicking in!",
       "Thesis defense starts now!"
@@ -29,9 +29,9 @@
     "big_hit": [
       "My soup!",
       "Clean up on table four!",
-      "That's coming out of your stipend!",
+      "Coming out of your stipend!",
       "Did you see that tray fly?!",
-      "That's a failed peer review!",
+      "That hit harder than finals!",
       "My gradient is exploding!",
       "Dropped the mystery meat!",
       "Reviewer two strikes hard!",
@@ -42,25 +42,25 @@
       "Quantum leap in action!",
       "Check their learning rate!",
       "Call campus security!",
-      "GRADIENT DESCENT: SOUP!",
-      "OVERFITTING THE SOUP!",
-      "FULL CAFFEINE OVERDRIVE!"
+      "PUBLISH OR PERISH!",
+      "STOCHASTIC SMACKDOWN!",
+      "DEADLINE-DAY RAGE!"
     ],
     "ko": [
       "Down goes the postdoc!",
       "Check please!",
       "Tab is settled!",
       "Paper rejected with prejudice!",
-      "Model left the cafeteria!",
+      "Grant funding denied!",
       "Back to undergrad!",
-      "Stipend revoked!"
+      "Class dismissed!"
     ],
     "throw": [
       "Watch the salad bar!",
       "Direct hit on the tray stack!",
-      "Mind the tensor of trays!",
+      "Table service, airmail!",
       "Tossed like a draft paper!",
-      "Watch the pudding cups!"
+      "Someone catch that bagel!"
     ],
     "wall_hit": [
       "Rattled the vending machine!",
