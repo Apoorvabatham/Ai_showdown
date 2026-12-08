@@ -344,6 +344,7 @@ func _initialize() -> void:
 	await face_tests()
 	specials_tests()
 	engine_feature_tests()
+	await fighter_review_tests()
 	await character_specials_tests()
 	await versus_tests()
 	await training_tests()
@@ -1065,6 +1066,71 @@ func engine_feature_tests() -> void:
 	check("meter drain: the jab steals meter", p1.meter >= 200 and p2.meter < 150, "p1 %d p2 %d" % [p1.meter, p2.meter])
 	restore_move(p1, "LP", old)
 	step(30)
+
+
+func fighter_review_tests() -> void:
+	var D := DummyController.Mode
+	var gs = root.get_node("GameState")
+
+	# 1. Interrupted thrower releases THROWN defender (no stuck THROWN state).
+	var old_sky := patch_move(p1, "236P", {projectile_origin = &"sky", projectile_speed = 5.5, startup = 4, active = 2, recovery = 6})
+	reset(D.STAND)
+	p1.position.x = -0.45; p2.position.x = 0.45
+	step(2)
+	press(InputBuffer.POWER)
+	wait_until(func() -> bool: return p1.is_actionable() and p1.projectile != null, 20)
+	p2.controller = ctl2
+	ctl2.buttons = InputBuffer.LP | InputBuffer.LK
+	step(Fighter.THROW_STARTUP + 2)
+	var grabbed := p2.state == Fighter.State.THROW and p1.state == Fighter.State.THROWN
+	step(60)
+	check("interrupted thrower frees THROWN defender", grabbed and p1.is_actionable() and p2.is_actionable(),
+		"grabbed=%s p1=%s p2=%s" % [grabbed, state_name(p1), state_name(p2)])
+	p2.controller = m.dummy; ctl2.dir = 5
+	restore_move(p1, "236P", old_sky)
+
+	# 2. Interrupted command grab does not leak grab_move into the next normal throw.
+	reset(D.STAND)
+	p1.position.x = -0.45; p2.position.x = 0.45
+	step(2)
+	var cmd := p1._move_for_input("236P").duplicate() as MoveData
+	cmd.command_grab = true; cmd.damage = 250
+	p1.current_move = cmd
+	p1.on_command_grab()
+	p2.on_grabbed_by(p1, false)
+	step(Fighter.THROW_HOLD_FRAMES + 2)
+	p1.receive_hit(p2, p2._move_for_input("LP"))
+	wait_until(func() -> bool: return p1.is_actionable() and p2.is_actionable(), 160)
+	p1.position.x = -0.45; p2.position.x = 0.45
+	step(2)
+	var hp_before := p2.health
+	ctl.buttons = InputBuffer.LP | InputBuffer.LK
+	step(Fighter.THROW_STARTUP + Fighter.THROW_HOLD_FRAMES + 20)
+	check("interrupted command grab does not leak into next throw", hp_before - p2.health == p1.data.throw_damage,
+		"dmg %d vs %d" % [hp_before - p2.health, p1.data.throw_damage])
+
+	# 3. Super follow-up (~*) cannot cancel into a special on connect.
+	gs.player_character = gs.roster[2]; gs.p2_character = gs.roster[0]
+	change_scene_to_file("res://scenes/fight.tscn")
+	await process_frame; await process_frame
+	m = current_scene; m.set_physics_process(false)
+	p1 = m.fighters[0]; p2 = m.fighters[1]; p1.controller = ctl
+	reset(D.STAND_BLOCK)
+	p1.position.x = -0.45; p2.position.x = 0.45
+	step(2)
+	p1.add_meter(Fighter.MAX_METER)
+	press(InputBuffer.SUPER)
+	wait_until(func() -> bool: return p1.current_move != null and p1.current_move.input.begins_with("~") and p1.move_has_hit, 120)
+	wait_until(func() -> bool: return p1.hitstop == 0, 25)
+	press(InputBuffer.POWER)
+	check("super follow-up cannot cancel into a special",
+		p1.current_move == null or p1.current_move.input.begins_with("~"),
+		p1.current_move.input if p1.current_move else "none")
+	gs.player_character = gs.roster[0]; gs.p2_character = gs.roster[2]
+	change_scene_to_file("res://scenes/fight.tscn")
+	await process_frame; await process_frame
+	m = current_scene; m.set_physics_process(false)
+	p1 = m.fighters[0]; p2 = m.fighters[1]; p1.controller = ctl
 
 
 func character_specials_tests() -> void:
@@ -5913,6 +5979,12 @@ func showdown_tests() -> void:
 			opp_f._start_move(opp_special2, false)
 	check("Showdown C10: AGI adapted to new special during run-on",
 		agi_f.mimicked_move == opp_special2 and agi_f.mimicked_move != saved_mimicked)
+	if opp_special2:
+		var adapted_specials := agi_f._specials.duplicate(true)
+		var adapted_state := agi_f.save_state()
+		agi_f.load_state(adapted_state)
+		check("Showdown C10: adapted mimicry replaces prior move without rollback drift",
+			agi_f._specials == adapted_specials)
 
 	# Load state back to saved snapshot
 	agi_f.load_state(saved_state)
@@ -5922,6 +5994,14 @@ func showdown_tests() -> void:
 	check("Showdown C10: look variant follows boss_phase after load",
 		agi_f.model != null and agi_f.model.look_variant == 1)
 	agi_f.phase_changed.disconnect(on_phase_changed)
+
+	agi_f.reset_to(Vector3(1.5, 0, 0))
+	var reset_specials := agi_f._specials.duplicate(true)
+	var reset_state := agi_f.save_state()
+	agi_f.load_state(reset_state)
+	check("Showdown C10: reset_to clears mimicked specials cleanly for rollback",
+		agi_f.mimicked_move == null and agi_f._specials == reset_specials
+		and agi_f._specials.all(func(s: Array) -> bool: return agi_f.data.moves.has(s[0])))
 
 	agi_f.queue_free()
 	opp_f.queue_free()

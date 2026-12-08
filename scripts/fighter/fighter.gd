@@ -272,13 +272,19 @@ func setup(character: CharacterData, fighter_controller: FighterController, alt_
 	alt = alt_look
 	name = character.display_name
 	health = character.max_health
+	_build_base_specials()
+	_easy = EasySpecials.slots(data)
+
+
+func _build_base_specials() -> void:
 	_specials.clear()
+	if data == null:
+		return
 	for motion: String in MOTION_PRIORITY:
 		for move in data.moves:
 			if move.motion() == motion:
 				var window := SUPER_MOTION_WINDOW if move.super_move or motion.length() >= 5 else MOTION_WINDOW
 				_specials.append([move, motion, _motion_sequence(motion), _special_buttons(move.input.substr(motion.length())), window])
-	_easy = EasySpecials.slots(data)
 
 
 func _ready() -> void:
@@ -312,6 +318,7 @@ func reset_to(spawn_position: Vector3) -> void:
 		model.set_look_variant(-1)
 	opponent_specials_used.clear()
 	mimicked_move = null
+	_rebuild_mimicked_specials()
 	health = data.max_health
 	hitstop = 0
 	stun = 0
@@ -490,7 +497,10 @@ func tick() -> void:
 			_tick_throw()
 		State.THROWN:
 			velocity = Vector3.ZERO
-			if throw_techable and state_frame <= THROW_TECH_WINDOW and _throw_pressed():
+			if opponent == null or opponent.state != State.THROW or opponent.throw_grab_frame < 0:
+				throw_techable = true
+				_return_to_neutral()
+			elif throw_techable and state_frame <= THROW_TECH_WINDOW and _throw_pressed():
 				_tech_throw()
 		State.TECH:
 			if state_frame >= TECH_FRAMES:
@@ -514,6 +524,7 @@ func _tick_neutral() -> void:
 		input.consume(InputBuffer.LK)
 		velocity = Vector3.ZERO
 		throw_grab_frame = -1
+		grab_move = null
 		_set_state(State.THROW)
 		return
 	if _try_attack(false):
@@ -660,7 +671,7 @@ func _try_attack(cancel_only: bool) -> bool:
 func _try_special(cancel_only: bool) -> bool:
 	if cancel_only:
 		var since_active := state_frame - current_move.startup - current_move.active
-		if current_move.super_move or since_active > SPECIAL_CANCEL_WINDOW or position.y > 0.0:
+		if current_move.super_move or current_move.input.begins_with("~") or since_active > SPECIAL_CANCEL_WINDOW or position.y > 0.0:
 			return false
 	if _try_easy_special(cancel_only):
 		return true
@@ -968,6 +979,12 @@ func _return_to_neutral() -> void:
 
 
 func _set_state(new_state: State, crouch: bool = false) -> void:
+	if state == State.THROW and new_state != State.THROW:
+		if throw_grab_frame >= 0 and opponent and opponent.state == State.THROWN:
+			opponent.throw_techable = true
+			opponent._return_to_neutral()
+		throw_grab_frame = -1
+		grab_move = null
 	if new_state != State.JUMP and new_state != State.LANDING:
 		_landing_frames = LANDING_FRAMES # only a rising move's own fall keeps the extra lag
 	state = new_state
@@ -1209,17 +1226,17 @@ func _register_mimicked_move(move: MoveData) -> void:
 	var motion := move.motion()
 	if motion == "":
 		return
+	_build_base_specials()
 	var window := SUPER_MOTION_WINDOW if move.super_move or motion.length() >= 5 else MOTION_WINDOW
 	var entry := [move, motion, _motion_sequence(motion), _special_buttons(move.input.substr(motion.length())), window]
-	_specials = _specials.filter(func(s: Array) -> bool: return s[0] != mimicked_move and s[0] != move)
+	_specials = _specials.filter(func(s: Array) -> bool: return s[0] != move)
 	_specials.push_front(entry)
 
 
 func _rebuild_mimicked_specials() -> void:
 	if not is_boss():
 		return
-	if data and data.moves:
-		_specials = _specials.filter(func(s: Array) -> bool: return data.moves.has(s[0]))
+	_build_base_specials()
 	if mimicked_move != null:
 		_register_mimicked_move(mimicked_move)
 
