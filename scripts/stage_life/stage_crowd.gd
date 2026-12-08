@@ -110,6 +110,11 @@ func load_file(path: String) -> bool:
 
 
 func load_data(data: Dictionary) -> void:
+	for bubble in _bubbles:
+		if is_instance_valid(bubble):
+			bubble.queue_free()
+	_bubbles.clear()
+	_key_time.clear()
 	for actor in actors:
 		actor.queue_free()
 	actors.clear()

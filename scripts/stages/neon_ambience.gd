@@ -47,7 +47,16 @@ func _ready() -> void:
 		if light:
 			_blinks[light] = light.light_energy
 	if blink_material:
-		_blink_energy = blink_material.emission_energy_multiplier
+		# Keep the scene's original emission energy on the shared material so leaving
+		# during an off-blink does not decay the base brightness on re-entry.
+		if not blink_material.has_meta(&"_base_emission"):
+			blink_material.set_meta(&"_base_emission", blink_material.emission_energy_multiplier)
+		_blink_energy = blink_material.get_meta(&"_base_emission")
+
+
+func _exit_tree() -> void:
+	if blink_material and blink_material.has_meta(&"_base_emission"):
+		blink_material.emission_energy_multiplier = blink_material.get_meta(&"_base_emission")
 
 
 func _process(delta: float) -> void:

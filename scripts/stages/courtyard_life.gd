@@ -147,6 +147,13 @@ func _ready() -> void:
 	_cat = stage.get_node_or_null("Cat")
 	_jet = stage.get_node_or_null("Jet")
 	_sound = stage.get_node_or_null("Sound")
+	if _world and _world.environment:
+		# Duplicate before _apply_day() mutates sky/fog/exposure (High graphics keeps the shared resource).
+		_world.environment = _world.environment.duplicate()
+		if _world.environment.sky:
+			_world.environment.sky = _world.environment.sky.duplicate()
+			if _world.environment.sky.sky_material:
+				_world.environment.sky.sky_material = _world.environment.sky.sky_material.duplicate()
 	if _lamp:
 		_lamp_energy = _lamp.light_energy
 	if _fill:
@@ -154,9 +161,15 @@ func _ready() -> void:
 	if _neon:
 		_neon_color = _neon.modulate
 	if lamp_material:
-		_lamp_emission = lamp_material.emission_energy_multiplier
+		if not lamp_material.has_meta(&"_base_emission"):
+			lamp_material.set_meta(&"_base_emission", lamp_material.emission_energy_multiplier)
+		_lamp_emission = lamp_material.get_meta(&"_base_emission")
 	if window_material:
-		_window_emission = window_material.emission_energy_multiplier
+		if not window_material.has_meta(&"_base_emission"):
+			window_material.set_meta(&"_base_emission", window_material.emission_energy_multiplier)
+		_window_emission = window_material.get_meta(&"_base_emission")
+	if shop_material and not shop_material.has_meta(&"_base_emission"):
+		shop_material.set_meta(&"_base_emission", shop_material.emission_energy_multiplier)
 	if _cat:
 		_cat_home = _cat.position
 	for path in lanterns:
@@ -173,6 +186,19 @@ func _ready() -> void:
 	day = idle_day
 	day_target = idle_day
 	_connect_fight.call_deferred()
+
+
+func _exit_tree() -> void:
+	if lamp_material and lamp_material.has_meta(&"_base_emission"):
+		lamp_material.emission_energy_multiplier = lamp_material.get_meta(&"_base_emission")
+	if window_material and window_material.has_meta(&"_base_emission"):
+		window_material.emission_energy_multiplier = window_material.get_meta(&"_base_emission")
+	if shop_material and shop_material.has_meta(&"_base_emission"):
+		shop_material.emission_energy_multiplier = shop_material.get_meta(&"_base_emission")
+	if skyline_material:
+		skyline_material.set_shader_parameter("day", 0.0)
+	if laundry_material:
+		laundry_material.set_shader_parameter("gust", 0.0)
 
 
 ## Settings and particles are adjusted by Stage._ready, which runs after ours: read the
