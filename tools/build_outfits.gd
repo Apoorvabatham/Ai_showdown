@@ -340,8 +340,9 @@ func _showdown_specs() -> Dictionary:
 			Color(0.9, 0.9, 0.92), Color(0.12, 0.12, 0.14), Color(0.12, 0.12, 0.12)),
 		"donald": _suit_spec(navy, white_shirt, Color(0.75, 0.06, 0.08), Color(0.05, 0.05, 0.05),
 			Color(0.12, 0.12, 0.13), Color(0.12, 0.2, 0.55), true),
-		"xi": _zhongshan_spec(Color(0.12, 0.13, 0.16), Color(0.05, 0.05, 0.05),
-			Color(0.18, 0.22, 0.19), Color(0.06, 0.06, 0.06)),
+		# Dark charcoal business suit, white shirt, dark red tie (alt: mid-grey suit, navy tie).
+		"xi": _suit_spec(Color(0.11, 0.115, 0.13), white_shirt, Color(0.48, 0.05, 0.07), Color(0.04, 0.04, 0.04),
+			Color(0.22, 0.23, 0.25), Color(0.08, 0.13, 0.30)),
 		"algorithm": _bodysuit_spec(Color(0.04, 0.045, 0.06), Color(0.15, 0.95, 1.0), Color(1.0, 0.25, 0.85), [
 			[Color(0.03, 0.075, 0.045), Color(0.45, 1.0, 0.3)],
 			[Color(0.12, 0.02, 0.03), Color(1.0, 0.15, 0.05)],
