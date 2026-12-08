@@ -14,6 +14,11 @@ var scene: SuperScene
 var _hidden: Array[Node] = []
 
 
+func _init() -> void:
+	# Stay active while paused so PauseMenu inside the hidden HUD can be shown and focused.
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
 func setup(fight_manager: Node) -> void:
 	fight = fight_manager
 	fight.cinematic_started.connect(_on_cinematic_started)
@@ -35,8 +40,19 @@ func _on_cinematic_started(attacker: Fighter, defender: Fighter, move: MoveData)
 
 
 func _process(_delta: float) -> void:
-	if scene and fight.freeze_ticks <= 0:
+	if scene == null:
+		return
+	if fight.freeze_ticks <= 0:
 		end_scene()
+		return
+	if fight.hud and _hidden.has(fight.hud):
+		var paused := get_tree().paused
+		if paused and not fight.hud.visible:
+			fight.hud.visible = true
+			if fight.hud.pause_menu.visible:
+				fight.hud.show_pause()
+		elif not paused and fight.hud.visible:
+			fight.hud.visible = false
 
 
 func end_scene() -> void:
@@ -50,6 +66,8 @@ func end_scene() -> void:
 	_hidden.clear()
 	fight.camera.make_current()
 	finished.aftermath()
+	if finished.get_parent():
+		finished.get_parent().remove_child(finished)
 	finished.queue_free()
 
 

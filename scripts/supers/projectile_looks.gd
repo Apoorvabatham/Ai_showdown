@@ -63,7 +63,9 @@ static func orient(look: StringName, direction: Vector3, seed_value: int) -> Bas
 		return Basis.looking_at(flat.normalized()) if flat.length_squared() > 0.001 else Basis.IDENTITY
 	if look == &"mini_rocket" or look == &"rulebook" or look == &"word_token" or look == &"net_node" or look == &"feed_card":
 		# Nose (-Z) along the flight direction.
-		return Basis.looking_at(direction.normalized() if direction.length_squared() > 0.001 else Vector3.FORWARD)
+		var dir := direction.normalized() if direction.length_squared() > 0.001 else Vector3.FORWARD
+		var up := Vector3.FORWARD if absf(dir.y) > 0.99 else Vector3.UP
+		return Basis.looking_at(dir, up)
 	if look == &"gpu" or look == &"container" or look == &"money_bag":
 		var rng := RandomNumberGenerator.new()
 		rng.seed = seed_value
