@@ -82,6 +82,7 @@ func _ready() -> void:
 	column.add_child(buttons)
 	var reset := _button("Reset to Defaults", 26, Vector2(300, 56))
 	reset.pressed.connect(func() -> void:
+		_capture = {}
 		InputSetup.reset_player(_player)
 		Settings.save_settings()
 		_status.text = "Player %s controls reset." % _player.substr(1)
@@ -94,6 +95,9 @@ func _ready() -> void:
 
 
 func _select_player(player: String) -> void:
+	if not _capture.is_empty():
+		_capture = {}
+		_status.text = ""
 	_player = player
 	for i in _tabs.size():
 		_tabs[i].button_pressed = (i == (0 if player == "p1" else 1))
@@ -110,6 +114,7 @@ func _refresh() -> void:
 		focused_action = focus.get_meta(&"action")
 		focused_kind = focus.get_meta(&"kind")
 	for child in _list.get_children():
+		_list.remove_child(child)
 		child.queue_free()
 	_list.add_child(_label("ACTION", 22, Color(0.6, 0.62, 0.7)))
 	_list.add_child(_label("KEYBOARD", 22, Color(0.6, 0.62, 0.7), HORIZONTAL_ALIGNMENT_CENTER))
@@ -131,11 +136,16 @@ func _refresh() -> void:
 		if action == focused_action:
 			var target: Button = key if focused_kind == "key" else _list.get_child(_list.get_child_count() - 1) as Button
 			if target:
-				target.call_deferred(&"grab_focus")
+				call_deferred(&"_focus_if_in_tree", target)
 	if focused_action == "" and first:
-		first.call_deferred(&"grab_focus")
+		call_deferred(&"_focus_if_in_tree", first)
 	_controller.highlight = -1
 	_controller.queue_redraw()
+
+
+func _focus_if_in_tree(button: Button) -> void:
+	if is_instance_valid(button) and button.is_inside_tree():
+		button.grab_focus()
 
 
 func _binding_button(action: String, kind: String, text: String) -> Button:
@@ -151,7 +161,9 @@ func _binding_button(action: String, kind: String, text: String) -> Button:
 
 
 func _start_capture(action: String, kind: String, button: Button) -> void:
-	_capture = {action = action, kind = kind, button = button, started = Time.get_ticks_msec()}
+	if not _capture.is_empty() and is_instance_valid(_capture.get("button")):
+		(_capture.button as Button).text = str(_capture.get("orig_text", ""))
+	_capture = {action = action, kind = kind, button = button, orig_text = button.text, started = Time.get_ticks_msec()}
 	button.text = "..."
 	_status.text = "Press a %s for %s   (Esc / Start to cancel)" % [
 		"key" if kind == "key" else "gamepad button", InputSetup.ACTION_NAMES[action]]

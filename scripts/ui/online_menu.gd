@@ -206,7 +206,9 @@ func _on_connected() -> void:
 	Net.local_pick = -1
 	Net.remote_pick = -1
 	GameState.mode = GameState.Mode.ONLINE
-	get_tree().create_timer(1.2).timeout.connect(func() -> void:
+	var tween := create_tween()
+	tween.tween_interval(1.2)
+	tween.tween_callback(func() -> void:
 		if Net.is_active():
 			get_tree().change_scene_to_file(CHARACTER_SELECT_SCENE))
 
