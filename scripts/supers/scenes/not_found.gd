@@ -45,6 +45,9 @@ func build() -> void:
 	_page_error = window.find_child("PageError", true, false) as Node3D
 	_page_loading = window.find_child("PageLoading", true, false) as Node3D
 	_page_tint = window.find_child("PageTint", true, false) as MeshInstance3D
+	if _page_tint and _page_tint.material_override:
+		# Avoid mutating the shared PackedScene material across scene interruptions.
+		_page_tint.material_override = _page_tint.material_override.duplicate()
 	if _url_label:
 		_url_label.text = ""
 	if _page_error:
@@ -110,7 +113,7 @@ func run() -> void:
 		_page_error.scale = Vector3.ONE * 0.3
 		var slam := create_tween()
 		slam.tween_property(_page_error, "scale", Vector3.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	if _page_tint:
+	if _page_tint and _page_tint.material_override is StandardMaterial3D:
 		(_page_tint.material_override as StandardMaterial3D).albedo_color = Color(1.0, 0.82, 0.82)
 	shot("browser_void", "Cam_Wide", window.global_position + Vector3(0, 1.6, 0))
 	victim.face = &"shout"
@@ -137,7 +140,7 @@ func run() -> void:
 		_page_error.visible = false
 	if _page_loading:
 		_page_loading.visible = true
-	if _page_tint:
+	if _page_tint and _page_tint.material_override is StandardMaterial3D:
 		(_page_tint.material_override as StandardMaterial3D).albedo_color = PAGE_COLOR
 	if _progress:
 		_progress.scale.x = 0.001

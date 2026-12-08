@@ -72,7 +72,7 @@ func _process(_delta: float) -> void:
 # --- Helpers ---------------------------------------------------------------------
 
 func wait(seconds: float) -> Signal:
-	return get_tree().create_timer(seconds).timeout
+	return get_tree().create_timer(seconds, false).timeout
 
 
 ## Loads a set (hidden until show_set) at `offset` from the scene origin. Its

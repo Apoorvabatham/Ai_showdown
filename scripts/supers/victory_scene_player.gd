@@ -47,6 +47,8 @@ func end_scene() -> void:
 			node.visible = true
 	_hidden.clear()
 	fight.camera.make_current()
+	if finished.get_parent():
+		finished.get_parent().remove_child(finished)
 	finished.queue_free()
 
 
