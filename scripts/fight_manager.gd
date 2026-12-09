@@ -223,6 +223,35 @@ func _ready() -> void:
 	# test suite, smoke tests) skip it: nobody is there to press a button.
 	if DisplayServer.get_name() != "headless":
 		show_how_to_play_first_time()
+	# Listen for gamepad connection changes to re-apply input bindings and pause if needed.
+	InputSetup.joypads_changed.connect(_on_joypads_changed)
+
+
+func _exit_tree() -> void:
+	if InputSetup.joypads_changed.is_connected(_on_joypads_changed):
+		InputSetup.joypads_changed.disconnect(_on_joypads_changed)
+
+
+## Called when gamepads are connected or disconnected. Re-applies input bindings and
+## pauses the fight if a player's gamepad was disconnected during active gameplay.
+func _on_joypads_changed() -> void:
+	if is_online() or is_replay() or is_demo():
+		return # online/replay/demo handle input differently or have no local players
+	# Re-apply bindings so new device indices are picked up.
+	InputSetup.apply(Settings.swap_pads)
+	# If a local player's gamepad was disconnected during the fight, pause.
+	if phase == Phase.FIGHT and not get_tree().paused:
+		var p1_pad := InputSetup.pad_device("p1")
+		var p2_pad := InputSetup.pad_device("p2")
+		var p1_uses_pad := p1_pad in Input.get_connected_joypads() and fighters[0].controller is PlayerController
+		var p2_uses_pad := p2_pad in Input.get_connected_joypads() and fighters[1].controller is PlayerController
+		# If a player using a gamepad lost their device, pause.
+		# Note: we can't easily detect which specific device was lost, so we check if
+		# the expected device is still connected. If not, pause.
+		if (fighters[0].controller is PlayerController and p1_pad not in Input.get_connected_joypads()) or \
+		   (fighters[1].controller is PlayerController and p2_pad not in Input.get_connected_joypads()):
+			get_tree().paused = true
+			hud.show_pause()
 
 
 ## The first-launch card is shown once ever. Online matches and replays aren't the

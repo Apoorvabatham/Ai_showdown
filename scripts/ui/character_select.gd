@@ -99,11 +99,20 @@ func _ready() -> void:
 		_add_security_badge()
 		Net.lobby_changed.connect(_refresh_online)
 		_refresh_online()
+	# Listen for gamepad connection changes to refresh versus mode hints.
+	InputSetup.joypads_changed.connect(_on_joypads_changed)
 
 
 func _exit_tree() -> void:
 	if Net.lobby_changed.is_connected(_refresh_online):
 		Net.lobby_changed.disconnect(_refresh_online)
+	if InputSetup.joypads_changed.is_connected(_on_joypads_changed):
+		InputSetup.joypads_changed.disconnect(_on_joypads_changed)
+
+
+func _on_joypads_changed() -> void:
+	if _versus:
+		_refresh_versus()
 
 
 func _process(delta: float) -> void:

@@ -92,6 +92,18 @@ func _ready() -> void:
 	back.pressed.connect(_back)
 	buttons.add_child(back)
 	_select_player("p1")
+	# Listen for gamepad connection changes to refresh the controller view.
+	InputSetup.joypads_changed.connect(_on_joypads_changed)
+
+
+func _exit_tree() -> void:
+	if InputSetup.joypads_changed.is_connected(_on_joypads_changed):
+		InputSetup.joypads_changed.disconnect(_on_joypads_changed)
+
+
+func _on_joypads_changed() -> void:
+	_refresh()
+	_controller.queue_redraw()
 
 
 func _select_player(player: String) -> void:
