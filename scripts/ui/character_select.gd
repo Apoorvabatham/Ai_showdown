@@ -94,6 +94,7 @@ func _ready() -> void:
 		_cursor = start
 		_refresh_versus()
 	else:
+		_wire_grid_focus(cols)
 		(roster_box.get_child(start) as Button).grab_focus()
 	if GameState.is_online():
 		_add_security_badge()
@@ -170,6 +171,28 @@ func _versus_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		else:
 			_back_to_menu()
+
+
+## Explicit grid focus neighbors so focus_entered scale tweens never skew geometric lookup.
+func _wire_grid_focus(cols: int) -> void:
+	var count := roster_box.get_child_count()
+	for i in count:
+		var tile := roster_box.get_child(i) as Control
+		var row := i / cols
+		var row_start := row * cols
+		var row_end := mini(row_start + cols - 1, count - 1)
+		var col := i % cols
+		if cols > 1:
+			tile.focus_neighbor_left = roster_box.get_child(i - 1 if col > 0 else row_end).get_path()
+			tile.focus_neighbor_right = roster_box.get_child(i + 1 if i < row_end else row_start).get_path()
+		var bottom := i + cols if i + cols < count else col
+		var top := i - cols
+		if top < 0:
+			top = col
+			while top + cols < count:
+				top += cols
+		tile.focus_neighbor_top = roster_box.get_child(top).get_path()
+		tile.focus_neighbor_bottom = roster_box.get_child(bottom).get_path()
 
 
 ## Tiles in the grid: the roster plus the Random tile.
