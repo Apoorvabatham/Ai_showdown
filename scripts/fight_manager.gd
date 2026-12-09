@@ -101,6 +101,8 @@ var intro: FightIntro
 var recorder: ReplayRecorder
 ## Plays GameState.replay (REPLAY mode), else null.
 var replay_match: ReplayMatch
+## Latest [reason, sub] from _finish_round (cosmetic only; used if rollback reveals a K.O.).
+var _last_round_over: Array = []
 
 @onready var camera: ActionCamera = $ActionCamera
 @onready var hud: FightHud = $HUD
@@ -344,6 +346,7 @@ func start_match() -> void:
 
 
 func _start_round() -> void:
+	_last_round_over.clear()
 	_reset_round()
 	phase = Phase.INTRO
 	phase_ticks = 0
@@ -450,16 +453,38 @@ func _finish_round(winner: Fighter, reason: String) -> void:
 			hud.set_score(GameState.arcade.score)
 	else:
 		sub = "DRAW"
+	_last_round_over = [reason, sub]
 	if not resimulating:
-		hud.announce(reason, sub, true)
-		Audio.sfx(&"bell", -3.0)
-		if reason == "TIME":
-			Audio.voice("time")
-		elif sub == "PERFECT":
-			Audio.voice("flawless_victory")
-		elif sub == "DRAW":
-			Audio.voice("its_a_tie")
+		_announce_round_over(reason, sub)
 	round_ended.emit(winner, reason)
+
+
+func _announce_round_over(reason: String, sub: String) -> void:
+	hud.announce(reason, sub, true)
+	Audio.sfx(&"bell", -3.0)
+	if reason == "TIME" and sub == "PERFECT":
+		Audio.voice_sequence(["time", "flawless_victory"])
+	elif reason == "TIME" and sub == "DRAW":
+		Audio.voice_sequence(["time", "its_a_tie"])
+	elif reason == "TIME":
+		Audio.voice("time")
+	elif sub == "PERFECT":
+		Audio.voice("flawless_victory")
+	elif sub == "DRAW":
+		Audio.voice("its_a_tie")
+
+
+## Called after a rollback that entered ROUND_OVER from FIGHT without playing the call-out.
+func announce_last_round_over() -> void:
+	if _last_round_over.size() == 2:
+		_announce_round_over(_last_round_over[0], _last_round_over[1])
+
+
+## Called after a rollback that undid a false predicted ROUND_OVER back into FIGHT.
+func cancel_round_over_announcement() -> void:
+	hud.announce("")
+	Audio.stinger(&"")
+	Audio.voice("")
 
 
 func _after_round() -> void:
@@ -600,10 +625,18 @@ func _physics_process(_delta: float) -> void:
 func _start_when_on_screen() -> void:
 	for i in 2:
 		await RenderingServer.frame_post_draw
+	if not is_inside_tree():
+		return
 	Audio.music(stage.music)
+	while is_inside_tree() and get_tree().paused:
+		await get_tree().process_frame
+	if not is_inside_tree():
+		return
 	if intro and not intro.is_done(): # set up at the end of _ready: the first frame is its shot
 		intro.hold = false
 		await intro.finished
+	if not is_inside_tree():
+		return
 	intro = null
 	_waiting_for_screen = false
 	if phase == Phase.INTRO and phase_ticks == 0 and not is_training():
