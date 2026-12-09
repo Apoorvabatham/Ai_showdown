@@ -488,9 +488,9 @@ func _add_tile_badge(button: Button, side: float) -> void:
 	var badge := Label.new()
 	badge.visible = false
 	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	badge.add_theme_font_size_override("font_size", clampi(int(side * 0.10), 12, 18))
+	badge.add_theme_font_size_override("font_size", clampi(int(side * 0.12), 16, 20))
 	badge.add_theme_color_override("font_color", Color.WHITE)
-	badge.add_theme_constant_override("outline_size", 4)
+	badge.add_theme_constant_override("outline_size", 5)
 	badge.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.95))
 	var bg := StyleBoxFlat.new()
 	bg.set_corner_radius_all(6)

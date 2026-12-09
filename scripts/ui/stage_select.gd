@@ -56,7 +56,7 @@ func _ready() -> void:
 	_blurb_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_blurb_label.custom_minimum_size.x = 1280.0
 	column.add_child(_blurb_label)
-	column.add_child(_label("Left / Right to choose  ·  Enter / A to fight  ·  Esc to go back", 22, Color(0.5, 0.5, 0.55)))
+	column.add_child(_label("Left / Right to choose  ·  Enter / A to fight  ·  Esc to go back", 22, Color(0.8, 0.84, 0.9)))
 
 	for i in _cards.size():
 		_cards[i].focus_neighbor_left = _cards[(i - 1 + _cards.size()) % _cards.size()].get_path()
