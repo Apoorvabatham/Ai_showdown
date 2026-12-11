@@ -23,13 +23,13 @@ enum DisplayMode { WINDOWED, BORDERLESS, EXCLUSIVE }
 const DISPLAY_NAMES := ["Windowed", "Borderless Fullscreen", "Exclusive Fullscreen"]
 var display_mode: DisplayMode = DisplayMode.WINDOWED
 ## Window size when windowed (sizes that don't fit the screen are skipped in Options).
-const WINDOW_SIZES: Array[Vector2i] = [Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080), Vector2i(2560, 1440)]
+const WINDOW_SIZES: Array[Vector2i] = [Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080), Vector2i(2560, 1440), Vector2i(3840, 2160)]
 var window_size := 0
 ## 3D resolution: the fight is drawn at most this many lines tall and scaled up to the
 ## window; menus, HUD and text stay at full sharpness. 0 = the window's own resolution.
 ## A high-DPI screen at 3024×1898 draws about three times the pixels of 1080p.
-const RESOLUTIONS: Array[int] = [720, 900, 1080, 1440, 0]
-const RESOLUTION_NAMES := ["720p", "900p", "1080p", "1440p", "Native"]
+const RESOLUTIONS: Array[int] = [720, 900, 1080, 1440, 2160, 0]
+const RESOLUTION_NAMES := ["720p", "900p", "1080p", "1440p", "2160p", "Native"]
 var resolution := 2
 ## Graphics preset (measured on an integrated GPU, 1280×720: render scale, MSAA and glow
 ## are the big costs; volumetric fog and reflection probes cost about nothing, and FSR
