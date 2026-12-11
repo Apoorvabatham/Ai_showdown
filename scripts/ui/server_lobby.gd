@@ -143,6 +143,12 @@ func _watch(room_key: String) -> void:
 	_set_status("Joining as a spectator...", DIM)
 
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and get_viewport().gui_get_focus_owner() is LineEdit:
+		get_viewport().set_input_as_handled()
+		_back()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
@@ -218,6 +224,7 @@ func _on_message(msg: Dictionary) -> void:
 		"join_cancelled":
 			_join_prompt.visible = false
 			_set_status("They stopped asking. Still waiting for an opponent... (code %s)" % Net.room_code, DIM)
+			_update_controls()
 		"join_pending":
 			_set_status("Waiting for the host to accept...", DIM)
 		"join_declined":
@@ -429,7 +436,7 @@ func _update_controls() -> void:
 	var focus := get_viewport().gui_get_focus_owner()
 	for row: HBoxContainer in _rows.values():
 		row.visible = free
-	if not free and focus != null and _list.is_ancestor_of(focus):
+	if focus != null and (not focus.is_visible_in_tree() or (not free and _list.is_ancestor_of(focus)) or (focus is BaseButton and (focus as BaseButton).disabled)):
 		_back_button.grab_focus()
 	match Net.room_role:
 		"pending":

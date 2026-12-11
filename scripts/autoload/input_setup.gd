@@ -62,6 +62,7 @@ var _swap_pads := false
 
 func _ready() -> void:
 	bindings = default_bindings()
+	_setup_ui_pad_actions()
 	apply(false)
 	Input.joy_connection_changed.connect(_on_joy_connection_changed)
 
@@ -74,6 +75,25 @@ func _exit_tree() -> void:
 func _on_joy_connection_changed(_device: int, _connected: bool) -> void:
 	apply(_swap_pads)
 	joypads_changed.emit()
+
+
+## Ensures gamepad A / B trigger Godot's built-in ui_accept / ui_cancel actions so every
+## menu can be confirmed and backed out with a gamepad alone (matching the UI hints).
+func _setup_ui_pad_actions() -> void:
+	_ensure_pad_action(&"ui_accept", JOY_BUTTON_A)
+	_ensure_pad_action(&"ui_cancel", JOY_BUTTON_B)
+
+
+func _ensure_pad_action(action: StringName, button_index: JoyButton) -> void:
+	if not InputMap.has_action(action):
+		return
+	for ev in InputMap.action_get_events(action):
+		if ev is InputEventJoypadButton and (ev as InputEventJoypadButton).button_index == button_index:
+			return
+	var pad := InputEventJoypadButton.new()
+	pad.device = -1
+	pad.button_index = button_index
+	InputMap.action_add_event(action, pad)
 
 
 func default_bindings() -> Dictionary:
