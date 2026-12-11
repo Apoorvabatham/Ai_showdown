@@ -601,9 +601,9 @@ func _toggle(grid: GridContainer, label_text: String, value: bool, on_change: Ca
 ## toward the opponent) and lamps for all 7 buttons using the player's actual keys.
 class InputDisplay extends Control:
 	const GATE := 34.0
-	const COL_W := 72.0
-	const ROW_H := 50.0
-	const PILL_H := 28.0
+	const COL_W := 84.0
+	const ROW_H := 56.0
+	const PILL_H := 30.0
 	## Each entry: [InputBuffer bit, key/pad label, plain action label].
 	var lamps := [
 		[InputBuffer.LP, "L Punch", "L Punch"],
@@ -642,22 +642,25 @@ class InputDisplay extends Control:
 			var col_x := x_start + col * COL_W + COL_W * 0.5
 			var row_y := 4.0 + row * ROW_H
 			var key_text := str(lamp[1])
-			var key_size := 14
+			var key_size := 16
 			var text_w := font.get_string_size(key_text, HORIZONTAL_ALIGNMENT_LEFT, -1, key_size).x
 			if text_w > COL_W - 14.0:
-				key_size = 11
+				key_size = 13
 				text_w = font.get_string_size(key_text, HORIZONTAL_ALIGNMENT_LEFT, -1, key_size).x
-			var pill_w := clampf(text_w + 16.0, 38.0, COL_W - 6.0)
+			var pill_w := clampf(text_w + 16.0, 42.0, COL_W - 6.0)
 			pill.bg_color = Color(1.0, 0.45, 0.3) if on else Color(1, 1, 1, 0.16)
 			draw_style_box(pill, Rect2(col_x - pill_w * 0.5, row_y, pill_w, PILL_H))
 			var key_pos := Vector2(col_x - minf(text_w, pill_w - 8.0) * 0.5, row_y + PILL_H * 0.5 + key_size * 0.36)
+			draw_string_outline(font, key_pos, key_text, HORIZONTAL_ALIGNMENT_LEFT, pill_w - 8.0, key_size, 4, Color.BLACK)
 			draw_string(font, key_pos, key_text, HORIZONTAL_ALIGNMENT_LEFT, pill_w - 8.0, key_size,
-				Color.WHITE if on else Color(1, 1, 1, 0.85))
+				Color.WHITE if on else Color(0.95, 0.96, 1.0))
 			var plain := str(lamp[2])
-			var sub_w := font.get_string_size(plain, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
-			var sub_pos := Vector2(col_x - sub_w * 0.5, row_y + PILL_H + 14.0)
-			draw_string(font, sub_pos, plain, HORIZONTAL_ALIGNMENT_LEFT, -1, 12,
-				Color.WHITE if on else Color(0.78, 0.82, 0.9, 0.85))
+			var sub_size := 14
+			var sub_w := font.get_string_size(plain, HORIZONTAL_ALIGNMENT_LEFT, -1, sub_size).x
+			var sub_pos := Vector2(col_x - sub_w * 0.5, row_y + PILL_H + 16.0)
+			draw_string_outline(font, sub_pos, plain, HORIZONTAL_ALIGNMENT_LEFT, -1, sub_size, 4, Color.BLACK)
+			draw_string(font, sub_pos, plain, HORIZONTAL_ALIGNMENT_LEFT, -1, sub_size,
+				Color.WHITE if on else Color(0.9, 0.92, 0.97))
 
 
 ## Feeds P1's controls to the dummy while recording them.

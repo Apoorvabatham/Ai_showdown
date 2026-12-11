@@ -115,6 +115,7 @@ var _last_wins: Array[int] = [0, 0]
 var _last_winner: Fighter
 var _letterbox: Array[ColorRect] = []
 var _top_shade: TextureRect
+var _bottom_shade: TextureRect
 var _cinematic_tween: Tween
 var _meter_root: Control
 var _meters: Array[ProgressBar] = []
@@ -168,28 +169,44 @@ func _ready() -> void:
 	%PauseMenuButton.pressed.connect(func() -> void: main_menu_pressed.emit())
 
 
+## Builds a vertical dark edge gradient behind the top or bottom HUD bars.
+func _make_shade(node_name: String, offsets: PackedFloat32Array, colors: PackedColorArray, bottom_edge: bool) -> TextureRect:
+	var shade := TextureRect.new()
+	shade.name = node_name
+	var grad := Gradient.new()
+	grad.offsets = offsets
+	grad.colors = colors
+	var tex := GradientTexture2D.new()
+	tex.gradient = grad
+	tex.fill_from = Vector2(0, 0)
+	tex.fill_to = Vector2(0, 1)
+	tex.width = 4
+	tex.height = 64
+	shade.texture = tex
+	shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	shade.stretch_mode = TextureRect.STRETCH_SCALE
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shade.anchor_right = 1.0
+	if bottom_edge:
+		shade.anchor_top = 1.0
+		shade.anchor_bottom = 1.0
+		shade.offset_top = -140.0
+	else:
+		shade.offset_bottom = 230.0
+	add_child(shade)
+	return shade
+
+
 ## Arcade look for the top bar: a dark band behind it (names stay readable over bright
 ## stages), flat slanted health bars, a glass timer and the display font on the names.
 func _style_top() -> void:
-	_top_shade = TextureRect.new()
-	_top_shade.name = "TopShade"
-	var shade := Gradient.new()
-	shade.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
-	shade.colors = PackedColorArray([Color(0.01, 0.0, 0.04, 0.78), Color(0.01, 0.0, 0.04, 0.45), Color(0.01, 0.0, 0.04, 0.0)])
-	var shade_tex := GradientTexture2D.new()
-	shade_tex.gradient = shade
-	shade_tex.fill_from = Vector2(0, 0)
-	shade_tex.fill_to = Vector2(0, 1)
-	shade_tex.width = 4
-	shade_tex.height = 64
-	_top_shade.texture = shade_tex
-	_top_shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_top_shade.stretch_mode = TextureRect.STRETCH_SCALE
-	_top_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_top_shade.anchor_right = 1.0
-	_top_shade.offset_bottom = 230.0
-	add_child(_top_shade)
+	var dark := Color(0.01, 0.0, 0.04, 0.78)
+	var mid := Color(0.01, 0.0, 0.04, 0.45)
+	var clear := Color(0.01, 0.0, 0.04, 0.0)
+	_top_shade = _make_shade("TopShade", PackedFloat32Array([0.0, 0.55, 1.0]), PackedColorArray([dark, mid, clear]), false)
 	move_child(_top_shade, 0)
+	_bottom_shade = _make_shade("BottomShade", PackedFloat32Array([0.0, 0.45, 1.0]), PackedColorArray([clear, mid, dark]), true)
+	move_child(_bottom_shade, 1)
 	# Slanted, flat bars (P1's lean right, P2's left) with a thin light frame.
 	for pair in [[p1_health, p1_trail, 1.0], [p2_health, p2_trail, -1.0]]:
 		var health: ProgressBar = pair[0]
@@ -681,8 +698,8 @@ func _build_meters() -> void:
 		box.offset_bottom = -34.0
 		var label := Label.new()
 		label.text = "SUPER"
-		label.add_theme_font_size_override("font_size", 22)
-		label.add_theme_constant_override("outline_size", 6)
+		label.add_theme_font_size_override("font_size", 24)
+		label.add_theme_constant_override("outline_size", 7)
 		label.add_theme_color_override("font_outline_color", Color.BLACK)
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT
 		box.add_child(label)
@@ -693,7 +710,7 @@ func _build_meters() -> void:
 		var background := StyleBoxFlat.new()
 		background.bg_color = Color(0.06, 0.06, 0.09, 0.85)
 		background.set_border_width_all(2)
-		background.border_color = Color.BLACK
+		background.border_color = Color(1, 1, 1, 0.45)
 		var fill := StyleBoxFlat.new()
 		fill.bg_color = METER_COLOR
 		bar.add_theme_stylebox_override("background", background)
@@ -782,6 +799,7 @@ func end_cinematic() -> void:
 	_set_letterbox(0.0)
 	%Top.modulate.a = 1.0
 	_top_shade.modulate.a = 1.0
+	_bottom_shade.modulate.a = 1.0
 	debug_label.modulate.a = 1.0
 	_meter_root.modulate.a = 1.0
 	_score_label.modulate.a = 1.0
@@ -816,6 +834,7 @@ func _animate_cinematic(amount: float) -> void:
 	_cinematic_tween.tween_method(_set_letterbox, 0.0, amount, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_cinematic_tween.tween_property(%Top, "modulate:a", 0.0, 0.35)
 	_cinematic_tween.tween_property(_top_shade, "modulate:a", 0.0, 0.35)
+	_cinematic_tween.tween_property(_bottom_shade, "modulate:a", 0.0, 0.35)
 	_cinematic_tween.tween_property(debug_label, "modulate:a", 0.0, 0.35)
 	_cinematic_tween.tween_property(_meter_root, "modulate:a", 0.0, 0.35)
 	_cinematic_tween.tween_property(_score_label, "modulate:a", 0.0, 0.35)

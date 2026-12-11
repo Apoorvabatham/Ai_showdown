@@ -275,8 +275,10 @@ func _add_key_hint() -> void:
 	var hint := Label.new()
 	hint.name = "KeyHint"
 	hint.text = "↑ ↓  choose     Enter / A  select     Esc / B  back"
-	hint.add_theme_font_size_override("font_size", 18)
-	hint.add_theme_color_override("font_color", Color(0.72, 0.76, 0.82, 0.8))
+	hint.add_theme_font_size_override("font_size", 19)
+	hint.add_theme_color_override("font_color", Color(0.82, 0.86, 0.92, 0.95))
+	hint.add_theme_constant_override("outline_size", 6)
+	hint.add_theme_color_override("font_outline_color", Color.BLACK)
 	hint.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	hint.offset_left = 110
 	hint.offset_top = -74
