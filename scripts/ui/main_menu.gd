@@ -115,6 +115,8 @@ func _ready() -> void:
 	start_button.grab_focus()
 	_set_mode_description(start_button.name)
 	Audio.music(&"menu")
+	# Listen for gamepad connection changes to refresh key hints.
+	InputSetup.joypads_changed.connect(_on_joypads_changed)
 	# `AIShowdown.exe -- --smoke-test` jumps straight into a fight (packaging checks).
 	if "--smoke-test" in OS.get_cmdline_user_args():
 		if _online_smoke_test():
@@ -136,6 +138,18 @@ func _ready() -> void:
 			GameState.ensure_selections()
 			GameState.start_arcade(GameState.player_character)
 		get_tree().change_scene_to_file.call_deferred("res://scenes/fight.tscn")
+
+
+func _exit_tree() -> void:
+	if InputSetup.joypads_changed.is_connected(_on_joypads_changed):
+		InputSetup.joypads_changed.disconnect(_on_joypads_changed)
+
+
+func _on_joypads_changed() -> void:
+	# Refresh key hints which show gamepad buttons.
+	var hint := get_node_or_null("KeyHint") as Label
+	if hint:
+		hint.text = "↑ ↓  choose     Enter / A  select     Esc / B  back"
 
 
 ## `-- --smoke-test --online-host` / `--online-join=IP[:port]`: two processes connect, pick,

@@ -10,6 +10,8 @@ extends Node
 ## buttons X Y A B RB by default, and the triggers can be bound too. Pad 1 → P1, pad 2 →
 ## P2, or the other way round when `swap_pads` is set.
 
+signal joypads_changed
+
 const ACTIONS := ["left", "right", "up", "down", "lp", "hp", "lk", "hk", "sidestep", "power", "super"]
 ## Actions whose gamepad button can be remapped (movement is always D-pad + left stick).
 const PAD_ACTIONS := ["lp", "hp", "lk", "hk", "sidestep", "power", "super"]
@@ -61,6 +63,17 @@ var _swap_pads := false
 func _ready() -> void:
 	bindings = default_bindings()
 	apply(false)
+	Input.joy_connection_changed.connect(_on_joy_connection_changed)
+
+
+func _exit_tree() -> void:
+	if Input.joy_connection_changed.is_connected(_on_joy_connection_changed):
+		Input.joy_connection_changed.disconnect(_on_joy_connection_changed)
+
+
+func _on_joy_connection_changed(_device: int, _connected: bool) -> void:
+	apply(_swap_pads)
+	joypads_changed.emit()
 
 
 func default_bindings() -> Dictionary:
