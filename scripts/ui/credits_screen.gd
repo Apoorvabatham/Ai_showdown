@@ -163,7 +163,7 @@ func _process(delta: float) -> void:
 	_idle += delta
 	if _idle >= AUTO_RESUME:
 		var bar := _scroll.get_v_scroll_bar()
-		_pos = minf(_pos + AUTO_SPEED * delta, maxf(bar.max_value - _scroll.size.y, 0.0))
+		_pos = minf(_pos + AUTO_SPEED * delta, maxf(bar.max_value, 0.0))
 		_scroll.scroll_vertical = int(_pos)
 
 
