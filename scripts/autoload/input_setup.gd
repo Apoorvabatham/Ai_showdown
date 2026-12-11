@@ -108,21 +108,31 @@ func default_bindings() -> Dictionary:
 	return out
 
 
-## Rebinds one action. If another action of the same player already uses that key or
-## button, the two swap, so nothing is ever left unbound.
+## Rebinds one action. If another action already uses that key (either player) or
+## gamepad button (same player), the two swap, so nothing is ever left unbound.
 func set_binding(player: String, action: String, kind: String, code: int) -> void:
+	if kind == "key" and (code <= 0 or code in RESERVED_KEYS):
+		return
+	if kind == "pad" and not (code in BINDABLE_PAD):
+		return
 	var mine: Dictionary = bindings[player][action]
 	var old: int = mine[kind]
-	for other: String in ACTIONS:
-		var theirs: Dictionary = bindings[player][other]
-		if other != action and theirs.has(kind) and theirs[kind] == code:
-			theirs[kind] = old
+	var players: Array = ["p1", "p2"] if kind == "key" else [player]
+	for p: String in players:
+		for other: String in ACTIONS:
+			if p == player and other == action:
+				continue
+			var theirs: Dictionary = bindings[p][other]
+			if theirs.has(kind) and theirs[kind] == code:
+				theirs[kind] = old
 	mine[kind] = code
 	apply(_swap_pads)
 
 
 func reset_player(player: String) -> void:
 	bindings[player] = default_bindings()[player]
+	var other_player := "p2" if player == "p1" else "p1"
+	_resolve_key_conflicts(other_player, player)
 	apply(_swap_pads)
 
 
@@ -152,12 +162,113 @@ func save_bindings(cfg: ConfigFile) -> void:
 
 func load_bindings(cfg: ConfigFile) -> void:
 	bindings = default_bindings()
-	for player: String in bindings:
+	var explicit_keys := {}
+	var explicit_pads := {}
+	for player: String in ["p1", "p2"]:
+		explicit_keys[player] = {}
+		explicit_pads[player] = {}
 		for action: String in ACTIONS:
 			var binding: Dictionary = bindings[player][action]
-			binding.key = int(cfg.get_value("controls", "%s_%s_key" % [player, action], binding.key))
+			var key_entry := "%s_%s_key" % [player, action]
+			if cfg.has_section_key("controls", key_entry):
+				var key_val := _read_int(cfg.get_value("controls", key_entry))
+				if key_val > 0 and not (key_val in RESERVED_KEYS):
+					binding.key = key_val
+					explicit_keys[player][action] = true
 			if binding.has("pad"):
-				binding.pad = int(cfg.get_value("controls", "%s_%s_pad" % [player, action], binding.pad))
+				var pad_entry := "%s_%s_pad" % [player, action]
+				if cfg.has_section_key("controls", pad_entry):
+					var pad_val := _read_int(cfg.get_value("controls", pad_entry))
+					if pad_val in BINDABLE_PAD:
+						binding.pad = pad_val
+						explicit_pads[player][action] = true
+	_dedupe_loaded_keys(explicit_keys)
+	_dedupe_loaded_pads(explicit_pads)
+
+
+static func _read_int(val: Variant) -> int:
+	if val is int:
+		return val
+	if val is float:
+		return int(val)
+	if val is String and (val as String).is_valid_int():
+		return int(val)
+	return -1
+
+
+func _resolve_key_conflicts(mutable_player: String, fixed_player: String) -> void:
+	var used := {}
+	for action: String in ACTIONS:
+		used[bindings[fixed_player][action].key] = true
+	var conflicts: Array[String] = []
+	for action: String in ACTIONS:
+		var k: int = bindings[mutable_player][action].key
+		if used.has(k):
+			conflicts.append(action)
+		else:
+			used[k] = true
+	for action: String in conflicts:
+		_assign_free_key(mutable_player, action, used, [mutable_player, fixed_player])
+
+
+func _dedupe_loaded_keys(explicit_keys: Dictionary) -> void:
+	var used := {}
+	var conflicts: Array[Array] = []
+	for pass_explicit in [true, false]:
+		for player: String in ["p1", "p2"]:
+			for action: String in ACTIONS:
+				if bool(explicit_keys[player].has(action)) != pass_explicit:
+					continue
+				var k: int = bindings[player][action].key
+				if used.has(k):
+					conflicts.append([player, action])
+				else:
+					used[k] = true
+	for pair: Array in conflicts:
+		var player: String = pair[0]
+		var other: String = "p2" if player == "p1" else "p1"
+		_assign_free_key(player, pair[1], used, [player, other])
+
+
+func _assign_free_key(player: String, action: String, used: Dictionary, search_players: Array) -> void:
+	var fallback: int = DEFAULT_KEYS[player][action]
+	if not used.has(fallback):
+		bindings[player][action].key = fallback
+		used[fallback] = true
+		return
+	for candidate_player: String in search_players:
+		for a: String in ACTIONS:
+			var c: int = DEFAULT_KEYS[candidate_player][a]
+			if not used.has(c):
+				bindings[player][action].key = c
+				used[c] = true
+				return
+
+
+func _dedupe_loaded_pads(explicit_pads: Dictionary) -> void:
+	for player: String in ["p1", "p2"]:
+		var used := {}
+		var conflicts: Array[String] = []
+		for pass_explicit in [true, false]:
+			for action: String in PAD_ACTIONS:
+				if bool(explicit_pads[player].has(action)) != pass_explicit:
+					continue
+				var code: int = bindings[player][action].pad
+				if used.has(code):
+					conflicts.append(action)
+				else:
+					used[code] = true
+		for action: String in conflicts:
+			var fallback: int = DEFAULT_PAD[action]
+			if not used.has(fallback):
+				bindings[player][action].pad = fallback
+				used[fallback] = true
+				continue
+			for code: int in BINDABLE_PAD:
+				if not used.has(code):
+					bindings[player][action].pad = code
+					used[code] = true
+					break
 
 
 ## Rebuilds every p1_/p2_ action from the bindings. `swap_pads` gives gamepad 1 to P2
@@ -166,6 +277,10 @@ func apply(swap_pads: bool) -> void:
 	_swap_pads = swap_pads
 	if bindings.is_empty():
 		bindings = default_bindings()
+	var bound_keys := {}
+	for p: String in ["p1", "p2"]:
+		for a: String in ACTIONS:
+			bound_keys[bindings[p][a].key] = true
 	for player: String in ["p1", "p2"]:
 		var pad := pad_device(player)
 		for action: String in ACTIONS:
@@ -178,7 +293,9 @@ func apply(swap_pads: bool) -> void:
 			var binding: Dictionary = bindings[player][action]
 			_add_key(name, binding.key)
 			if player == "p2" and P2_FALLBACK_KEYS.has(action) and binding.key == DEFAULT_KEYS.p2[action]:
-				_add_key(name, P2_FALLBACK_KEYS[action])
+				var fallback: int = P2_FALLBACK_KEYS[action]
+				if not bound_keys.has(fallback):
+					_add_key(name, fallback)
 			if PAD_DIRECTIONS.has(action):
 				_add_pad_button(name, pad, PAD_DIRECTIONS[action][0])
 				var stick := InputEventJoypadMotion.new()

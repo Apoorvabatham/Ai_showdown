@@ -2618,6 +2618,7 @@ func controls_tests() -> void:
 	var had_settings := FileAccess.file_exists(settings_file)
 	var settings_bytes := FileAccess.get_file_as_bytes(settings_file) if had_settings else PackedByteArray()
 	setup.reset_player("p1")
+	setup.reset_player("p2")
 	check("Controls: defaults (P1 LP = U / X)", _has_key("p1_lp", KEY_U) and _has_pad("p1_lp", JOY_BUTTON_X))
 
 	setup.set_binding("p1", "lp", "key", KEY_O)
@@ -2649,6 +2650,57 @@ func controls_tests() -> void:
 	screen.finish_capture(JOY_BUTTON_LEFT_SHOULDER)
 	check("Controls screen: capture binds the button and the controller shows it", _has_pad("p1_hp", JOY_BUTTON_LEFT_SHOULDER)
 		and screen._controller.player == "p1" and screen._list.get_child_count() > 9)
+
+	# Cross-player key conflicts, fallback keys, reset, and invalid/duplicate config loading.
+	setup.reset_player("p1")
+	setup.reset_player("p2")
+	setup.set_binding("p1", "lp", "key", KEY_LEFT)
+	check("Controls: cross-player key conflict swaps with P2",
+		_has_key("p1_lp", KEY_LEFT) and _has_key("p2_left", KEY_U) and not _has_key("p2_left", KEY_LEFT))
+	setup.reset_player("p1")
+	check("Controls: resetting P1 resolves conflict with P2",
+		_has_key("p1_lp", KEY_U) and not _has_key("p2_left", KEY_U) and _has_key("p2_left", KEY_LEFT))
+	setup.set_binding("p1", "lp", "key", KEY_BRACKETLEFT)
+	check("Controls: binding a P2 fallback key suppresses the duplicate on P2",
+		_has_key("p1_lp", KEY_BRACKETLEFT) and not _has_key("p2_lp", KEY_BRACKETLEFT))
+
+	var dirty_cfg := ConfigFile.new()
+	dirty_cfg.set_value("controls", "p1_hp_key", KEY_O) # collides with omitted p1_power_key default
+	dirty_cfg.set_value("controls", "p1_lk_key", KEY_ESCAPE) # reserved -> ignored
+	dirty_cfg.set_value("controls", "p1_hk_key", 0) # invalid -> ignored
+	dirty_cfg.set_value("controls", "p1_lp_pad", 999) # invalid pad -> ignored
+	dirty_cfg.set_value("controls", "p1_hp_pad", JOY_BUTTON_X) # collides with p1_lp_pad default
+	setup.load_bindings(dirty_cfg)
+	setup.apply(false)
+	var seen_keys := {}
+	var seen_p1_pads := {}
+	for p: String in ["p1", "p2"]:
+		for a: String in setup.ACTIONS:
+			seen_keys[setup.bindings[p][a].key] = true
+	for a: String in setup.PAD_ACTIONS:
+		seen_p1_pads[setup.bindings.p1[a].pad] = true
+	check("Controls: load validates and deduplicates keys/pads",
+		setup.bindings.p1.hp.key == KEY_O and setup.bindings.p1.power.key != KEY_O
+		and setup.bindings.p1.lk.key != KEY_ESCAPE and setup.bindings.p1.hk.key > 0
+		and setup.bindings.p1.lp.pad in setup.BINDABLE_PAD
+		and seen_keys.size() == 22 and seen_p1_pads.size() == setup.PAD_ACTIONS.size())
+
+	# Controls screen: switching tabs cancels capture and KEY_NONE is ignored.
+	setup.reset_player("p1")
+	setup.reset_player("p2")
+	screen._select_player("p1")
+	var lp_btn: Button
+	for b in screen._list.get_children():
+		if b is Button and b.get_meta(&"action", "") == "lp" and b.get_meta(&"kind", "") == "key":
+			lp_btn = b
+	screen._start_capture("lp", "key", lp_btn)
+	var zero_ev := InputEventKey.new()
+	zero_ev.pressed = true
+	screen._capture.started = Time.get_ticks_msec() - 500
+	screen._input(zero_ev)
+	check("Controls screen: KEY_NONE does not finish capture", not screen._capture.is_empty() and setup.bindings.p1.lp.key == KEY_U)
+	screen._select_player("p2")
+	check("Controls screen: switching player tab cancels active capture", screen._capture.is_empty())
 
 	# Restore the player's real bindings and settings file exactly.
 	setup.bindings = saved

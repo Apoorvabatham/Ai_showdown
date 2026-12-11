@@ -82,7 +82,7 @@ func _ready() -> void:
 	column.add_child(buttons)
 	var reset := _button("Reset to Defaults", 26, Vector2(300, 56))
 	reset.pressed.connect(func() -> void:
-		_capture = {}
+		_cancel_capture()
 		InputSetup.reset_player(_player)
 		Settings.save_settings()
 		_status.text = "Player %s controls reset." % _player.substr(1)
@@ -107,9 +107,7 @@ func _on_joypads_changed() -> void:
 
 
 func _select_player(player: String) -> void:
-	if not _capture.is_empty():
-		_capture = {}
-		_status.text = ""
+	_cancel_capture(true)
 	_player = player
 	for i in _tabs.size():
 		_tabs[i].button_pressed = (i == (0 if player == "p1" else 1))
@@ -173,12 +171,25 @@ func _binding_button(action: String, kind: String, text: String) -> Button:
 
 
 func _start_capture(action: String, kind: String, button: Button) -> void:
-	if not _capture.is_empty() and is_instance_valid(_capture.get("button")):
-		(_capture.button as Button).text = str(_capture.get("orig_text", ""))
-	_capture = {action = action, kind = kind, button = button, orig_text = button.text, started = Time.get_ticks_msec()}
+	_cancel_capture()
+	_capture = {action = action, kind = kind, button = button, started = Time.get_ticks_msec()}
 	button.text = "..."
 	_status.text = "Press a %s for %s   (Esc / Start to cancel)" % [
 		"key" if kind == "key" else "gamepad button", InputSetup.ACTION_NAMES[action]]
+
+
+func _cancel_capture(clear_status: bool = false) -> void:
+	if _capture.is_empty():
+		return
+	var prev_action: String = _capture.action
+	var prev_kind: String = _capture.kind
+	var prev_button: Button = _capture.get("button")
+	_capture = {}
+	if is_instance_valid(prev_button):
+		var binding: Dictionary = InputSetup.bindings[_player][prev_action]
+		prev_button.text = InputSetup.key_name(binding.key) if prev_kind == "key" else InputSetup.pad_name(binding.pad)
+	if clear_status:
+		_status.text = ""
 
 
 func _input(event: InputEvent) -> void:
@@ -190,10 +201,11 @@ func _input(event: InputEvent) -> void:
 	var code := -1
 	var cancel := false
 	if event is InputEventKey:
-		var key := (event as InputEventKey).physical_keycode
-		if key == KEY_ESCAPE:
+		var key_event := event as InputEventKey
+		var key := key_event.physical_keycode if key_event.physical_keycode != 0 else key_event.keycode
+		if key in InputSetup.RESERVED_KEYS:
 			cancel = true
-		elif kind == "key":
+		elif kind == "key" and key > 0:
 			code = key
 	elif event is InputEventJoypadButton:
 		var pad_button := (event as InputEventJoypadButton).button_index
@@ -209,8 +221,7 @@ func _input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 	if cancel:
-		_capture = {}
-		_status.text = ""
+		_cancel_capture(true)
 		_refresh()
 		return
 	if code < 0:
