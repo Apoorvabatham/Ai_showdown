@@ -53,6 +53,8 @@ var _sfx: Dictionary = {} # name -> Array[AudioStream]
 var _announcer := {} # name -> AudioStream (one stinger each)
 var _pool: Array[AudioStreamPlayer] = []
 var _next_player := 0
+var _stinger: AudioStreamPlayer
+var _stinger_queue: Array[Array] = []
 var _voice: AudioStreamPlayer
 var _music: Array[AudioStreamPlayer] = []
 var _music_name: StringName
@@ -97,6 +99,8 @@ func _ready() -> void:
 			_announcer[name] = load(path)
 	for i in SFX_VOICES:
 		_pool.append(_make_player("SFX"))
+	_stinger = _make_player("SFX")
+	_stinger.finished.connect(_play_next_stinger)
 	_voice = _make_player("Voice")
 	_voice.finished.connect(_play_next_voice)
 	for i in 2:
@@ -125,20 +129,41 @@ func sfx(sound: StringName, volume_db: float = 0.0, pitch: float = 1.0) -> void:
 
 
 ## A short synthesized announcer stinger (assets/audio/announcer/<name>.wav) on the SFX
-## bus, for the ROUND / FIGHT! / K.O. / TIME / PERFECT call-outs. The WAVs peak around
-## -6 dBFS so they sit quietly under the music. Cosmetic only, and silent in headless.
+## bus, for the ROUND / FIGHT! / K.O. / TIME / PERFECT call-outs. A new stinger cuts off
+## the old one and cancels any queued sequence, so stingers never overlap.
 func stinger(name: StringName, volume_db: float = 0.0) -> void:
-	if DisplayServer.get_name() == "headless":
-		return
+	_stinger_queue.clear()
+	if not _play_stinger(name, volume_db):
+		_stinger.stop()
+
+
+## Plays announcer stingers back to back ([&"ko_boom", -1.0], [&"perfect", -4.0]).
+## Replaces any queued stingers.
+func stinger_sequence(entries: Array) -> void:
+	_stinger_queue.clear()
+	for entry in entries:
+		if entry is Array and entry.size() >= 1:
+			_stinger_queue.append([entry[0] as StringName, float(entry[1]) if entry.size() > 1 else 0.0])
+	_play_next_stinger()
+
+
+func _play_stinger(name: StringName, volume_db: float) -> bool:
 	var stream: AudioStream = _announcer.get(name)
 	if stream == null:
-		return
-	var player := _pool[_next_player]
-	_next_player = (_next_player + 1) % _pool.size()
-	player.stream = stream
-	player.volume_db = volume_db
-	player.pitch_scale = 1.0
-	player.play()
+		return false
+	_stinger.stream = stream
+	_stinger.volume_db = volume_db
+	_stinger.pitch_scale = 1.0
+	_stinger.play()
+	return true
+
+
+func _play_next_stinger() -> void:
+	while not _stinger_queue.is_empty():
+		var next: Array = _stinger_queue.pop_front()
+		if _play_stinger(next[0], next[1]):
+			return
+	_stinger.stop()
 
 
 ## A fighter's shout: a random take of assets/audio/voice/fighters/<id>_<kind>_N.ogg
@@ -183,27 +208,34 @@ func _shout_takes(key: String) -> Array[AudioStream]:
 ## and cancels any queued sequence.
 func voice(line: String) -> void:
 	_voice_queue.clear()
-	_play_voice(line)
+	if not _play_voice(line):
+		_voice.stop()
 
 
-func _play_voice(line: String) -> void:
+func _play_voice(line: String) -> bool:
+	if line == "":
+		return false
 	var path := VOICE_DIR + line + ".ogg"
 	if not ResourceLoader.exists(path):
-		return
+		return false
 	_voice.stream = load(path)
 	_voice.play()
+	return true
 
 
 ## Plays announcer lines back to back ("player_1", "winner"). Replaces any queued lines.
-func voice_sequence(lines: Array[String]) -> void:
-	_voice_queue = lines.duplicate()
+func voice_sequence(lines: Array) -> void:
+	_voice_queue.clear()
+	for line in lines:
+		_voice_queue.append(String(line))
 	_play_next_voice()
 
 
 func _play_next_voice() -> void:
-	if _voice_queue.is_empty():
-		return
-	_play_voice(_voice_queue.pop_front())
+	while not _voice_queue.is_empty():
+		if _play_voice(_voice_queue.pop_front()):
+			return
+	_voice.stop()
 
 
 ## Crossfades to a looping track; does nothing if it's already playing.

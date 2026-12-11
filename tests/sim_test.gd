@@ -6230,6 +6230,79 @@ func showdown_tests() -> void:
 	check("HUD flair: round start, FIGHT!, K.O.!, PERFECT, TIME and DRAW format and animate",
 		round_ok and fight_ok and ko_ok and perfect_ok and time_ok and dko_ok and tdraw_ok,
 		"round=%s fight=%s ko=%s perf=%s time=%s dko=%s tdraw=%s" % [round_ok, fight_ok, ko_ok, perfect_ok, time_ok, dko_ok, tdraw_ok])
+
+	# Announcer: stingers never overlap, voice sequences cover TIME+PERFECT / TIME+DRAW,
+	# missing lines are skipped, and rollback neither leaves false K.O.s nor drops real ones.
+	var ann_audio = root.get_node("Audio")
+	sf.hud.announce("K.O.", "PERFECT", true)
+	var st_ko_perf: bool = ann_audio._stinger.playing and ann_audio._stinger.stream == ann_audio._announcer[&"ko_boom"] \
+		and ann_audio._stinger_queue.size() == 1 and ann_audio._stinger_queue[0][0] == &"perfect"
+	sf.hud.announce("TIME", "PERFECT", true)
+	var st_time_perf: bool = ann_audio._stinger.playing and ann_audio._stinger.stream == ann_audio._announcer[&"time_up"] \
+		and ann_audio._stinger_queue.size() == 1 and ann_audio._stinger_queue[0][0] == &"perfect"
+	sf.hud.announce("FIGHT!", "", true)
+	var st_cut: bool = ann_audio._stinger.playing and ann_audio._stinger.stream == ann_audio._announcer[&"fight_go"] \
+		and ann_audio._stinger_queue.is_empty()
+	ann_audio.stinger(&"")
+	check("Announcer stingers: single channel, PERFECT queued behind KO/TIME, new stinger cuts old",
+		st_ko_perf and st_time_perf and st_cut and not ann_audio._stinger.playing)
+
+	sf.start_match()
+	var v_round: bool = ann_audio._voice.playing and String(ann_audio._voice.stream.resource_path).ends_with("round_1.ogg")
+	for _t in sf.INTRO_TICKS:
+		sf.step()
+	var v_fight: bool = ann_audio._voice.playing and String(ann_audio._voice.stream.resource_path).ends_with("fight.ogg")
+	sf.timer_ticks = 1
+	sf.step() # TIME + PERFECT (both at full health? equal -> DRAW)
+	var v_time_draw: bool = String(ann_audio._voice.stream.resource_path).ends_with("time.ogg") \
+		and ann_audio._voice_queue.size() == 1 and ann_audio._voice_queue[0] == "its_a_tie"
+	sf.start_match(); sf.start_fight_immediately()
+	sf.fighters[1].health = sf.fighters[1].data.max_health / 2
+	sf.timer_ticks = 1
+	sf.step() # TIME + PERFECT (P1 at full health)
+	var v_time_perf: bool = String(ann_audio._voice.stream.resource_path).ends_with("time.ogg") \
+		and ann_audio._voice_queue.size() == 1 and ann_audio._voice_queue[0] == "flawless_victory"
+	ann_audio.voice_sequence(["_nonexistent_line", "winner"])
+	var v_skip_missing: bool = ann_audio._voice.playing and String(ann_audio._voice.stream.resource_path).ends_with("winner.ogg") \
+		and ann_audio._voice_queue.is_empty()
+	ann_audio.voice("")
+	check("Announcer voice: round, fight, TIME+PERFECT, TIME+DRAW, skip missing, stop on empty",
+		v_round and v_fight and v_time_draw and v_time_perf and v_skip_missing and not ann_audio._voice.playing)
+
+	# Rollback: false predicted K.O. clears banner/voice; missed K.O. revealed on rollback announces once.
+	sf.start_match(); sf.start_fight_immediately()
+	var saved_ctl0: FighterController = sf.fighters[0].controller
+	var saved_ctl1: FighterController = sf.fighters[1].controller
+	var rb := RollbackSession.new(sf, 0, 0, 99)
+	rb._states[0] = sf.save_state()
+	sf.fighters[1].health = 0
+	sf.fighters[1]._knock_out(Vector3.RIGHT)
+	sf.step() # false predicted K.O. at tick 0 -> ROUND_OVER
+	var had_false_ko: bool = sf.phase == sf.Phase.ROUND_OVER and sf.hud.center_label.text == "K.O.!"
+	rb._inputs[0][0] = RollbackSession.NEUTRAL
+	rb._inputs[1][0] = RollbackSession.NEUTRAL
+	rb.frame = 1
+	rb._rollback_from = 0
+	rb._rollback()
+	var cleared_false_ko: bool = sf.phase == sf.Phase.FIGHT and sf.hud.center_label.text == ""
+	# Now simulate a missed K.O. that happens inside _rollback().
+	sf.fighters[1].health = 1
+	sf.fighters[1].position.x = sf.fighters[0].position.x + 0.8
+	rb._states[1] = sf.save_state()
+	for _k in range(1, 10):
+		rb._inputs[0][_k] = InputBuffer.pack(InputBuffer.NEUTRAL, 0)
+		rb._inputs[1][_k] = RollbackSession.NEUTRAL
+	rb._inputs[0][1] = InputBuffer.pack(InputBuffer.NEUTRAL, InputBuffer.LP)
+	rb.frame = 10
+	rb._rollback_from = 1
+	rb._rollback()
+	var revealed_ko: bool = sf.phase == sf.Phase.ROUND_OVER and sf.hud.center_label.text == "K.O.!"
+	sf.fighters[0].controller = saved_ctl0
+	sf.fighters[1].controller = saved_ctl1
+	ann_audio.stinger(&""); ann_audio.voice("")
+	check("Announcer rollback: false K.O. cleared and missed K.O. announced",
+		had_false_ko and cleared_false_ko and revealed_ko,
+		"false=%s cleared=%s revealed=%s (%s)" % [had_false_ko, cleared_false_ko, revealed_ko, sf.hud.center_label.text])
 	sf.start_match(); sf.start_fight_immediately()
 	var rp1: Fighter = sf.fighters[0]
 	var rp2: Fighter = sf.fighters[1]

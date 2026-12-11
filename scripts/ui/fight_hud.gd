@@ -433,25 +433,31 @@ func _build_announce_flash() -> void:
 
 
 ## Plays the synthesized announcer stinger that matches a center call-out ("ROUND N",
-## "FIGHT!", "K.O.", "TIME", "PERFECT"). Cosmetic only; the Audio autoload is silent in
-## headless, so tests hear nothing. Looked up at run time (this script also compiles where
-## autoload names aren't known).
+## "FIGHT!", "K.O.", "TIME", "PERFECT"). Looked up at run time (this script also compiles
+## where autoload names aren't known). Queues "perfect" after the round-end stinger so they
+## never overlap.
 func _stinger_for(text: String, sub: String) -> void:
 	if text == "":
 		return
 	var audio := get_tree().root.get_node_or_null("Audio")
 	if audio == null:
 		return
-	if text.begins_with("ROUND ") or text == "FINAL ROUND":
-		audio.stinger(&"round_start", -2.0)
+	var primary: Array = []
+	var base := text.trim_suffix("!")
+	if base.begins_with("ROUND ") or base == "FINAL ROUND":
+		primary = [&"round_start", -2.0]
 	elif text == "FIGHT!":
-		audio.stinger(&"fight_go", -1.0)
-	elif text == "TIME":
-		audio.stinger(&"time_up", -3.0)
-	elif text == "K.O." or text == "DOUBLE K.O.":
-		audio.stinger(&"ko_boom", -1.0)
-	if sub == "PERFECT":
+		primary = [&"fight_go", -1.0]
+	elif base == "TIME":
+		primary = [&"time_up", -3.0]
+	elif base == "K.O." or base == "DOUBLE K.O.":
+		primary = [&"ko_boom", -1.0]
+	if sub == "PERFECT" and not primary.is_empty():
+		audio.stinger_sequence([primary, [&"perfect", -4.0]])
+	elif sub == "PERFECT":
 		audio.stinger(&"perfect", -4.0)
+	elif not primary.is_empty():
+		audio.stinger(primary[0], primary[1])
 
 
 func set_timer_text(text: String) -> void:

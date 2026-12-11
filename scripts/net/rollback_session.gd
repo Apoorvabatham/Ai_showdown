@@ -160,11 +160,19 @@ func _rollback() -> void:
 	var start := _rollback_from
 	_rollback_from = -1
 	var end := frame
+	var phase_before: int = manager.phase
+	var round_before: int = manager.round_number
 	manager.load_state(_states[start])
 	manager.resimulating = true
 	for tick in range(start, end):
 		_simulate(tick)
 	manager.resimulating = false
+	if phase_before == manager.Phase.ROUND_OVER and manager.phase == manager.Phase.FIGHT:
+		manager.cancel_round_over_announcement()
+	elif phase_before == manager.Phase.FIGHT and manager.phase == manager.Phase.ROUND_OVER:
+		manager.announce_last_round_over()
+	elif manager.phase == manager.Phase.INTRO and manager.round_number != round_before:
+		manager._announce_round()
 	rollbacks += 1
 	last_rollback = end - start
 	rollback_ticks += last_rollback
