@@ -13,8 +13,8 @@ moves for whoever you are playing. Facts below come straight from the game's own
 
 **Power moves**
 - **Power** — Funding Round: calls down a sky-drop of money bags.
-- **Forward + Power** — Tapik: a forward-reaching palm.
-- **Back + Power** — Sipa Flip: a flipping kick.
+- **Forward + Power** — Teaser Tweet: a forward-reaching palm.
+- **Back + Power** — Pivot Flip: a flipping kick.
 - **Down + Power** — Funding Round Rush: a rushing money-bag attack.
 
 **Super — Scaling Law:** in a keynote amphitheatre Ram presents the exponential curve; the opponent is swept up it and flung off the top of the chart, Ram pitches "AGI NEXT YEAR!", and they plummet back to the stage ("7 TRILLION DOLLARS PLEASE.").
