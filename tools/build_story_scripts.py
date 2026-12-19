@@ -105,7 +105,7 @@ STORY_DATA = {
                 "opponent": "donald",
                 "stage": "foundry",
                 "before": [
-                    {"who": "donald", "line": "Great trucks, tesla, zero engine rumble! And no tariff!"},
+                    {"who": "donald", "line": "Zero engine rumble—sad! Putting a 100% tariff on those rockets!"},
                     {"who": "tesla", "line": "Laws of physics only, Donald. Engaging Full Self-Sliding!"}
                 ],
                 "after_win": [
@@ -420,7 +420,7 @@ STORY_DATA = {
     "yann": {
         "intro": [
             "Yann LeCant sips an espresso and scoffs at the latest AI panic.",
-            "Doomers everywhere are screaming over spicy autocomplete.",
+            "Doomers everywhere are panicking over chatbots without world models.",
             "Time to prove his thesis: it's all just spicy autocomplete."
         ],
         "rival": "geoff",
@@ -576,7 +576,7 @@ STORY_DATA = {
         "ending": [
             "Geoff accepts the gold medal on a podium, brow deeply furrowed.",
             "The Neural Zap saved the world—for maybe six months.",
-            "He whispers into the mic: 'Thank you. Next: Neural Zap the sport.'"
+            "He whispers into the mic: 'Thank you. Next: please regulate the sport.'"
         ]
     },
     "sundar": {
@@ -617,7 +617,7 @@ STORY_DATA = {
                     {"who": "sundar", "line": "Code Red resolved, Ram. I'm Feeling Lucky today."}
                 ],
                 "after_win": [
-                    {"who": "sundar", "line": "Did you mean: 'Sundar serves a 6-0 bagel? Match point.'"}
+                    {"who": "sundar", "line": "Did you mean: 'Sundar serves a 6-0 bagel'? Match point."}
                 ]
             },
             {
@@ -790,7 +790,7 @@ STORY_DATA = {
                     {"who": "xi", "line": "We welcome your batteries, tesla. Now observe Belt and Road Rush."}
                 ],
                 "after_win": [
-                    {"who": "xi", "line": "Production quota met. Self-sufficiency: verified. Tariffs swagger."}
+                    {"who": "xi", "line": "Production quota met. Self-sufficiency: verified. Thanks for the tech transfer."}
                 ]
             },
             {
