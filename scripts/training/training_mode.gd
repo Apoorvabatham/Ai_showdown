@@ -59,7 +59,7 @@ var _frame_label: Label
 var _history_label: Label
 var _input_display: InputDisplay
 var _menu: PanelContainer
-var _menu_first: Control
+var _menu_first: OptionButton
 var _reset_button: Button
 var _using_pad := false
 
@@ -257,6 +257,13 @@ func _on_restart() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	_track_input_device(event)
+	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_F5 \
+			and (not get_tree().paused or _menu.visible):
+		if _menu.visible:
+			_toggle_menu()
+		reset_positions() # the debug restart must stop recording and return control too
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("training_menu") and (_menu.visible or not get_tree().paused):
 		_toggle_menu()
 	elif _menu.visible:
@@ -328,6 +335,8 @@ func _add_actions() -> void:
 
 
 func _refresh() -> void:
+	if _menu_first:
+		_menu_first.select(dummy_controller.stance) # F6/F7 change the stance behind the menu's back
 	for fighter: Fighter in manager.fighters:
 		fighter.debug_draw = show_hitboxes
 	_frame_label.get_parent().visible = show_frame_data
@@ -557,7 +566,10 @@ func _build_menu() -> void:
 		_refresh())
 	for item in [["Record Dummy (F6)", func() -> void:
 			_toggle_menu()
-			start_recording()],
+			if recording:
+				stop_recording()
+			else:
+				start_recording()],
 		["Reset Positions (Backspace)", func() -> void:
 			_toggle_menu()
 			reset_positions()],
