@@ -1,0 +1,216 @@
+{
+	"atlas": "res://assets/ui/spectators.png",
+	"npcs": {
+		"aide_1": {
+			"height": 1.346,
+			"region": [
+				1590,
+				449,
+				140,
+				314
+			]
+		},
+		"aide_2": {
+			"height": 1.406,
+			"region": [
+				996,
+				449,
+				146,
+				328
+			]
+		},
+		"aide_3": {
+			"height": 1.466,
+			"region": [
+				364,
+				449,
+				160,
+				342
+			]
+		},
+		"chair": {
+			"height": 1.436,
+			"region": [
+				528,
+				449,
+				160,
+				335
+			]
+		},
+		"citizen_1": {
+			"height": 1.577,
+			"region": [
+				1588,
+				4,
+				168,
+				368
+			]
+		},
+		"citizen_2": {
+			"height": 1.38,
+			"region": [
+				1294,
+				449,
+				144,
+				322
+			]
+		},
+		"citizen_3": {
+			"height": 1.414,
+			"region": [
+				842,
+				449,
+				150,
+				330
+			]
+		},
+		"cloud_architect": {
+			"height": 1.89,
+			"region": [
+				4,
+				4,
+				184,
+				441
+			]
+		},
+		"devops_tech": {
+			"height": 1.629,
+			"region": [
+				1418,
+				4,
+				166,
+				380
+			]
+		},
+		"field_engineer": {
+			"height": 1.667,
+			"region": [
+				1236,
+				4,
+				178,
+				389
+			]
+		},
+		"intern": {
+			"height": 1.77,
+			"region": [
+				906,
+				4,
+				168,
+				413
+			]
+		},
+		"noc_lead": {
+			"height": 1.809,
+			"region": [
+				742,
+				4,
+				160,
+				422
+			]
+		},
+		"press_1": {
+			"height": 1.847,
+			"region": [
+				378,
+				4,
+				180,
+				431
+			]
+		},
+		"press_2": {
+			"height": 1.714,
+			"region": [
+				1078,
+				4,
+				154,
+				400
+			]
+		},
+		"press_3": {
+			"height": 1.86,
+			"region": [
+				192,
+				4,
+				182,
+				434
+			]
+		},
+		"senator_1": {
+			"height": 1.543,
+			"region": [
+				4,
+				449,
+				170,
+				360
+			]
+		},
+		"senator_2": {
+			"height": 1.419,
+			"region": [
+				692,
+				449,
+				146,
+				331
+			]
+		},
+		"senator_3": {
+			"height": 1.573,
+			"region": [
+				1760,
+				4,
+				172,
+				367
+			]
+		},
+		"senator_4": {
+			"height": 1.371,
+			"region": [
+				1442,
+				449,
+				144,
+				320
+			]
+		},
+		"site_reliability": {
+			"height": 1.834,
+			"region": [
+				562,
+				4,
+				176,
+				428
+			]
+		},
+		"stenographer": {
+			"height": 1.341,
+			"region": [
+				1734,
+				449,
+				140,
+				313
+			]
+		},
+		"sysadmin_1": {
+			"height": 1.474,
+			"region": [
+				178,
+				449,
+				182,
+				344
+			]
+		},
+		"sysadmin_2": {
+			"height": 1.389,
+			"region": [
+				1146,
+				449,
+				144,
+				324
+			]
+		}
+	},
+	"size": [
+		2048,
+		1024
+	]
+}

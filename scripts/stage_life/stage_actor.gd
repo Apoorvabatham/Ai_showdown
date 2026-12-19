@@ -24,9 +24,15 @@ const REACTION_CLIPS := {
 	&"gavel": [&"ual1/Interact", 1.0],
 	&"photo": [&"ual1/Pistol_Aim_Neutral", 1.4],
 }
+const SPECTATOR_ATLAS_JSON := "res://assets/ui/spectators.json"
 const SHIRTS := [Color(0.42, 0.45, 0.52), Color(0.5, 0.36, 0.34), Color(0.34, 0.45, 0.38), Color(0.55, 0.5, 0.36),
 	Color(0.3, 0.34, 0.48), Color(0.45, 0.4, 0.5), Color(0.52, 0.52, 0.5), Color(0.28, 0.3, 0.32)]
 const SKINS := [Color(0.85, 0.66, 0.52), Color(0.6, 0.42, 0.3), Color(0.4, 0.27, 0.18), Color(0.92, 0.75, 0.62)]
+
+static var _atlas_loaded := false
+static var _atlas_meta := {}
+static var _atlas_material: StandardMaterial3D
+static var _quad_meshes := {} # npc -> ArrayMesh
 
 var npc := ""
 var pose: StringName = &"stand"
@@ -37,7 +43,10 @@ var reaction: StringName = &"" # the one playing now
 var reaction_count := 0 # reactions started (tests)
 var head_height := 1.8
 
-var _rig: Node3D # stand-in body parts (tweened)
+var _pivot: Node3D # Y-only camera-facing pivot for web atlas quads
+var _rig: Node3D # stand-in or quad body parts (tweened)
+var _quad: MeshInstance3D
+var _quad_height := 1.75
 var _body: MeshInstance3D
 var _head: MeshInstance3D
 var _tween: Tween
@@ -64,6 +73,8 @@ func setup(entry: Dictionary, rng: RandomNumberGenerator, use_models := true) ->
 	pose = wanted if wanted in POSES else &"stand"
 	_phase = rng.randf() * TAU
 	_animate = DisplayServer.get_name() != "headless"
+	if use_models and WebSkin.wanted() and _build_quad():
+		return
 	var path := NPC_DIR + npc + ".tres"
 	if use_models and npc != "" and ResourceLoader.exists(path):
 		var data := load(path) as CharacterData
@@ -84,6 +95,102 @@ func is_stand_in() -> bool:
 
 func supports(r: StringName) -> bool:
 	return reacts.is_empty() or r in reacts
+
+
+func _build_quad() -> bool:
+	if npc == "":
+		return false
+	if not _atlas_loaded:
+		_atlas_loaded = true
+		if FileAccess.file_exists(SPECTATOR_ATLAS_JSON):
+			var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SPECTATOR_ATLAS_JSON))
+			if parsed is Dictionary:
+				_atlas_meta = parsed
+	var npcs: Variant = _atlas_meta.get("npcs", {})
+	if not npcs is Dictionary or not npcs.has(npc):
+		return false
+	var info: Dictionary = npcs[npc]
+	if _atlas_material == null:
+		var tex := load(str(_atlas_meta.get("atlas", ""))) as Texture2D
+		if tex == null:
+			return false
+		var mat := StandardMaterial3D.new()
+		mat.albedo_texture = tex
+		mat.albedo_color = Color(0.92, 0.92, 0.94)
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		mat.alpha_scissor_threshold = 0.5
+		_atlas_material = mat
+	_quad_height = float(info.get("height", 1.75))
+	_pivot = Node3D.new()
+	add_child(_pivot)
+	_rig = Node3D.new()
+	_pivot.add_child(_rig)
+	_quad = MeshInstance3D.new()
+	_quad.mesh = _quad_mesh_for(npc, info)
+	_quad.material_override = _atlas_material
+	_quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_rig.add_child(_quad)
+	_show_pose()
+	_face_camera()
+	return true
+
+
+static func _quad_mesh_for(npc_id: String, info: Dictionary) -> ArrayMesh:
+	if _quad_meshes.has(npc_id):
+		return _quad_meshes[npc_id]
+	var region: Array = info.get("region", [0, 0, 1, 1])
+	var atlas_size: Array = _atlas_meta.get("size", [2048, 1024])
+	var aw := maxf(float(atlas_size[0]), 1.0)
+	var ah := maxf(float(atlas_size[1]), 1.0)
+	var rx := float(region[0])
+	var ry := float(region[1])
+	var rw := float(region[2])
+	var rh := float(region[3])
+	var height := float(info.get("height", 1.75))
+	var width := height * (rw / maxf(rh, 1.0))
+	var half_w := width * 0.5
+	var u0 := rx / aw
+	var v0 := ry / ah
+	var u1 := (rx + rw) / aw
+	var v1 := (ry + rh) / ah
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = PackedVector3Array([
+		Vector3(-half_w, height, 0.0),
+		Vector3(half_w, height, 0.0),
+		Vector3(half_w, 0.0, 0.0),
+		Vector3(-half_w, 0.0, 0.0),
+	])
+	arrays[Mesh.ARRAY_NORMAL] = PackedVector3Array([
+		Vector3.BACK, Vector3.BACK, Vector3.BACK, Vector3.BACK,
+	])
+	arrays[Mesh.ARRAY_TEX_UV] = PackedVector2Array([
+		Vector2(u0, v0),
+		Vector2(u1, v0),
+		Vector2(u1, v1),
+		Vector2(u0, v1),
+	])
+	arrays[Mesh.ARRAY_INDEX] = PackedInt32Array([0, 1, 2, 0, 2, 3])
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	_quad_meshes[npc_id] = mesh
+	return mesh
+
+
+func _face_camera() -> void:
+	if _pivot == null or not is_inside_tree():
+		return
+	var vp := get_viewport()
+	if vp == null:
+		return
+	var cam := vp.get_camera_3d()
+	if cam == null:
+		return
+	var to_cam := cam.global_position - global_position
+	to_cam.y = 0.0
+	if to_cam.length_squared() > 0.0001:
+		_pivot.global_rotation = Vector3(0.0, atan2(to_cam.x, to_cam.z), 0.0)
 
 
 func _build_stand_in(rng: RandomNumberGenerator) -> void:
@@ -134,6 +241,12 @@ func _show_pose() -> void:
 	if model != null:
 		head_height = 1.45 if seated else head_height
 		_play(POSE_CLIPS[pose])
+		return
+	if _quad != null:
+		head_height = _quad_height
+		_rig.rotation = Vector3.ZERO
+		_rig.position = Vector3.ZERO
+		_rig.scale = Vector3.ONE
 		return
 	(_body.mesh as CapsuleMesh).height = 0.62 if seated else 1.1
 	_body.position = Vector3(0, 0.5 if seated else 0.8, 0)
@@ -211,6 +324,7 @@ func _react_tween(name: StringName) -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
+	_face_camera()
 	if model != null:
 		if reaction != &"" and _time >= _clip_until:
 			reaction = &""
