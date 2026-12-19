@@ -6,6 +6,7 @@ const BEST_SCORES_SCENE := "res://scenes/best_scores.tscn"
 const CREDITS_SCENE := "res://scenes/credits.tscn"
 const ONLINE_SCENE := "res://scenes/online_menu.tscn"
 const REPLAYS_SCENE := "res://scenes/replays.tscn"
+const MenuStageBackground := preload("res://scripts/ui/menu_stage_background.gd")
 
 @onready var start_button: Button = %StartButton
 @onready var arcade_button: Button = %ArcadeButton
@@ -180,10 +181,17 @@ func _online_smoke_test() -> bool:
 	return false
 
 
-## Behind the menu: fighters in close-up running their routines (MenuShowcase), with a
-## dark band down the middle so the buttons stay readable. Smoke tests leave straight
-## away, so they skip it.
+## Behind the menu: a soft blurred view of Server Farm (when allowed), fighters in
+## close-up running their routines (MenuShowcase), and a dark band down the left so the
+## buttons stay readable. Smoke tests leave straight away, so they skip it.
 func _add_wallpaper() -> void:
+	var layer := 1
+	if MenuStageBackground.should_show(self):
+		var stage_bg := MenuStageBackground.new()
+		stage_bg.name = "StageBackground"
+		add_child(stage_bg)
+		move_child(stage_bg, layer)
+		layer += 1
 	var back: Control
 	if "--smoke-test" in OS.get_cmdline_user_args():
 		back = Control.new()
@@ -194,7 +202,8 @@ func _add_wallpaper() -> void:
 	back.set_anchors_preset(Control.PRESET_FULL_RECT)
 	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(back)
-	move_child(back, 1) # just above the background color
+	move_child(back, layer)
+	layer += 1
 	var shade := TextureRect.new()
 	var gradient := Gradient.new()
 	gradient.offsets = PackedFloat32Array([0.0, 0.32, 0.55, 1.0])
@@ -211,7 +220,7 @@ func _add_wallpaper() -> void:
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(shade)
-	move_child(shade, 2)
+	move_child(shade, layer)
 
 
 ## Modern layout: the logo and a left-aligned menu column on the left third, the
