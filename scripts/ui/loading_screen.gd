@@ -218,6 +218,7 @@ func _build() -> void:
 	row.add_child(_bar)
 	_percent = _label("0%", 30, Color.WHITE)
 	_percent.custom_minimum_size = Vector2(90, 0)
+	_percent.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	row.add_child(_percent)
 
 	# Tip on a backing strip, below the portraits.
@@ -241,11 +242,13 @@ func _fighter_card(character, tint: Color) -> Control:
 	box.add_theme_constant_override("separation", 10)
 	var panel := PanelContainer.new()
 	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	panel.clip_contents = true
 	var style := StyleBoxFlat.new()
 	style.bg_color = tint
 	style.set_border_width_all(4)
 	style.border_color = tint.lightened(0.45)
 	style.set_corner_radius_all(10)
+	style.set_content_margin_all(4)
 	panel.add_theme_stylebox_override("panel", style)
 	box.add_child(panel)
 	var portrait := TextureRect.new()

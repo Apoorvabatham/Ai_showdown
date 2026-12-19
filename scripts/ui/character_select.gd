@@ -54,6 +54,7 @@ var _random_index := -1
 # Training: true once the player's fighter is chosen and the dummy is being picked
 var _picking_dummy := false
 var _leaving := false
+var _controls_grid: GridContainer
 
 
 func _ready() -> void:
@@ -65,6 +66,13 @@ func _ready() -> void:
 	(get_node(info + "NameLabel") as Label).add_theme_color_override("font_color", Color.WHITE)
 	(get_node(info + "SignatureTitle") as Label).add_theme_color_override("font_color", UiStyle.ACCENT)
 	(get_node(info + "SignatureTitle") as Label).text = "CONTROLS"
+	_controls_grid = GridContainer.new()
+	_controls_grid.name = "ControlsGrid"
+	_controls_grid.columns = 3
+	_controls_grid.add_theme_constant_override("h_separation", 14)
+	_controls_grid.add_theme_constant_override("v_separation", 4)
+	signature_label.add_sibling(_controls_grid)
+	signature_label.hide()
 	for bar_name in ["PowerBar", "SpeedBar", "HealthBar"]:
 		UiStyle.accent_bar(get_node_or_null(info + "Stats/" + bar_name) as ProgressBar)
 	UiStyle.use_display_font([get_node_or_null("Margin/VBox/Title"), get_node_or_null("Margin/VBox/Main/Info/VBox/NameLabel")])
@@ -582,6 +590,7 @@ func _show_random_details() -> void:
 	speed_bar.value = 0.0
 	health_bar.value = 0.0
 	signature_label.text = ""
+	_clear_controls_grid()
 
 
 func _hide_focused_model() -> void:
@@ -633,11 +642,38 @@ As CPU: %s, %s." % [character.description, style.name, style.blurb]
 	speed_bar.value = character.speed_rating
 	health_bar.value = character.max_health / HEALTH_SCALE
 	var lines := PackedStringArray()
+	_clear_controls_grid()
 	# Plain buttons only: what to press and what it does (P1's keys).
 	for row: Array in EasySpecials.simple_rows(character, FightHud._p1_key_names()):
 		if row[2] != "" or row[0] in ["Punch", "Kick"]:
 			lines.append(("%s   %s   %s" % row).strip_edges(false, true))
+			_add_control_row(row)
 	signature_label.text = "\n".join(lines)
+
+
+func _clear_controls_grid() -> void:
+	if _controls_grid == null:
+		return
+	for child in _controls_grid.get_children():
+		_controls_grid.remove_child(child)
+		child.queue_free()
+
+
+func _add_control_row(row: Array) -> void:
+	if _controls_grid == null:
+		return
+	for col in 3:
+		var cell := Label.new()
+		cell.text = str(row[col])
+		cell.add_theme_font_size_override("font_size", 20)
+		if col == 0:
+			cell.add_theme_color_override("font_color", UiStyle.ACCENT)
+		elif col == 1:
+			cell.add_theme_color_override("font_color", Color(0.86, 0.9, 0.96))
+		else:
+			cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			cell.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_controls_grid.add_child(cell)
 
 
 ## Online: the connection's security code, top right. Both players should see the same

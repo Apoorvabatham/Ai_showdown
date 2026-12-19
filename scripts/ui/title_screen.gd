@@ -56,7 +56,9 @@ func _ready() -> void:
 	_bar.show_percentage = false
 	_bar.max_value = 1.0
 	var track := StyleBoxFlat.new()
-	track.bg_color = Color(0, 0, 0, 0.6)
+	track.bg_color = Color(1, 1, 1, 0.12)
+	track.set_border_width_all(1)
+	track.border_color = Color(1, 1, 1, 0.2)
 	track.set_corner_radius_all(4)
 	var fill := StyleBoxFlat.new()
 	fill.bg_color = UiStyle.ACCENT

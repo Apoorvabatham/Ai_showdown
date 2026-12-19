@@ -41,7 +41,7 @@ func _build() -> void:
 
 	var panel := PanelContainer.new()
 	panel.add_theme_stylebox_override("panel", UiStyle.glass_panel(46.0))
-	panel.custom_minimum_size = Vector2(900, 0)
+	panel.custom_minimum_size = Vector2(1080, 0)
 	center.add_child(panel)
 
 	var box := VBoxContainer.new()
@@ -81,7 +81,7 @@ func _build() -> void:
 		value_label.add_theme_font_size_override("font_size", 28)
 		value_label.add_theme_color_override("font_color", Color(0.95, 0.96, 1.0))
 		value_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		value_label.custom_minimum_size = Vector2(540, 0)
+		value_label.custom_minimum_size = Vector2(720, 0)
 		grid.add_child(value_label)
 		_values[row_name] = value_label
 
