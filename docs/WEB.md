@@ -18,7 +18,7 @@ Open <http://localhost:8060>. Keep the window in view: browsers pause hidden pag
 |---|---|---|
 | Fighters | 11 | 11 |
 | Stages | 4 | 2 (Server Farm, Senate Hearing Room); Story fights elsewhere move to Server Farm |
-| Spectators | character models | simple stand-ins |
+| Spectators | character models | flat pictures of them (tools/render_spectators.gd) |
 | Graphics | by GPU | Low, 720p, no shadows, light per vertex, at most 4 lights per object |
 | Fighters' faces | expressions, blinking, lip movement | resting expression |
 | Fabric maps | 2K | 1K |

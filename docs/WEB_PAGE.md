@@ -66,7 +66,7 @@ Compared to the desktop build, this browser edition trims content and visuals to
 
 - **Two stages only:** Includes **Server Farm** and **Senate Hearing Room**. **Mensa** and **GPU Foundry** are left out of the browser build (Story fights normally set in those two stages move to **Server Farm**).
 - **No online play:** The Online menu is switched off; local 2-player **Versus** on one keyboard or two gamepads is included. (There is also no **Quit** button on the main menu.)
-- **Low graphics:** Runs on the single-threaded **Compatibility (WebGL 2)** renderer and defaults to **Low** graphics at **720p**, with **no shadows**, no glow, volumetric fog, reflection probes, or ambient particles, **1K** fabric textures instead of 2K detail maps, and **simple stand-in spectators** instead of full NPC character models.
+- **Low graphics:** Runs on the single-threaded **Compatibility (WebGL 2)** renderer and defaults to **Low** graphics at **720p**, with **no shadows**, no glow, volumetric fog, reflection probes, or ambient particles, **1K** fabric textures instead of 2K detail maps, and **flat picture spectators** instead of full NPC character models.
 - **Keyboard or gamepad only:** Requires a keyboard or gamepad; touch controls are not supported.
 
 ---
