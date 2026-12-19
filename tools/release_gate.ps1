@@ -3,14 +3,15 @@
   AI Showdown release gate: the whole pre-merge / pre-release check, in this checkout.
 
 .DESCRIPTION
-  Runs, one after another and only through godot-q (at most 2 Godot jobs machine-wide, low
-  priority):
+  Runs, only through godot-q (at most 2 Godot jobs machine-wide, low priority); steps 5 and
+  6 run side by side, the others one after another:
     1. import            --import twice (the first one's missing-.godot noise is ignored)
     2. build_movesets    tools/build_movesets.gd       (writes data/kits/, data/moves/)
     3. build_roster      tools/build_showdown_roster.gd (reads the kits; writes data/characters/, data/moves/)
     4. data_clean        `git status --porcelain -- data` must be empty: the committed data
                          matches its generators
-    5. sim_test          tests/sim_test.gd must print "0 failure(s)"
+    5. tests             sim_test, supers_test (in two halves) and data_test must each print
+                         "0 failure(s)"
     6. playthrough       tools/playthrough_all_modes.gd must exit 0
     7. captures          tools/capture_screens.gd, windowed (needs a GPU; skip with -SkipCaptures)
   A step fails on a nonzero exit, on a "SCRIPT ERROR" / "Parse Error" in its log, or on its
@@ -58,10 +59,27 @@ function Add-Result([string]$Step, [bool]$Ok, [double]$Seconds, [string]$Log, [s
 
 ## Runs godot-q with $GodotArgs, the full output into $Log. Returns [exit code, seconds].
 function Invoke-Godot([string]$Log, [string[]]$GodotArgs) {
+	if ($Started.ContainsKey($Log)) { # already running, see Start-Step
+		$p = $Started[$Log]
+		$p.WaitForExit()
+		Add-Content $Log (Get-Content "$Log.err" -Raw -ErrorAction SilentlyContinue)
+		return @($p.ExitCode, ($p.ExitTime - $p.StartTime).TotalSeconds)
+	}
 	$watch = [Diagnostics.Stopwatch]::StartNew()
 	& pwsh -NoProfile -ExecutionPolicy Bypass -File $GodotQ @GodotArgs *> $Log
 	$code = $LASTEXITCODE
 	return @($code, $watch.Elapsed.TotalSeconds)
+}
+
+## Starts a step in the background; its Invoke-Step with the same name collects the result.
+## The steps started together must not depend on each other. godot-q runs two at a time.
+$Started = @{}
+function Start-Step([string]$Step, [string[]]$GodotArgs) {
+	$log = Join-Path $LogDir "$Step.log"
+	$p = Start-Process pwsh -WindowStyle Hidden -PassThru -RedirectStandardOutput $log -RedirectStandardError "$log.err" `
+		-ArgumentList (@('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$GodotQ`"") + ($GodotArgs | ForEach-Object { "`"$_`"" }))
+	$null = $p.Handle # keeps ExitCode readable after the process ends
+	$Started[$log] = $p
 }
 
 ## Script or parse errors in a log (none are expected in any step). Case-sensitive and
@@ -111,17 +129,26 @@ if ($dataAfter.Count -gt 0) {
 }
 Add-Result 'data_clean' ($dataAfter.Count -eq 0) $watch.Elapsed.TotalSeconds $dataLog $note
 
-# 5. Regression tests.
-Invoke-Step 'sim_test' @('--headless', '--path', $Root, '-s', 'res://tests/sim_test.gd') {
+# 5-6. Regression tests and every mode end to end. Independent of each other, so they run
+# side by side (the longest ones first).
+$Tests = [ordered]@{
+	sim_test    = @('--headless', '--path', $Root, '-s', 'res://tests/sim_test.gd')
+	playthrough = @('--headless', '--path', $Root, '-s', 'res://tools/playthrough_all_modes.gd', '--', 'verbose')
+	supers_1    = @('--headless', '--path', $Root, '-s', 'res://tests/supers_test.gd', '--', '1/2')
+	supers_2    = @('--headless', '--path', $Root, '-s', 'res://tests/supers_test.gd', '--', '2/2')
+	data_test   = @('--headless', '--path', $Root, '-s', 'res://tests/data_test.gd')
+}
+foreach ($name in $Tests.Keys) { Start-Step $name $Tests[$name]; Start-Sleep -Milliseconds 800 }
+$NoFailures = {
 	param($log)
 	if (-not (Select-String -Path $log -Pattern '^\s*0 failure\(s\)' -Quiet)) {
 		$line = Select-String -Path $log -Pattern '\d+ failure\(s\)' | Select-Object -Last 1
 		return $(if ($line) { $line.Line.Trim() } else { 'no "failure(s)" line (crashed?)' })
 	}
 }
+foreach ($name in 'sim_test', 'supers_1', 'supers_2', 'data_test') { Invoke-Step $name $Tests[$name] $NoFailures }
 
-# 6. Every mode end to end.
-Invoke-Step 'playthrough' @('--headless', '--path', $Root, '-s', 'res://tools/playthrough_all_modes.gd', '--', 'verbose') {
+Invoke-Step 'playthrough' $Tests.playthrough {
 	param($log)
 	$line = Select-String -Path $log -Pattern '^PLAYTHROUGH:' | Select-Object -Last 1
 	if (-not $line) { return 'no PLAYTHROUGH line (crashed?)' }

@@ -9,31 +9,33 @@
 extends SceneTree
 
 var fails := 0
+var checks := 0
 
+## Prints only failures: there are thousands of checks.
 func check(label: String, ok: bool, extra := "") -> void:
-	print(("PASS  " if ok else "FAIL  ") + label + ("  [" + extra + "]" if extra != "" else ""))
+	checks += 1
 	if not ok:
+		print("FAIL  " + label + ("  [" + extra + "]" if extra != "" else ""))
 		fails += 1
 
 func _initialize() -> void:
 	var data_dir := DirAccess.open("res://data")
 	if data_dir == null:
-		print("Failed to open data directory")
+		print("Failed to open data directory\n\n1 failure(s)")
 		quit(1)
+		return
 
 	var json_files := _collect_json_files("res://data")
 	if json_files.is_empty():
-		print("No JSON files found under data/")
+		print("No JSON files found under data/\n\n1 failure(s)")
 		quit(1)
+		return
 
 	for path in json_files:
 		_validate_file(path)
 
-	if fails == 0:
-		print("\nAll JSON files parsed and validated successfully!")
-	else:
-		print("\n%d file(s) failed validation." % fails)
-
+	print("%d checks in %d JSON files" % [checks, json_files.size()])
+	print("\n%d failure(s)" % fails)
 	quit(1 if fails else 0)
 
 func _collect_json_files(dir_path: String) -> Array[String]:
@@ -77,12 +79,16 @@ func _validate_file(path: String) -> void:
 
 func _validate_story(relative_path: String, data: Dictionary, character_id: String) -> void:
 	check("%s: has 'intro'" % relative_path, data.has("intro"))
+	if data.has("intro"):
+		check("%s: %s is Array" % [relative_path, "intro"], data["intro"] is Array)
 	if data.has("intro") and data["intro"] is Array:
 		for i in range(data["intro"].size()):
 			var line = data["intro"][i]
 			check("%s: intro[%d] non-empty string" % [relative_path, i], line is String and not str(line).strip_edges().is_empty())
 
 	check("%s: has 'ending'" % relative_path, data.has("ending"))
+	if data.has("ending"):
+		check("%s: %s is Array" % [relative_path, "ending"], data["ending"] is Array)
 	if data.has("ending") and data["ending"] is Array:
 		for i in range(data["ending"].size()):
 			var line = data["ending"][i]
@@ -93,6 +99,8 @@ func _validate_story(relative_path: String, data: Dictionary, character_id: Stri
 		check("%s: 'rival' is string" % relative_path, data["rival"] is String)
 
 	check("%s: has 'fights'" % relative_path, data.has("fights"))
+	if data.has("fights"):
+		check("%s: %s is Array" % [relative_path, "fights"], data["fights"] is Array)
 	if data.has("fights") and data["fights"] is Array:
 		var fights: Array = data["fights"]
 		check("%s: at least one fight" % relative_path, not fights.is_empty())
@@ -113,6 +121,8 @@ func _validate_story(relative_path: String, data: Dictionary, character_id: Stri
 
 			for key in ["before", "after_win"]:
 				check("%s: has '%s'" % [tag, key], fight.has(key))
+				if fight.has(key):
+					check("%s: %s is Array" % [tag, key], fight[key] is Array)
 				if fight.has(key) and fight[key] is Array:
 					var entries: Array = fight[key]
 					check("%s: '%s' has entries" % [tag, key], not entries.is_empty())
@@ -131,6 +141,8 @@ func _validate_story(relative_path: String, data: Dictionary, character_id: Stri
 
 func _validate_stage_life(relative_path: String, data: Dictionary) -> void:
 	check("%s: has 'actors'" % relative_path, data.has("actors"))
+	if data.has("actors"):
+		check("%s: %s is Array" % [relative_path, "actors"], data["actors"] is Array)
 	if data.has("actors") and data["actors"] is Array:
 		var actors: Array = data["actors"]
 		for i in range(actors.size()):
@@ -141,12 +153,18 @@ func _validate_stage_life(relative_path: String, data: Dictionary) -> void:
 				continue
 			for key in ["npc", "pos", "yaw", "pose", "reacts", "role"]:
 				check("%s: has '%s'" % [tag, key], actor.has(key))
+			if actor.has("pos"):
+				check("%s: %s is Array" % [tag, "pos"], actor["pos"] is Array)
 			if actor.has("pos") and actor["pos"] is Array:
 				check("%s: 'pos' has 3 numbers" % tag, actor["pos"].size() == 3)
+			if actor.has("reacts"):
+				check("%s: %s is Array" % [tag, "reacts"], actor["reacts"] is Array)
 			if actor.has("reacts") and actor["reacts"] is Array:
 				check("%s: 'reacts' non-empty" % tag, not actor["reacts"].is_empty())
 
 	check("%s: has 'shouts'" % relative_path, data.has("shouts"))
+	if data.has("shouts"):
+		check("%s: %s is Dictionary" % [relative_path, "shouts"], data["shouts"] is Dictionary)
 	if data.has("shouts") and data["shouts"] is Dictionary:
 		var shouts: Dictionary = data["shouts"]
 		for key in shouts:
@@ -158,6 +176,8 @@ func _validate_stage_life(relative_path: String, data: Dictionary) -> void:
 					check("%s[%d]: non-empty string" % [tag, j], line is String and not str(line).strip_edges().is_empty())
 
 	check("%s: has 'events'" % relative_path, data.has("events"))
+	if data.has("events"):
+		check("%s: %s is Dictionary" % [relative_path, "events"], data["events"] is Dictionary)
 	if data.has("events") and data["events"] is Dictionary:
 		var events: Dictionary = data["events"]
 		for key in events:
@@ -173,6 +193,8 @@ func _validate_stage_life(relative_path: String, data: Dictionary) -> void:
 						check("%s: has 'event'" % etag, entry.has("event"))
 						if entry.has("event"):
 							check("%s: 'event' is string" % etag, entry["event"] is String)
+						if entry.has("pos"):
+							check("%s: %s is Array" % [etag, "pos"], entry["pos"] is Array)
 						if entry.has("pos") and entry["pos"] is Array:
 							check("%s: 'pos' has 3 numbers" % etag, entry["pos"].size() == 3)
 					else:

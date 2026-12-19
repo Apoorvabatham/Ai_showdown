@@ -1,8 +1,8 @@
 # Supers headless regression test. Run:
-#   godot --headless --path . -s res://tests/supers_test.gd
-# Drives the real fight scene tick-by-tick and triggers every fighter's super.
-# Exit code 1 on failure.
-
+#   godot --headless --path . -s res://tests/supers_test.gd [-- <part>/<parts>]
+# Plays every Showdown fighter's super in the real fight scene, tick by tick: it must start,
+# spend the meter, land damage and end with the fight running again. "-- 1/2" and "-- 2/2"
+# split the roster so two runs can share the work. Exit code 1 on failure.
 extends SceneTree
 
 class Scripted extends FighterController:
@@ -17,7 +17,6 @@ var m
 var p1: Fighter
 var p2: Fighter
 var ctl := Scripted.new()
-var ctl2 := Scripted.new()
 var fails := 0
 var errors := ScriptErrorCounter.new()
 
@@ -30,7 +29,7 @@ class ScriptErrorCounter extends Logger:
 	var engine_count := 0
 	var last_engine := ""
 	func _log_error(function: String, file: String, line: int, code: String, rationale: String,
-		_editor_notify: bool, error_type: int, _backtraces: Array[ScriptBacktrace]) -> void:
+			_editor_notify: bool, error_type: int, _backtraces: Array[ScriptBacktrace]) -> void:
 		if error_type == ERROR_TYPE_SCRIPT:
 			count += 1
 			if first == "":
@@ -39,114 +38,68 @@ class ScriptErrorCounter extends Logger:
 			engine_count += 1
 			last_engine = "%s %s (%s:%d)" % [code, rationale, file, line]
 
-func check(label: String, ok: Bool, extra := "") -> void:
-	print((("PASS  " if ok else "FAIL  ") + label + ("  [" + extra + "]" if extra != "" else ""))
+func check(label: String, ok: bool, extra := "") -> void:
+	print(("PASS  " if ok else "FAIL  ") + label + ("  [" + extra + "]" if extra != "" else ""))
 	if not ok: fails += 1
 
 func step(n := 1) -> void:
 	for i in n: m._physics_process(1.0 / 60.0)
 
-func hold(d: Int, n: Int) -> void:
-	ctl.dir = d; step(n)
+func _initialize() -> void:
+	OS.add_logger(errors)
+	await process_frame
+	var part := 0
+	var parts := 1
+	for arg in OS.get_cmdline_user_args():
+		if arg.contains("/"):
+			part = int(arg.get_slice("/", 0)) - 1
+			parts = int(arg.get_slice("/", 1))
+	if parts < 1 or part < 0 or part >= parts:
+		print("bad part, use e.g. 1/2\n\n1 failure(s)")
+		quit(1)
+		return
+	var gs = root.get_node("GameState")
+	gs.load_roster()
+	gs.stages = gs.STAGES
+	check("the roster has fighters", not gs.roster.is_empty())
+	for i in gs.roster.size():
+		if i % parts == part:
+			await _super_test(gs, gs.roster[i], gs.roster[(i + 1) % gs.roster.size()])
+	check("no script errors during the run", errors.count == 0, "%d, first: %s" % [errors.count, errors.first])
+	print("\n%d failure(s)" % fails)
+	paused = false
+	if current_scene:
+		current_scene.free()
+	quit(1 if fails else 0)
 
-func press(button: Int, d := 5) -> void:
-	ctl.dir = d; ctl.buttons = button; step(1)
-
-func dist() -> float:
-	return Vector2(p2.position.x - p1.position.x, p2.position.z - p1.position.z).length()
-
-func reset(mode: Int) -> void:
-	m.start_match()
-	m.start_fight_immediately()
+func _super_test(gs: Node, fighter: CharacterData, opponent: CharacterData) -> void:
+	gs.player_character = fighter
+	gs.p2_character = opponent
+	change_scene_to_file("res://scenes/fight.tscn")
+	await process_frame
+	await process_frame
+	m = current_scene
+	m.set_physics_process(false)
+	p1 = m.fighters[0]; p2 = m.fighters[1]
+	p1.controller = ctl
+	m.start_match(); m.start_fight_immediately()
 	p2.controller = m.dummy
-	m.dummy.mode = mode
+	m.dummy.mode = DummyController.Mode.STAND
 	ctl.dir = 5; step(2)
-
-func approach(target: Float) -> void:
-	ctl.dir = 6
-	var guard := 0
-	while dist() > target and guard < 300: step(); guard += 1
-	ctl.dir = 5; step(1)
-
-func state_name(f: Fighter) -> String: return Fighter.State.keys()[f.state]
-
-## Inputs a motion (numpad digits, one tick each) with `button` on the last direction.
-func motion(digits: String, button: Int) -> void:
-	for i in digits.length():
-		ctl.dir = int(digits[i])
-		if i == digits.length() - 1:
-			ctl.buttons = button
+	# Point blank: Donald's super is a command grab with a short reach.
+	p1.position.x = -0.5; p2.position.x = 0.5
 	step(1)
-	ctl.dir = 5
-
-func wait_until(cond: Callable, limit: Int) -> void:
-	var g := 0
-	while not cond.call() and g < limit: step(); g += 1
-
-## Add meter to P1 and trigger super, then verify the super scene plays and finishes.
-func trigger_super(fighter_name: String, super_input: Int) -> void:
-	## Add full meter
+	var hp := p2.health
 	p1.add_meter(Fighter.MAX_METER)
-	
-	## Press the super button
-	press(super_input)
-	step(60)
-	
-	## Wait for the super freeze to complete and the fight to resume
-	wait_until(func() -> bool: return m.freeze_ticks == 0, 300)
-	step(60)
-	
-	## Wait a bit for the super finish effects
-	step(120)
-
-# List of all fighter IDs and their super button mappings
-# SUPER button is InputBuffer.SUPER (mapped to direction 7 on numpad, or the Super key)
-const FIGHTERS := [
-	"algorithm",
-	"ram",
-	"tesla",
-	"xi",
-	"geoff",
-	"donald",
-	"sundar",
-	"jensen",
-	"dario",
-	"zuckerbot",
-	"yann",
-]
-
-func run() -> void:
-	var super_buttons := [
-		InputBuffer.SUPER,  # Super button
-	]
-	
-	for fighter_id in FIGHTERS:
-		## Reset the fight with the current fighter
-		reset(DummyController.Mode.STAND)
-		
-		## Approach the opponent
-		approach(1.0)
-		
-		## Add full meter and trigger super
-		p1.add_meter(Fighter.MAX_METER)
-		press(InputBuffer.SUPER)
-		step(60)
-		
-		## Wait for super freeze to end
-		wait_until(func() -> bool: return m.freeze_ticks == 0, 300)
-		step(60)
-		
-		## Wait a bit for super finish effects
-		step(120)
-	
-	## Final check: no script errors or engine errors
-	check("No script errors", errors.count == 0, "script=%d engine=%d" % (errors.count, errors.engine_count))
-	
-	## Quit the game tree
-	get_tree().quit()
-
-func _ready() -> void:
-	run()
-
-func _exit_tree() -> void:
-	get_tree().quit()
+	ctl.buttons = InputBuffer.SUPER
+	step(1)
+	check("%s: the Super button starts the super and spends the meter" % fighter.id,
+		p1.current_move != null and p1.current_move.super_move and p1.meter == 0, "meter %d" % p1.meter)
+	check("%s: the super freezes the fight" % fighter.id, m.freeze_ticks > 0, "freeze %d" % m.freeze_ticks)
+	var ticks := 0
+	while ticks < 900 and (m.freeze_ticks > 0 or p1.current_move != null): step(); ticks += 1
+	check("%s: the super ends" % fighter.id, m.freeze_ticks == 0 and p1.current_move == null, "%d ticks" % ticks)
+	step(120) # a command grab hands over to the throw, which does the damage
+	check("%s: the fighter can act again" % fighter.id, p1.state == Fighter.State.IDLE,
+		Fighter.State.keys()[p1.state])
+	check("%s: the super does damage" % fighter.id, p2.health < hp, "%d -> %d" % [hp, p2.health])

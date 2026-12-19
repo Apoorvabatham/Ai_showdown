@@ -5,7 +5,7 @@ extends Node3D
 ## skipped silently.
 
 const NAMES: Array[StringName] = [&"camera_flashes", &"gavel", &"food_fight", &"sparks", &"spark_shower",
-	&"steam_burst", &"alarm"]
+	&"steam_burst", &"alarm", &"round_start", &"super", &"ko", &"throw", &"wall_hit"]
 const DEFAULT_SPOT := Vector3(0.0, 3.2, -5.0)
 
 var crowd: StageCrowd
@@ -249,7 +249,7 @@ func _atom_ko(at: Vector3) -> void:
 	mesh.radius = 0.15
 	mesh.height = 0.3
 	mesh.material = _unshaded(Color(1.0, 0.7, 0.3))
-	var particles := _particles(mesh.position, 30, 1.5, mesh, Color(1.0, 0.8, 0.4), Vector2(2.0, 4.0), Vector3(0, -8.0, 0), 60.0)
+	var particles := _particles(at, 30, 1.5, mesh, Color(1.0, 0.8, 0.4), Vector2(2.0, 4.0), Vector3(0, -8.0, 0), 60.0)
 	get_tree().create_timer(2.0).timeout.connect(particles.queue_free)
 
 func _throw_event() -> void:
