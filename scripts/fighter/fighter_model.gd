@@ -161,6 +161,7 @@ var _body: Node3D
 var _clip: StringName
 var _contacts := {} # bone index -> rest height above the sole
 var _flash_material: ShaderMaterial
+var web_skin: WebSkin # the web build's own skinning, else null
 var _flash_tween: Tween
 var face_weights := {} # shape -> current weight (without the blink)
 var _face_meshes: Array[MeshInstance3D] = []
@@ -242,6 +243,11 @@ func build(data: CharacterData, alt: bool = false) -> void:
 	for library_name: StringName in LIBRARIES:
 		player.add_animation_library(library_name, LIBRARIES[library_name])
 	player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	if WebSkin.wanted():
+		web_skin = WebSkin.new()
+		web_skin.setup(skeleton, _face_rest)
+		_face_meshes.clear() # the web build's faces keep their resting expression
+		_gaze_meshes.clear()
 	_keep_materials("%s/%s/%s" % [data.id, alt, realistic])
 
 
@@ -546,9 +552,13 @@ func _keep_feet_above_floor() -> void:
 ## faint across the middle, so the fighter keeps their shading instead of turning into a
 ## flat white shape. The overlay is removed when it fades (it would cost a pass per mesh).
 func flash(color: Color, duration: float) -> void:
-	_set_flash_overlay(_flash())
 	if _flash_tween:
 		_flash_tween.kill()
+	if web_skin:
+		_flash_tween = create_tween()
+		_flash_tween.tween_method(func(s: float) -> void: web_skin.set_flash(color, s), 1.0, 0.0, duration)
+		return
+	_set_flash_overlay(_flash())
 	_flash_material.set_shader_parameter("tint", color)
 	_flash_material.set_shader_parameter("strength", 1.0)
 	_flash_tween = create_tween()
@@ -650,7 +660,7 @@ func set_look_variant(index: int) -> void:
 		colors = _look_data.variant_outfit_colors[index]
 	for surface in _look_data.outfit_mesh.get_surface_count():
 		var material := outfit.get_surface_override_material(surface) as StandardMaterial3D
-		if material == null:
+		if material == null and web_skin == null:
 			continue
 		var slot := _surface_slot(_look_data, surface)
 		var printed := not variant and not _look_alt and _look_data.outfit_textures.has(slot)
@@ -659,6 +669,11 @@ func set_look_variant(index: int) -> void:
 			var brightest := maxf(color.r, maxf(color.g, color.b))
 			if brightest > MAX_FABRIC_ALBEDO:
 				color = Color(color * (MAX_FABRIC_ALBEDO / brightest), 1.0)
+		if web_skin:
+			var skinned := outfit.get_surface_override_material(surface) as ShaderMaterial
+			skinned.set_shader_parameter(&"albedo", color)
+			skinned.set_shader_parameter(&"emission", color)
+			continue
 		var cloth := material.duplicate() as StandardMaterial3D
 		cloth.albedo_color = color
 		if _fabric_name(_look_data, slot) == &"glow":

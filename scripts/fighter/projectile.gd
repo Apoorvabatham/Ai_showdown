@@ -107,6 +107,8 @@ func _add_trail(color: Color, size: float, amount := 40, strength := 0.9) -> voi
 	quad_material.albedo_texture = SuperStandins.soft_dot()
 	quad.material = quad_material
 	_trail = GPUParticles3D.new()
+	if WebSkin.wanted():
+		FightFx.share_shader(process)
 	_trail.process_material = process
 	_trail.draw_pass_1 = quad
 	_trail.amount = amount

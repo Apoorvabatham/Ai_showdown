@@ -269,7 +269,8 @@ func _process(delta: float) -> void:
 ## The preset's viewport side: anti-aliasing and render scale (resolution × preset).
 func apply_graphics(viewport: Viewport) -> void:
 	viewport.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][graphics]
-	viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if graphics == Graphics.LOW else Viewport.SCREEN_SPACE_AA_DISABLED
+	if RenderingServer.get_current_rendering_method() != "gl_compatibility": # it has no FXAA
+		viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if graphics == Graphics.LOW else Viewport.SCREEN_SPACE_AA_DISABLED
 	viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
 	var pixels: Vector2i = (viewport as Window).size if viewport is Window else (viewport as SubViewport).size # real pixels, not the stretched design size
 	viewport.scaling_3d_scale = render_scale(pixels.y)
@@ -288,6 +289,14 @@ func apply_graphics_to_stage(stage: Node) -> void:
 			world.environment = world.environment.duplicate()
 			world.environment.volumetric_fog_enabled = false
 			world.environment.glow_enabled = false
+	if low and WebSkin.wanted():
+		# The Compatibility renderer has no bounced light or reflections: lift the shadows.
+		for node in stage.find_children("*", "WorldEnvironment", true, false):
+			var lit := (node as WorldEnvironment).environment
+			if lit:
+				lit.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+				lit.ambient_light_color = Color(0.82, 0.87, 1.0)
+				lit.ambient_light_energy = 0.55
 	# Screen-space reflections cost about 4 to 8 ms of GPU time on integrated graphics (a
 	# fixed per-pixel cost, not the step count); the reflection probe still gives the floor
 	# its reflections, only the live fighter mirror image is lost. High keeps them.

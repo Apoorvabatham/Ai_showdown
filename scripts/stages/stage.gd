@@ -41,6 +41,8 @@ func side_hidden(side: int) -> bool:
 
 func _ready() -> void:
 	Settings.apply_graphics_to_stage(self)
+	if WebSkin.wanted():
+		WebStage.simplify(self)
 
 
 func update_camera_occlusion(camera_position: Vector3) -> void:

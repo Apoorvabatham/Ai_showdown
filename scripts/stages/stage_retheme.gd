@@ -1773,7 +1773,7 @@ func _cylinder(radius: float, height: float, position_: Vector3, material: Mater
 	return _instance(mesh, position_, material, self)
 
 
-## While non-null, _instance() collects opaque static meshes (material -> SurfaceTool)
+## While non-null, _instance() collects opaque static meshes (material -> MeshBatch)
 ## instead of creating one node each; _flush_batches() then emits one merged mesh per
 ## material. Same look, a fraction of the draw calls (the rack hall was ~800 boxes).
 var _batches = null
@@ -1787,9 +1787,8 @@ func _flush_batches() -> void:
 	var batches: Dictionary = _batches
 	_batches = null
 	for material: Material in batches:
-		var merged: ArrayMesh = (batches[material] as SurfaceTool).commit()
 		var mi := MeshInstance3D.new()
-		mi.mesh = merged
+		mi.mesh = (batches[material] as MeshBatch).commit()
 		mi.material_override = material
 		# Tiny emissive LEDs and strips: their shadows are invisible, skip the pass.
 		if material is BaseMaterial3D and (material as BaseMaterial3D).emission_enabled:
@@ -1800,10 +1799,8 @@ func _flush_batches() -> void:
 func _instance(mesh: Mesh, position_: Vector3, material: Material, parent: Node3D) -> MeshInstance3D:
 	if _batches != null and parent == self and material != null 			and not (material is BaseMaterial3D and (material as BaseMaterial3D).transparency != BaseMaterial3D.TRANSPARENCY_DISABLED):
 		if not _batches.has(material):
-			var st := SurfaceTool.new()
-			st.begin(Mesh.PRIMITIVE_TRIANGLES)
-			_batches[material] = st
-		(_batches[material] as SurfaceTool).append_from(mesh, 0, Transform3D(Basis.IDENTITY, position_))
+			_batches[material] = MeshBatch.new()
+		(_batches[material] as MeshBatch).add(mesh, Transform3D(Basis.IDENTITY, position_))
 		return null
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh

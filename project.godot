@@ -108,6 +108,8 @@ environment/volumetric_fog/volume_size=48
 environment/volumetric_fog/volume_depth=48
 limits/opengl/max_renderable_lights.web=16
 limits/opengl/max_lights_per_object.web=4
+shading/overrides/force_vertex_shading.web=true
+shading/overrides/force_lambert_over_burley.web=true
 
 [gui]
 

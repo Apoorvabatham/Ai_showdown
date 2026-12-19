@@ -70,6 +70,29 @@ func setup(fight_manager: Node) -> void:
 		fighter.throw_impact.connect(manager.cosmetic(_on_throw_impact))
 		fighter.wall_hit.connect(manager.cosmetic(_on_wall_hit))
 	_keep_materials()
+	if WebSkin.wanted():
+		_warm_up()
+
+
+## Browsers compile a shader when it is first drawn, seconds for particles: draw every effect
+## once, too small to see, before the round starts instead of at the first hit.
+func _warm_up() -> void:
+	var systems := find_children("*", "GPUParticles3D", true, false)
+	scale = Vector3.ONE * 0.001
+	for particles: GPUParticles3D in systems:
+		particles.process_mode = Node.PROCESS_MODE_ALWAYS # the controls card pauses the game
+		particles.restart()
+	for i in 3:
+		await get_tree().process_frame
+	if not is_inside_tree():
+		return
+	scale = Vector3.ONE
+	for particles: GPUParticles3D in systems:
+		if not is_instance_valid(particles):
+			continue
+		particles.process_mode = Node.PROCESS_MODE_INHERIT
+		particles.restart()
+		particles.emitting = false
 
 
 ## Hands the particle materials to GameState to hold, so the next fight doesn't rebuild
@@ -449,6 +472,8 @@ func _make_dust() -> GPUParticles3D:
 
 
 func _make_emitter(mat: ParticleProcessMaterial, amount: int, lifetime: float, quad_size: Vector2) -> GPUParticles3D:
+	if WebSkin.wanted():
+		share_shader(mat)
 	var p := GPUParticles3D.new()
 	p.process_material = mat
 	p.amount = amount
@@ -471,6 +496,16 @@ func _make_emitter(mat: ParticleProcessMaterial, amount: int, lifetime: float, q
 	p.draw_pass_1 = quad
 	add_child(p)
 	return p
+
+
+## Each emission shape is a shader of its own, 4 s to compile in a browser: make them all spheres.
+static func share_shader(mat: ParticleProcessMaterial) -> void:
+	if mat.emission_shape == ParticleProcessMaterial.EMISSION_SHAPE_RING:
+		mat.emission_sphere_radius = mat.emission_ring_radius
+		mat.emission_shape_scale = Vector3(1.0, 0.1, 1.0)
+	elif mat.emission_shape == ParticleProcessMaterial.EMISSION_SHAPE_POINT:
+		mat.emission_sphere_radius = 0.001
+	mat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
 
 
 func _make_radial_texture() -> Texture2D:

@@ -98,6 +98,8 @@ func _build_stand_in(rng: RandomNumberGenerator) -> void:
 	var body := CapsuleMesh.new()
 	body.radius = 0.2
 	body.height = 1.1
+	body.radial_segments = 12
+	body.rings = 3
 	_body = MeshInstance3D.new()
 	_body.mesh = body
 	_body.material_override = shirt_mat
@@ -105,6 +107,8 @@ func _build_stand_in(rng: RandomNumberGenerator) -> void:
 	var head := SphereMesh.new()
 	head.radius = 0.12
 	head.height = 0.24
+	head.radial_segments = 12
+	head.rings = 6
 	_head = MeshInstance3D.new()
 	_head.mesh = head
 	_head.material_override = skin_mat
@@ -113,6 +117,8 @@ func _build_stand_in(rng: RandomNumberGenerator) -> void:
 	var nose_mesh := SphereMesh.new()
 	nose_mesh.radius = 0.03
 	nose_mesh.height = 0.06
+	nose_mesh.radial_segments = 6
+	nose_mesh.rings = 3
 	nose.mesh = nose_mesh
 	nose.material_override = skin_mat
 	nose.position = Vector3(0, -0.01, -0.12)
