@@ -594,7 +594,7 @@ func _dress(data: CharacterData, alt: bool) -> void:
 		var slot := _surface_slot(data, surface)
 		var fabric_name := _fabric_name(data, slot)
 		var fabric := _fabric(data, fabric_name)
-		var detailed: bool = data.detailed_textures and DETAILED_FABRICS.has(fabric_name)
+		var detailed: bool = _detailed(data, fabric_name)
 		var color: Color = colors[slot] if slot < colors.size() else Color.WHITE
 		var brightest := maxf(color.r, maxf(color.g, color.b))
 		if brightest > MAX_FABRIC_ALBEDO:
@@ -679,7 +679,7 @@ static func texture_paths(data: CharacterData) -> PackedStringArray:
 			paths.append(fabric[0])
 			if fabric[1] != "":
 				paths.append(fabric[1])
-			if data.detailed_textures and DETAILED_FABRICS.has(fabric_name):
+			if _detailed(data, fabric_name):
 				paths.append(DETAILED_FABRICS[fabric_name][2])
 	if data.detailed_textures:
 		paths.append(SKIN_DETAIL_NORMAL)
@@ -696,10 +696,16 @@ static func _fabric_name(data: CharacterData, slot: int) -> StringName:
 	return data.outfit_fabrics[slot] if slot < data.outfit_fabrics.size() else &"cotton"
 
 
+## Whether a fabric uses its 2K maps (the web build leaves them out, docs/WEB.md).
+static func _detailed(data: CharacterData, fabric_name: StringName) -> bool:
+	return (data.detailed_textures and DETAILED_FABRICS.has(fabric_name)
+		and (not OS.has_feature("web") or ResourceLoader.exists(DETAILED_FABRICS[fabric_name][0])))
+
+
 ## [normal map, roughness map, tiling, roughness, specular] for a fabric, using the
 ## detailed maps when the character has them.
 static func _fabric(data: CharacterData, fabric_name: StringName) -> Array:
-	if data.detailed_textures and DETAILED_FABRICS.has(fabric_name):
+	if _detailed(data, fabric_name):
 		var d: Array = DETAILED_FABRICS[fabric_name] # same layout as FABRICS, the weave map in the middle
 		return [d[0], d[1], d[3], d[4], d[5]]
 	return FABRICS.get(fabric_name, FABRICS[&"cotton"])

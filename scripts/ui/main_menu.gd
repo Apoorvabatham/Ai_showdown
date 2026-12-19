@@ -99,6 +99,7 @@ func _ready() -> void:
 	if Net.lobby:
 		Net.disconnect_server()
 	quit_button.pressed.connect(_on_quit_pressed)
+	quit_button.visible = not OS.has_feature("web") # a browser tab has nothing to quit to
 	options_button.pressed.connect(func() -> void: get_tree().change_scene_to_file(OPTIONS_SCENE))
 	best_scores_button.pressed.connect(func() -> void: get_tree().change_scene_to_file(BEST_SCORES_SCENE))
 	# Replays sit under Best Scores; built from it so they share the menu's look.

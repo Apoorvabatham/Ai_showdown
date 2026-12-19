@@ -563,7 +563,7 @@ Voices must be original or properly licensed; list any third-party source in
 
 ## 6. Stages
 
-`GameState.STAGES` (3 entries: Server Farm, Mensa, Senate Hearing Room) is the AI Showdown
+`GameState.STAGES` (4 entries: Server Farm, Mensa, Senate Hearing Room, GPU Foundry) is the AI Showdown
 list; `GameState.ENGINE_STAGES` (8 original stages) is only used by the engine tests via
 `use_engine_content()`. Each entry is `{path, name, thumb, blurb}`.
 

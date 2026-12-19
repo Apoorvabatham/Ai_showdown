@@ -202,6 +202,8 @@ func render_scale(height: int) -> float:
 func _graphics_for_gpu() -> Graphics:
 	if DisplayServer.get_name() == "headless":
 		return Graphics.HIGH
+	if OS.has_feature("web"):
+		return Graphics.LOW # browsers hide the GPU's type
 	return graphics_for_adapter(RenderingServer.get_video_adapter_name(), RenderingServer.get_video_adapter_type())
 
 

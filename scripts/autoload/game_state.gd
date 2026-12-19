@@ -103,6 +103,13 @@ var _kept_materials := {}
 
 func _ready() -> void:
 	load_roster()
+	if OS.has_feature("web"):
+		stages = installed_stages(STAGES)
+
+
+## The stages whose scene is in this build (the web build leaves some out, docs/WEB.md).
+static func installed_stages(all: Array) -> Array:
+	return all.filter(func(stage: Dictionary) -> bool: return ResourceLoader.exists(stage.path))
 
 
 ## Starts loading every roster fighter's textures in the background (once per session).
@@ -297,6 +304,8 @@ func apply_story_fight() -> void:
 		return
 	p2_character = find_character(story.current_opponent_id())
 	stage_path = story.current_stage_path()
+	if not ResourceLoader.exists(stage_path):
+		stage_path = stages[0].path # left out of the web build
 
 
 func is_online() -> bool:
