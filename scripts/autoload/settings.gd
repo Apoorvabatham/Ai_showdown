@@ -79,6 +79,8 @@ func load_settings() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(PATH) != OK:
 		InputSetup.bindings = InputSetup.default_bindings()
+		if OS.has_feature("web"):
+			resolution = 0 # 720p: WebGL on a laptop needs the headroom
 		graphics = _graphics_for_gpu() # first launch: pick by GPU and save, so it is never picked again
 		save_settings()
 		return
