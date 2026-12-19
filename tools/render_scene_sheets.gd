@@ -47,7 +47,11 @@ func _initialize() -> void:
 	settings.display_mode = settings.DisplayMode.WINDOWED
 	settings.window_size = settings.WINDOW_SIZES.find(Vector2i(1920, 1080))
 	settings.fight_intros = false
+<<<<<<< ours
 	settings.seen_how_to_play = true # the first-launch card would cover the shots
+=======
+	settings.seen_how_to_play = true # no controls card over the QA shots
+>>>>>>> theirs
 	settings.apply_display()
 	for i in 10:
 		await process_frame

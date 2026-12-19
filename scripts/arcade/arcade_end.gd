@@ -80,7 +80,7 @@ func _ready() -> void:
 	if record:
 		_record_label = _label("NEW RECORD!", 42, GOLD)
 		column.add_child(_record_label)
-	var hint_text := "Enter / A for credits   ·   Esc / B for menu" if _run.cleared else "Enter / A to continue"
+	var hint_text := "Enter / A for credits   ·   Esc / B for menu" if _run.cleared else "Enter / A for menu"
 	column.add_child(_label(hint_text, 22, Color(0.55, 0.58, 0.65)))
 	var buttons := HBoxContainer.new()
 	buttons.alignment = BoxContainer.ALIGNMENT_CENTER

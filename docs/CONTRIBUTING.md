@@ -412,7 +412,7 @@ godot --headless --path . -s res://tools/build_showdown_roster.gd -- <id>
 
 7. Update `tests/sim_test.gd`: add the id to `SHOWDOWN_IDS` (in select order), and adjust
    the checks in `showdown_tests()` that hard-code the count or order (the
-   "all 12 fighters load" check, arcade ladder size via `gs.roster.size()`, rival lines).
+   "all 11 fighters load" check, arcade ladder size via `gs.roster.size()`, rival lines).
 8. Run the tests:
 
 ```bash
