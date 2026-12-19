@@ -473,7 +473,7 @@ func _make_dust() -> GPUParticles3D:
 
 func _make_emitter(mat: ParticleProcessMaterial, amount: int, lifetime: float, quad_size: Vector2) -> GPUParticles3D:
 	if WebSkin.wanted():
-		share_shader(mat)
+		WebSkin.share_shader(mat)
 	var p := GPUParticles3D.new()
 	p.process_material = mat
 	p.amount = amount
@@ -496,16 +496,6 @@ func _make_emitter(mat: ParticleProcessMaterial, amount: int, lifetime: float, q
 	p.draw_pass_1 = quad
 	add_child(p)
 	return p
-
-
-## Each emission shape is a shader of its own, 4 s to compile in a browser: make them all spheres.
-static func share_shader(mat: ParticleProcessMaterial) -> void:
-	if mat.emission_shape == ParticleProcessMaterial.EMISSION_SHAPE_RING:
-		mat.emission_sphere_radius = mat.emission_ring_radius
-		mat.emission_shape_scale = Vector3(1.0, 0.1, 1.0)
-	elif mat.emission_shape == ParticleProcessMaterial.EMISSION_SHAPE_POINT:
-		mat.emission_sphere_radius = 0.001
-	mat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
 
 
 func _make_radial_texture() -> Texture2D:

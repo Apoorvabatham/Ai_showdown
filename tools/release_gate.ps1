@@ -10,7 +10,7 @@
     3. build_roster      tools/build_showdown_roster.gd (reads the kits; writes data/characters/, data/moves/)
     4. data_clean        `git status --porcelain -- data` must be empty: the committed data
                          matches its generators
-    5. tests             sim_test, supers_test and moves_test (in two halves), replay_test and data_test must each print
+    5. tests             sim_test, supers_test and moves_test (in two halves), replay_test, training_test, stages_test and data_test must each print
                          "0 failure(s)"
     6. playthrough       tools/playthrough_all_modes.gd must exit 0
     7. captures          tools/capture_screens.gd, windowed (needs a GPU; skip with -SkipCaptures)
@@ -139,6 +139,8 @@ $Tests = [ordered]@{
 	moves_1     = @('--headless', '--path', $Root, '-s', 'res://tests/moves_test.gd', '--', '1/2')
 	moves_2     = @('--headless', '--path', $Root, '-s', 'res://tests/moves_test.gd', '--', '2/2')
 	replay_test = @('--headless', '--path', $Root, '-s', 'res://tests/replay_test.gd')
+	training    = @('--headless', '--path', $Root, '-s', 'res://tests/training_test.gd')
+	stages      = @('--headless', '--path', $Root, '-s', 'res://tests/stages_test.gd')
 	data_test   = @('--headless', '--path', $Root, '-s', 'res://tests/data_test.gd')
 }
 foreach ($name in $Tests.Keys) { Start-Step $name $Tests[$name]; Start-Sleep -Milliseconds 800 }
@@ -149,7 +151,7 @@ $NoFailures = {
 		return $(if ($line) { $line.Line.Trim() } else { 'no "failure(s)" line (crashed?)' })
 	}
 }
-foreach ($name in 'sim_test', 'supers_1', 'supers_2', 'moves_1', 'moves_2', 'replay_test', 'data_test') { Invoke-Step $name $Tests[$name] $NoFailures }
+foreach ($name in 'sim_test', 'supers_1', 'supers_2', 'moves_1', 'moves_2', 'replay_test', 'training', 'stages', 'data_test') { Invoke-Step $name $Tests[$name] $NoFailures }
 
 Invoke-Step 'playthrough' $Tests.playthrough {
 	param($log)

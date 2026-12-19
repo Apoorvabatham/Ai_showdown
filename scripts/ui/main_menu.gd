@@ -6,7 +6,7 @@ const BEST_SCORES_SCENE := "res://scenes/best_scores.tscn"
 const CREDITS_SCENE := "res://scenes/credits.tscn"
 const ONLINE_SCENE := "res://scenes/online_menu.tscn"
 const REPLAYS_SCENE := "res://scenes/replays.tscn"
-const MenuStageBackground := preload("res://scripts/ui/menu_stage_background.gd")
+const BACKGROUND := "res://assets/ui/menu_background.jpg" # tools/render_menu_background.gd
 
 @onready var start_button: Button = %StartButton
 @onready var arcade_button: Button = %ArcadeButton
@@ -181,16 +181,21 @@ func _online_smoke_test() -> bool:
 	return false
 
 
-## Behind the menu: a soft blurred view of Server Farm (when allowed), fighters in
+## Behind the menu: a blurred view of the Server Farm, fighters in
 ## close-up running their routines (MenuShowcase), and a dark band down the left so the
 ## buttons stay readable. Smoke tests leave straight away, so they skip it.
 func _add_wallpaper() -> void:
 	var layer := 1
-	if MenuStageBackground.should_show(self):
-		var stage_bg := MenuStageBackground.new()
-		stage_bg.name = "StageBackground"
-		add_child(stage_bg)
-		move_child(stage_bg, layer)
+	if ResourceLoader.exists(BACKGROUND):
+		var view := TextureRect.new()
+		view.name = "StageBackground"
+		view.texture = load(BACKGROUND)
+		view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		view.set_anchors_preset(Control.PRESET_FULL_RECT)
+		view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(view)
+		move_child(view, layer)
 		layer += 1
 	var back: Control
 	if "--smoke-test" in OS.get_cmdline_user_args():

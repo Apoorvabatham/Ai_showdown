@@ -76,6 +76,16 @@ static func wanted() -> bool:
 	return OS.has_feature("web") or "--web-skin" in OS.get_cmdline_user_args()
 
 
+## Each emission shape is a shader of its own, 4 s to compile in a browser: make them all spheres.
+static func share_shader(mat: ParticleProcessMaterial) -> void:
+	if mat.emission_shape == ParticleProcessMaterial.EMISSION_SHAPE_RING:
+		mat.emission_sphere_radius = mat.emission_ring_radius
+		mat.emission_shape_scale = Vector3(1.0, 0.1, 1.0)
+	elif mat.emission_shape == ParticleProcessMaterial.EMISSION_SHAPE_POINT:
+		mat.emission_sphere_radius = 0.001
+	mat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
+
+
 ## Takes over every skinned mesh of `skeleton_` (call it when the model is complete).
 func setup(skeleton_: Skeleton3D, face_rest: Dictionary) -> void:
 	skeleton = skeleton_

@@ -1,5 +1,5 @@
 # Headless stage load test. Run:
-#   C:\Users\batha\.local\bin\godot-q.cmd --headless --path . -s res://tests/stages_test.gd --quit-after 3600
+#   C:\Users\batha\.local\bin\godot-q.cmd --headless --path . -s res://tests/stages_test.gd
 # Loads every stage in GameState.STAGES plus the boss stage, runs 120 frames on
 # each, checks what FightManager reads from a stage (name, bounds, depth limit,
 # edge style, P1Spawn/P2Spawn spawn markers), frees it and counts script errors.
@@ -39,7 +39,7 @@ func _initialize() -> void:
 	if not paths.has(gs.boss_stage):
 		paths.append(gs.boss_stage)
 	for path: String in paths:
-		_test_stage(path)
+		await _test_stage(path)
 	check("no script errors during the run", errors.count == 0, "%d, first: %s" % [errors.count, errors.first])
 	print("\n%d failure(s)" % fails)
 	quit(1 if fails else 0)
@@ -56,8 +56,8 @@ func _test_stage(path: String) -> void:
 		return
 	root.add_child(node)
 	await process_frame # _ready runs; onready spawn markers resolve
-	check("%s: root node is a Stage" % label, node.is_class("Stage"))
-	if not node.is_class("Stage"):
+	check("%s: root node is a Stage" % label, node.has_method("depth_limit"))
+	if not node.has_method("depth_limit"):
 		node.free()
 		return
 	check("%s: has a name" % label, node.name != "")
@@ -67,7 +67,7 @@ func _test_stage(path: String) -> void:
 	check("%s: depth_limit() > 0" % label, depth > 0.0, str(depth))
 	var es: int = node.get("edge_style")
 	check("%s: edge_style is WALL or ROPES" % label,
-		es == Fighter.EdgeStyle.WALL or es == Fighter.EdgeStyle.ROPES, str(es))
+		es in [0, 1], str(es))
 	check("%s: P1Spawn marker" % label, node.has_node("P1Spawn"))
 	check("%s: P2Spawn marker" % label, node.has_node("P2Spawn"))
 	for i in 120:
