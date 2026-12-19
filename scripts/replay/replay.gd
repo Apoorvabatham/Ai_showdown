@@ -34,10 +34,39 @@ func ticks() -> int:
 	return p1.size()
 
 
+## Reads a whole number from replay meta (JSON stores numbers as floats; a damaged file
+## can hold any JSON type where the format expects a number).
+static func meta_int(value: Variant, fallback := 0) -> int:
+	if value is int:
+		return int(value)
+	if value is float:
+		var number := float(value)
+		if is_nan(number) or is_inf(number) or number > 9.0e18 or number < -9.0e18:
+			return fallback
+		return int(number)
+	if value is bool:
+		return 1 if bool(value) else 0
+	if value is String and (value as String).is_valid_int():
+		return (value as String).to_int()
+	return fallback
+
+
+## Reads a flag from replay meta (see meta_int).
+static func meta_bool(value: Variant, fallback := false) -> bool:
+	if value is bool:
+		return bool(value)
+	if value is int:
+		return int(value) != 0
+	if value is float:
+		var number := float(value)
+		return not is_nan(number) and number != 0.0
+	return fallback
+
+
 ## Why this replay can't be watched on this build ("" = it can).
 func problem() -> String:
 	var version := str(meta.get("version", ""))
-	if version != _game_version() or int(meta.get("content", 0)) != _content_hash():
+	if version != _game_version() or meta_int(meta.get("content", 0)) != _content_hash():
 		return "Made with version %s" % version if version != _game_version() else "Made with different game data"
 	if _character(str(meta.get("p1", ""))) == null or _character(str(meta.get("p2", ""))) == null:
 		return "Unknown fighter"
@@ -47,7 +76,7 @@ func problem() -> String:
 
 
 func kept() -> bool:
-	return bool(meta.get("kept", false))
+	return meta_bool(meta.get("kept", false))
 
 
 ## Marks the replay to keep (never pruned) or not, and rewrites its file.
@@ -61,7 +90,7 @@ func set_kept(on: bool) -> bool:
 func save(file := "") -> bool:
 	if file == "":
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(directory))
-		var stamp := Time.get_datetime_string_from_unix_time(int(meta.get("date", 0))).replace(":", "").replace("T", "_")
+		var stamp := Time.get_datetime_string_from_unix_time(meta_int(meta.get("date", 0))).replace(":", "").replace("T", "_")
 		file = directory.path_join("%s.%s" % [stamp, EXTENSION])
 		var n := 2
 		while FileAccess.file_exists(file):
@@ -119,8 +148,11 @@ static func from_bytes(bytes: PackedByteArray) -> Replay:
 	var parsed: Variant = JSON.parse_string((buffer.get_data(meta_size)[1] as PackedByteArray).get_string_from_utf8())
 	if not parsed is Dictionary:
 		return null
+	var meta: Dictionary = parsed
+	if not _valid_meta(meta):
+		return null
 	var replay := Replay.new()
-	replay.meta = parsed
+	replay.meta = meta
 	var count := buffer.get_u32()
 	if count > MAX_TICKS or buffer.get_available_bytes() < count * 4 + 4:
 		return null
@@ -147,13 +179,13 @@ static func list() -> Array[Replay]:
 	if dir == null:
 		return out
 	for file in dir.get_files():
-		if file.get_extension() == EXTENSION:
+		if file.get_extension().to_lower() == EXTENSION:
 			var replay := load_file(directory.path_join(file))
 			if replay:
 				out.append(replay)
 	out.sort_custom(func(a: Replay, b: Replay) -> bool:
-		var da := int(a.meta.get("date", 0))
-		var db := int(b.meta.get("date", 0))
+		var da := meta_int(a.meta.get("date", 0))
+		var db := meta_int(b.meta.get("date", 0))
 		return da > db if da != db else a.path > b.path)
 	return out
 
@@ -204,6 +236,30 @@ static func from_log(log: SpectatorFeed.Log, mode: String, stage: String) -> Rep
 			replay.checksums[tick] = log.checksums[tick]
 	replay.finish(int(log.end.get("result", SpectatorFeed.Result.ABORTED)), int(log.end.get("p1_wins", 0)), int(log.end.get("p2_wins", 0)))
 	return replay
+
+
+static func _is_number(value: Variant) -> bool:
+	return value is int or value is float
+
+
+## A file whose meta holds the wrong type for a known field is damaged: reject it whole.
+static func _valid_meta(meta: Dictionary) -> bool:
+	for key: String in ["content", "date", "result", "ticks"]:
+		if meta.has(key) and not _is_number(meta[key]):
+			return false
+	for key: String in ["version", "mode", "stage", "p1", "p2", "p1_name", "p2_name"]:
+		if meta.has(key) and not meta[key] is String:
+			return false
+	for key: String in ["boss", "kept"]:
+		if meta.has(key) and not meta[key] is bool:
+			return false
+	if meta.has("wins"):
+		if not meta.wins is Array:
+			return false
+		for wins: Variant in meta.wins:
+			if not _is_number(wins):
+				return false
+	return true
 
 
 # GameState is looked up at run time: tools and tests compile class_name scripts before

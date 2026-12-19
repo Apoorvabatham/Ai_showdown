@@ -9,7 +9,7 @@ const MAIN_MENU_SCENE := "res://scenes/main_menu.tscn"
 const WALLPAPER := "res://assets/ui/wallpaper.png"
 const GOLD := UiStyle.ACCENT # (was gold: the accent of the modern theme)
 const DIM := Color(0.55, 0.56, 0.62)
-const MODE_NAMES := {vs_cpu = "Vs CPU", versus = "Versus", arcade = "Arcade", online = "Online", spectated = "Watched"}
+const MODE_NAMES := {vs_cpu = "Vs CPU", versus = "Versus", arcade = "Arcade", online = "Online", spectated = "Watched", quick = "Quick Match"}
 const DELETE_CONFIRM_MS := 2500
 
 var replays: Array[Replay] = []
@@ -149,7 +149,7 @@ func _row(replay: Replay, index: int) -> Button:
 	right.custom_minimum_size.x = 260
 	right.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	right.add_child(_label(ReplayMatch.time_text(replay.ticks()), 26, Color.WHITE, HORIZONTAL_ALIGNMENT_RIGHT))
-	right.add_child(_label(problem if problem != "" else date_text(int(meta.get("date", 0))), 20,
+	right.add_child(_label(problem if problem != "" else date_text(Replay.meta_int(meta.get("date", 0))), 20,
 		Color(1.0, 0.45, 0.4) if problem != "" else DIM, HORIZONTAL_ALIGNMENT_RIGHT))
 	line.add_child(right)
 	if problem != "":
@@ -161,8 +161,8 @@ static func result_text(replay: Replay) -> String:
 	var meta := replay.meta
 	var wins_value: Variant = meta.get("wins")
 	var wins: Array = wins_value if wins_value is Array else []
-	var score := "%d–%d" % [int(wins[0]), int(wins[1])] if wins.size() == 2 else ""
-	match int(meta.get("result", SpectatorFeed.Result.ABORTED)):
+	var score := "%d–%d" % [Replay.meta_int(wins[0]), Replay.meta_int(wins[1])] if wins.size() == 2 else ""
+	match Replay.meta_int(meta.get("result", SpectatorFeed.Result.ABORTED), SpectatorFeed.Result.ABORTED):
 		SpectatorFeed.Result.P1_WON:
 			return "%s wins  %s" % [meta.get("p1_name", "P1"), score]
 		SpectatorFeed.Result.P2_WON:
