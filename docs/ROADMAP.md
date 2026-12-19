@@ -10,7 +10,7 @@ AI Showdown is a **fun parody project** with no deadline. Quality beats speed.
 
 ## Next
 
-1. **0.11.0 release build** — cut the release build, then smoke and determinism check.
+1. **Browser version** — prototype runs; speed and lighting are open ([WEB.md](WEB.md)).
 2. **Final balance check (Donald)** — one last `tools/balance_sim.gd` pass, Donald first.
 3. **Final screenshot QA** — fresh captures of every screen, stage and scene.
 4. **Xi likeness round 2** — waiting on owner approval of `docs/review/likeness/xi_round2.png`.

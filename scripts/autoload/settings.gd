@@ -296,11 +296,14 @@ func apply_graphics_to_stage(stage: Node) -> void:
 		if wenv.environment and wenv.environment.ssr_enabled:
 			wenv.environment = wenv.environment.duplicate()
 			wenv.environment.ssr_enabled = false
+	# Browsers: every shadowed light draws the scene again and adds shaders that take
+	# seconds to compile, so the web build has none.
+	var web := OS.has_feature("web")
 	var first_shadow := true # the key light (each builder adds it first) keeps its shadow
 	for node in stage.find_children("*", "Light3D", true, false):
 		var light := node as Light3D
 		if light.shadow_enabled:
-			if first_shadow:
+			if first_shadow and not web:
 				first_shadow = false
 			else:
 				light.shadow_enabled = false

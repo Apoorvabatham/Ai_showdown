@@ -106,6 +106,8 @@ textures/vram_compression/import_etc2_astc=true
 anti_aliasing/quality/msaa_3d=2
 environment/volumetric_fog/volume_size=48
 environment/volumetric_fog/volume_depth=48
+limits/opengl/max_renderable_lights.web=16
+limits/opengl/max_lights_per_object.web=4
 
 [gui]
 
