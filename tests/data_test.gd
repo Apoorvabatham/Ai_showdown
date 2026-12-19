@@ -33,6 +33,7 @@ func _initialize() -> void:
 
 	for path in json_files:
 		_validate_file(path)
+	_validate_super_sounds()
 
 	print("%d checks in %d JSON files" % [checks, json_files.size()])
 	print("\n%d failure(s)" % fails)
@@ -199,3 +200,23 @@ func _validate_stage_life(relative_path: String, data: Dictionary) -> void:
 							check("%s: 'pos' has 3 numbers" % etag, entry["pos"].size() == 3)
 					else:
 						check("%s: string or object" % etag, false)
+
+## Every sound("name") in a super scene or victory scene must exist for the fighters that use
+## the scene (SuperScene.sound() stays silent when a file is missing).
+func _validate_super_sounds() -> void:
+	var call := RegEx.create_from_string("\\bsound\\(\"(\\w+)\"")
+	var found := 0
+	for file in ResourceLoader.list_directory("res://data/characters/"):
+		var id := file.get_basename()
+		var scripts := ["res://scripts/supers/victory/%s.gd" % id]
+		for move_file in ResourceLoader.list_directory("res://data/moves/%s/" % id):
+			var cinematic := str(load("res://data/moves/%s/%s" % [id, move_file]).cinematic)
+			if cinematic != "":
+				scripts.append("res://scripts/supers/scenes/%s.gd" % cinematic)
+		for path: String in scripts:
+			for hit in call.search_all(FileAccess.get_file_as_string(path)):
+				var base := "res://assets/audio/supers/%s/%s" % [id, hit.get_string(1)]
+				found += 1
+				check("%s: sound \"%s\" exists for %s" % [path.get_file(), hit.get_string(1), id],
+					ResourceLoader.exists(base + ".ogg") or ResourceLoader.exists(base + ".wav"))
+	check("the super scenes' sounds were found", found > 20, "%d" % found)

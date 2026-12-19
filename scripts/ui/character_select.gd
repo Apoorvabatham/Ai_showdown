@@ -367,9 +367,9 @@ func _make_portrait_button(character: CharacterData) -> Button:
 	portrait.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, PORTRAIT_INSET)
 	button.add_child(portrait)
 	var shade := Gradient.new()
-	shade.set_color(0, Color(0, 0, 0, 0))
-	shade.add_point(0.4, Color(0, 0, 0, 0.72))
-	shade.add_point(1, Color(0, 0, 0, 0.92))
+	# Set whole: a new Gradient already ends in white, which add_point would keep.
+	shade.offsets = PackedFloat32Array([0.0, 0.4, 1.0])
+	shade.colors = PackedColorArray([Color(0, 0, 0, 0), Color(0, 0, 0, 0.72), Color(0, 0, 0, 0.92)])
 	var shade_texture := GradientTexture2D.new()
 	shade_texture.gradient = shade
 	shade_texture.fill_from = Vector2(0, 0)
