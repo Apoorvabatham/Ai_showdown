@@ -66,5 +66,5 @@ func _initialize() -> void:
 		print("%s: %d kinds of material" % [gs.player_character.id, WebLook.seen.size()])
 	var list := WebLook.seen.keys()
 	list.sort()
-	FileAccess.open(OUT, FileAccess.WRITE).store_string(JSON.stringify(list, "\t") + "\n")
+	FileAccess.open(OUT, FileAccess.WRITE).store_string(JSON.stringify({"materials": list}, "\t") + "\n")
 	quit()

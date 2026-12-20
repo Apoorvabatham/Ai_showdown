@@ -232,7 +232,7 @@ static func _rehearse(fight: Node, fighter: Fighter, move: MoveData, path: Strin
 static func warm_up(host: Node, progress: Callable) -> void:
 	var tree := host.get_tree()
 	var combos: Array[Material] = []
-	for text: String in JSON.parse_string(FileAccess.get_file_as_string(LIST)):
+	for text: String in JSON.parse_string(FileAccess.get_file_as_string(LIST)).materials:
 		combos.append(WebReduce.from_signature(text))
 	_held.append_array(combos)
 	var viewport := SubViewport.new()
