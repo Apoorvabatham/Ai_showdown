@@ -5,6 +5,7 @@ extends RefCounted
 ## read once and scaled.
 
 static var _unit_box: Array = []
+static var _shapes := {} # shape and size of a primitive -> its arrays
 var vertices := PackedVector3Array()
 var normals := PackedVector3Array()
 var tangents := PackedFloat32Array()
@@ -29,6 +30,14 @@ func add(mesh: Mesh, xform: Transform3D, color: Variant = null) -> void:
 			_unit_box = unit.surface_get_arrays(0)
 		arrays = _unit_box
 		size = (mesh as BoxMesh).size
+	elif mesh is CylinderMesh or mesh is SphereMesh or mesh is CapsuleMesh or mesh is BoxMesh or mesh is PlaneMesh:
+		var key := mesh.get_class()
+		for property in ["size", "top_radius", "bottom_radius", "radius", "height", "radial_segments", "rings", "is_hemisphere",
+				"cap_top", "cap_bottom", "subdivide_width", "subdivide_height", "subdivide_depth", "orientation", "center_offset", "flip_faces"]:
+			key += " %s" % mesh.get(property)
+		if not _shapes.has(key):
+			_shapes[key] = mesh.surface_get_arrays(0)
+		arrays = _shapes[key]
 	else:
 		arrays = mesh.surface_get_arrays(0)
 	var first := vertices.size()

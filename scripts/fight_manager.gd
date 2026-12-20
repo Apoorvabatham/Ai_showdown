@@ -656,6 +656,10 @@ func _start_when_on_screen() -> void:
 		await RenderingServer.frame_post_draw
 	if not is_inside_tree():
 		return
+	if WebSkin.wanted():
+		await WebLook.rehearse(self)
+		if not is_inside_tree():
+			return
 	Audio.music(stage.music)
 	while is_inside_tree() and get_tree().paused:
 		await get_tree().process_frame

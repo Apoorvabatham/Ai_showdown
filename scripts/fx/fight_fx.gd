@@ -70,29 +70,6 @@ func setup(fight_manager: Node) -> void:
 		fighter.throw_impact.connect(manager.cosmetic(_on_throw_impact))
 		fighter.wall_hit.connect(manager.cosmetic(_on_wall_hit))
 	_keep_materials()
-	if WebSkin.wanted():
-		_warm_up()
-
-
-## Browsers compile a shader when it is first drawn, seconds for particles: draw every effect
-## once, too small to see, before the round starts instead of at the first hit.
-func _warm_up() -> void:
-	var systems := find_children("*", "GPUParticles3D", true, false)
-	scale = Vector3.ONE * 0.001
-	for particles: GPUParticles3D in systems:
-		particles.process_mode = Node.PROCESS_MODE_ALWAYS # the controls card pauses the game
-		particles.restart()
-	for i in 3:
-		await get_tree().process_frame
-	if not is_inside_tree():
-		return
-	scale = Vector3.ONE
-	for particles: GPUParticles3D in systems:
-		if not is_instance_valid(particles):
-			continue
-		particles.process_mode = Node.PROCESS_MODE_INHERIT
-		particles.restart()
-		particles.emitting = false
 
 
 ## Hands the particle materials to GameState to hold, so the next fight doesn't rebuild
@@ -203,7 +180,7 @@ func _process(delta: float) -> void:
 		sparks.emitting = active and (move.rise > 0.0 or move.hits > 1)
 		if sparks.emitting:
 			sparks.global_position = fighter.global_transform * move.hitbox_offset
-			(sparks.process_material as ParticleProcessMaterial).color = SUPER_COLOR if move.super_move or move.input.begins_with("~") else HIT_COLOR
+			WebLook.process_of(sparks).color = SUPER_COLOR if move.super_move or move.input.begins_with("~") else HIT_COLOR
 
 
 ## A reversal: a bright catch at the struck point, a ring, a sharp clap, the catcher's flash.
@@ -285,11 +262,11 @@ func spark(point: Vector3, color: Color, size: float) -> void:
 	_next_spark = (_next_spark + 1) % _sparks.size()
 	p.global_position = point
 	p.amount_ratio = clampf(size / 1.6, 0.3, 1.0)
-	var mat := p.process_material as ParticleProcessMaterial
+	var mat := WebLook.process_of(p)
 	mat.color = color
 	mat.initial_velocity_min = 1.8 * size
 	mat.initial_velocity_max = 4.5 * size
-	p.restart()
+	WebLook.restart(p)
 	_impact_flash(point, color, size)
 
 
@@ -336,11 +313,11 @@ func _debris(point: Vector3) -> void:
 	_next_spark = (_next_spark + 1) % _sparks.size()
 	p.global_position = point
 	p.amount_ratio = 1.0
-	var mat := p.process_material as ParticleProcessMaterial
+	var mat := WebLook.process_of(p)
 	mat.color = DEBRIS_COLOR
 	mat.initial_velocity_min = 3.0
 	mat.initial_velocity_max = 6.0
-	p.restart()
+	WebLook.restart(p)
 
 
 func dust(point: Vector3) -> void:
@@ -348,7 +325,7 @@ func dust(point: Vector3) -> void:
 	var p := _dust[_next_dust]
 	_next_dust = (_next_dust + 1) % _dust.size()
 	p.global_position = point + Vector3.UP * 0.05
-	p.restart()
+	WebLook.restart(p)
 
 
 func _impact_flash(point: Vector3, color: Color, size: float) -> void:
@@ -472,8 +449,6 @@ func _make_dust() -> GPUParticles3D:
 
 
 func _make_emitter(mat: ParticleProcessMaterial, amount: int, lifetime: float, quad_size: Vector2) -> GPUParticles3D:
-	if WebSkin.wanted():
-		WebSkin.share_shader(mat)
 	var p := GPUParticles3D.new()
 	p.process_material = mat
 	p.amount = amount

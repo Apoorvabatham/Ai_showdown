@@ -37,23 +37,33 @@ Browsers on Windows run WebGL over Direct3D 11. Measured there (Intel UHD laptop
   `WebSkin` (scripts/fighter/web_skin.gd) skins them in their own vertex shader instead.
 - **Draw calls.** The Senate had about 650. `WebStage` (scripts/stages/web_stage.gd) joins still
   meshes by material when the stage loads: about 100 are left.
-- **Shader compiling.** Lit-per-pixel shaders took 2 to 4 s each on a first visit; per-vertex ones
-  take about 0.4 s (`force_vertex_shading.web`). Particles share one shader, compiled before the round.
+- **Shader compiling.** A browser compiles a shader when something is first drawn with it, and
+  Godot makes one per combination of material options. The game had hundreds, so the first super
+  froze for 12 s. `WebLook` and `WebReduce` (scripts/web/) reduce all materials to about 25 kinds
+  as they enter the game; addons/web_export does the same to the stored scenes, in the Web export
+  only. The title screen draws every kind once (data/web_materials.json), and before a round both
+  fighters' super and victory scenes are drawn once behind a curtain (`WebLook.rehearse`).
+- **Particles.** GPU particles cost about 5 s of compiling per kind; CPU particles stand in.
+
+After adding materials, stages or supers, run `tools/list_web_materials.gd` again (its header says how).
 
 `-- --web-skin` with `--rendering-method gl_compatibility` shows the web look in a desktop window.
 
-## Measured on 2026-12-19
+## Measured on 2026-12-20 (laptop, Intel UHD, headless Edge, Direct3D 11)
 
-| | First export | Now |
-|---|---|---|
-| Data pack | 245 MB | 89 MB, plus 38 MB engine (9 MB gzipped) |
-| Menu appears, first visit / later | 74 s / 14 s | 16 s / 12 to 15 s |
-| Freeze before the first fight, first visit / later | 43 s / 5 s | 16 s / 5 to 7 s |
-| Fight | about 10 fps | 17 to 28 fps, with dips when a new effect first appears |
+| Frozen time (frames over 0.25 s) | 19 December | First visit | Later visits |
+|---|---|---|---|
+| Title screen, with a progress bar | - | about 20 s | 2 to 5 s |
+| Loading a fight | 22 s | about 14 s | 3 to 10 s |
+| First super | 12.4 s | 0 to 0.8 s | 0 to 0.6 s |
+| Second super | 1.5 s | 0 to 0.5 s | 0.3 to 0.6 s |
+| K.O. and victory | 3.9 s | about 1.5 s | about 0.8 s |
 
-The files came from this computer; a real download adds its own time. Other laptops will differ.
+Fights run at 25 to 28 fps there. The files came from this computer; a real download of about
+95 MB adds its own time. Other computers will differ.
 
 ## Open
 
-1. The first visit still compiles shaders for about 16 s before the first fight.
-2. Not tested: sound, gamepads, Arcade, Story, supers, saves, Firefox, Safari, phones.
+1. The first visit compiles shaders for about 20 s on the title screen.
+2. Not tested in a browser: sound, gamepads, saves, Firefox, Safari, phones. All modes pass
+   `playthrough_all_modes.gd -- --web-skin` on the desktop.

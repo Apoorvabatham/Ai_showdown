@@ -103,7 +103,10 @@ func _process(delta: float) -> void:
 			# instantiated on a worker thread.
 			var scene := ResourceLoader.load_threaded_get(GameState.stage_path) as PackedScene
 			GameState.preloaded_stage = scene
-			_stage_task = WorkerThreadPool.add_task(func() -> void: _stage_node = scene.instantiate())
+			_stage_task = WorkerThreadPool.add_task(func() -> void:
+				_stage_node = scene.instantiate()
+				if WebSkin.wanted():
+					WebLook.adopt_branch(_stage_node))
 	var instantiated := _stage_task >= 0 and WorkerThreadPool.is_task_completed(_stage_task)
 	var target := (total + (1.0 if instantiated else 0.0)) / (_paths.size() + 1)
 	_shown = move_toward(_shown, target, delta * 2.5) # smooth, never jumps backwards

@@ -102,6 +102,8 @@ var _kept_materials := {}
 
 
 func _ready() -> void:
+	if WebSkin.wanted():
+		WebLook.start(get_tree())
 	load_roster()
 	if OS.has_feature("web"):
 		stages = installed_stages(STAGES)
@@ -187,6 +189,9 @@ func load_roster(dir := CHARACTER_DIR) -> void:
 		var data := load(dir + file) as CharacterData
 		if data:
 			roster.append(data)
+			if WebSkin.wanted(): # before their shaders are made at the end of this frame
+				WebReduce.mesh(data.outfit_mesh)
+				WebReduce.mesh(data.outfit_body_mesh)
 	roster.sort_custom(func(a: CharacterData, b: CharacterData) -> bool: return a.select_order < b.select_order)
 
 

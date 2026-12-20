@@ -24,6 +24,8 @@ var camera: Camera3D
 ## The node the camera keeps looking at (null = it stays as placed).
 var track: Node3D
 var track_offset := Vector3(0.0, 1.0, 0.0)
+## True while WebLook rehearses the scene: no sounds.
+var silent := false
 var _sets := {} # name -> Node3D
 var _environments := {} # set name -> Environment taken from the set's WorldEnvironment
 var _big_texts: Array[Dictionary] = [] # active big_text entries kept inside the viewport
@@ -144,6 +146,8 @@ func prop(path: String, standin: Callable, parent: Node = null) -> Node3D:
 
 ## Plays assets/audio/supers/<attacker id>/<sound_name>.ogg (or .wav) if it exists.
 func sound(sound_name: String, volume_db := 0.0) -> void:
+	if silent:
+		return
 	for ext: String in [".ogg", ".wav"]:
 		var path: String = SOUND_DIR + String(attacker.data.id) + "/" + sound_name + ext
 		if ResourceLoader.exists(path):

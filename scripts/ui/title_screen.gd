@@ -19,6 +19,7 @@ var _label: Label
 var _shown := 0.0 # smoothed progress
 var _time := 0.0
 var _leaving := false
+var _warm := 1.0 # browser build: shaders prepared (WebLook.warm_up)
 
 
 func _ready() -> void:
@@ -68,11 +69,16 @@ func _ready() -> void:
 	box.add_child(_bar)
 
 	GameState.preload_fighters()
+	if WebSkin.wanted() and DisplayServer.get_name() != "headless":
+		_warm = 0.0
+		_label.text = "WARMING UP THE GPUS"
+		await WebLook.warm_up(self, func(done: float) -> void: _warm = done)
+		_warm = 1.0
 
 
 func _process(delta: float) -> void:
 	_time += delta
-	var progress := GameState.fighter_preload_progress()
+	var progress := minf(GameState.fighter_preload_progress(), _warm)
 	_shown = move_toward(_shown, progress, delta * 2.5) # glides instead of jumping per texture
 	_bar.value = _shown
 	var box := _bar.get_parent() as Control
